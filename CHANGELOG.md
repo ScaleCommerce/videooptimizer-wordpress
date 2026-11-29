@@ -10,6 +10,7 @@ All notable changes to this package. Format: [Keep a Changelog](https://keepacha
 - A temporarily unavailable video detail page (API outage, rate limit, lookup limit, not ready yet) answers HTTP 503 with `Retry-After: 60` and no longer prints `noindex` (core `wp_robots`, Yoast SEO, Rank Math); a page or post with a video list whose `vo_cursor` cannot be loaded temporarily answers 503 too (not for a deleted library). `noindex`/404 stay for a verified "not found" ([#29](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/29)).
 
 ### Fixed
+- The video list's paging links no longer take over campaign/click parameters (`utm_*`, `gclid`, `gbraid`, `wbraid`, `dclid`, `fbclid`, `msclkid`, `_gl`, `srsltid`, `mc_cid`, `mc_eid`, `_ga`, `_ke`, `yclid`; filter `videooptimizer_ignored_query_args`) of the first visitor ([#30](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/30)).
 - A crawler that hits a detail page during a short outage is no longer told to drop it ([#29](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/29)).
 - One visitor can no longer use up the site-wide budget for uncached video lookups; videos verified as yours are remembered for 24 hours instead of one ([#28](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/28)).
 

@@ -323,6 +323,49 @@ final class VideoListDetailTest extends TestCase {
 		$this->assertStringContainsString( 'vo_cursor=CURSOR2', $html );
 	}
 
+	public function test_pagination_drops_tracking_parameters_page_caches_ignore(): void {
+		$_GET = array(
+			'lang'         => 'de',
+			'utm_source'   => 'news',
+			'utm_campaign' => 'x',
+			'gclid'        => 'g',
+			'gbraid'       => 'g',
+			'wbraid'       => 'g',
+			'dclid'        => 'g',
+			'fbclid'       => 'f',
+			'msclkid'      => 'm',
+			'_gl'          => '1',
+			'srsltid'      => 's',
+			'mc_cid'       => 'c',
+			'mc_eid'       => 'e',
+			'_ga'          => 'ga',
+			'_ke'          => 'ke',
+			'yclid'        => 'y',
+			'vo_cursor'    => 'CUR',
+		);
+		$html = $this->renderer->render( 'video-list', array() );
+
+		$this->assertStringContainsString( 'lang=de', $html, 'real arguments stay' );
+		$this->assertStringContainsString( 'vo_cursor=CURSOR2', $html );
+		foreach ( array( 'utm_', 'gclid', 'gbraid', 'wbraid', 'dclid', 'fbclid', 'msclkid', '_gl', 'srsltid', 'mc_cid', 'mc_eid', '_ga', '_ke', 'yclid' ) as $name ) {
+			$this->assertStringNotContainsString( $name, $html, $name );
+		}
+	}
+
+	public function test_the_ignored_parameters_are_filterable(): void {
+		Functions\when( 'apply_filters' )->alias(
+			static fn ( $hook, $value ) => 'videooptimizer_ignored_query_args' === $hook ? array_merge( $value, array( 'ref' ) ) : $value
+		);
+		$_GET = array(
+			'ref'  => 'partner',
+			'lang' => 'de',
+		);
+		$html = $this->renderer->render( 'video-list', array() );
+
+		$this->assertStringNotContainsString( 'ref=partner', $html );
+		$this->assertStringContainsString( 'lang=de', $html );
+	}
+
 	public function test_an_invalid_cursor_is_ignored(): void {
 		$_GET['vo_cursor'] = '"><script>';
 		$this->renderer->render( 'video-list', array() );

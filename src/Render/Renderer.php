@@ -571,12 +571,38 @@ class Renderer {
 		$args = array();
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only, values are sanitized.
 		foreach ( $_GET as $key => $value ) {
-			if ( is_string( $key ) && DetailPage::PARAM !== $key && is_string( $value ) ) {
+			if ( is_string( $key ) && DetailPage::PARAM !== $key && is_string( $value ) && ! self::is_ignored_arg( $key ) ) {
 				$args[ sanitize_key( $key ) ] = sanitize_text_field( wp_unslash( $value ) );
 			}
 		}
 
 		return array() === $args ? $base : add_query_arg( $args, $base );
+	}
+
+	/**
+	 * Whether a query argument is campaign/click tracking that page caches leave out of their cache
+	 * key. It must not end up in paging links: the first visitor's value would be served to everybody.
+	 *
+	 * @param string $key Argument name.
+	 */
+	private static function is_ignored_arg( string $key ): bool {
+		$key = strtolower( $key );
+		if ( str_starts_with( $key, 'utm_' ) ) {
+			return true;
+		}
+
+		/**
+		 * Filters the query arguments (besides `utm_*`) that paging links do not take over from the
+		 * current request: tracking parameters that page caches ignore in their cache key.
+		 *
+		 * @param string[] $names Lower-case argument names.
+		 */
+		$names = apply_filters(
+			'videooptimizer_ignored_query_args',
+			array( 'gclid', 'gbraid', 'wbraid', 'dclid', 'fbclid', 'msclkid', '_gl', 'srsltid', 'mc_cid', 'mc_eid', '_ga', '_ke', 'yclid' )
+		);
+
+		return in_array( $key, array_map( 'strtolower', (array) $names ), true );
 	}
 
 	/**
