@@ -2,14 +2,14 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: VideoOptimizer 2.3.0\n"
+"Project-Id-Version: VideoOptimizer 2.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/ScaleCommerce/videooptimizer-wordpress/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T11:01:29+00:00\n"
+"POT-Creation-Date: 2026-11-29T11:36:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: videooptimizer\n"
@@ -43,7 +43,7 @@ msgstr ""
 #: src/Editor/Elementor/Widget.php:153
 #: assets/src/admin/index.js:69
 #: assets/src/admin/index.js:104
-#: assets/src/blocks/video-grid/index.js:38
+#: assets/src/blocks/video-grid/index.js:42
 #: assets/src/blocks/video-list/index.js:32
 msgid "Videos"
 msgstr ""
@@ -178,12 +178,12 @@ msgid "Default (VideoOptimizer player settings)"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:103
-#: assets/src/blocks/shared/editor.js:41
+#: assets/src/blocks/shared/editor.js:44
 msgid "On"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:104
-#: assets/src/blocks/shared/editor.js:42
+#: assets/src/blocks/shared/editor.js:45
 msgid "Off"
 msgstr ""
 
@@ -198,13 +198,14 @@ msgstr ""
 #: src/Woo/WooCommerce.php:330
 #: assets/src/admin/pages/Settings.js:843
 #: assets/src/blocks/media-split/index.js:119
-#: assets/src/blocks/shared/editor.js:380
+#: assets/src/blocks/shared/editor.js:421
 msgid "Video"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:111
 #: assets/src/blocks/background-hero/index.js:73
 #: assets/src/blocks/media-split/index.js:73
+#: assets/src/blocks/video-grid/index.js:133
 msgid "Layout"
 msgstr ""
 
@@ -238,25 +239,25 @@ msgid "Video detail"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:146
-#: assets/src/blocks/video-grid/index.js:68
+#: assets/src/blocks/video-grid/index.js:72
 msgid "Label"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:163
-#: assets/src/blocks/video-grid/index.js:152
+#: assets/src/blocks/video-grid/index.js:139
 #: assets/src/blocks/video-list/index.js:99
 msgid "Columns"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:186
-#: assets/src/blocks/shared/editor.js:312
+#: assets/src/blocks/shared/editor.js:353
 #: assets/src/blocks/video-detail/index.js:57
 #: assets/src/components/VideoBrowser.js:359
 msgid "Library"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:189
-#: assets/src/blocks/shared/editor.js:318
+#: assets/src/blocks/shared/editor.js:359
 #: assets/src/components/VideoBrowser.js:368
 msgid "All libraries"
 msgstr ""
@@ -288,7 +289,7 @@ msgid "Detail page"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:219
-#: assets/src/blocks/shared/editor.js:365
+#: assets/src/blocks/shared/editor.js:406
 msgid "None (open in a lightbox)"
 msgstr ""
 
@@ -299,7 +300,6 @@ msgstr ""
 #: src/Editor/Elementor/Widget.php:226
 #: src/Editor/Elementor/Widget.php:232
 #: assets/src/blocks/background-hero/index.js:144
-#: assets/src/blocks/spotlight/index.js:34
 #: assets/src/blocks/video-chapters/index.js:91
 #: assets/src/blocks/video-detail/index.js:70
 #: assets/src/blocks/video/index.js:54
@@ -307,6 +307,7 @@ msgid "Text"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:229
+#: assets/src/blocks/spotlight/index.js:34
 #: assets/src/blocks/spotlight/index.js:35
 msgid "Eyebrow"
 msgstr ""
@@ -314,8 +315,10 @@ msgstr ""
 #: src/Editor/Elementor/Widget.php:230
 #: assets/src/blocks/background-hero/index.js:138
 #: assets/src/blocks/media-split/index.js:25
-#: assets/src/blocks/spotlight/index.js:36
-#: assets/src/blocks/video-grid/index.js:135
+#: assets/src/blocks/spotlight/index.js:42
+#: assets/src/blocks/spotlight/index.js:43
+#: assets/src/blocks/video-grid/index.js:158
+#: assets/src/blocks/video-grid/index.js:159
 #: assets/src/blocks/video-list/index.js:82
 msgid "Headline"
 msgstr ""
@@ -325,13 +328,15 @@ msgid "Subline"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:233
-#: assets/src/blocks/video-grid/index.js:143
+#: assets/src/blocks/video-grid/index.js:166
+#: assets/src/blocks/video-grid/index.js:167
 #: assets/src/blocks/video-list/index.js:90
 msgid "Intro"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:234
-#: assets/src/blocks/spotlight/index.js:37
+#: assets/src/blocks/spotlight/index.js:73
+#: assets/src/blocks/spotlight/index.js:74
 #: assets/src/blocks/video-chapters/index.js:108
 #: assets/src/blocks/video-detail/index.js:76
 #: assets/src/blocks/video/index.js:71
@@ -348,33 +353,31 @@ msgstr ""
 
 #: src/Editor/Elementor/Widget.php:260
 #: src/Editor/Elementor/Widget.php:267
-#: assets/src/blocks/shared/editor.js:223
-#: assets/src/blocks/shared/editor.js:229
+#: assets/src/blocks/shared/editor.js:237
+#: assets/src/blocks/shared/editor.js:243
 msgid "Format"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:271
-#: assets/src/blocks/shared/editor.js:234
+#: assets/src/blocks/shared/editor.js:248
 msgid "Original (video ratio)"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:278
-#: assets/src/blocks/shared/editor.js:243
+#: assets/src/blocks/shared/editor.js:257
 msgid "Shows the same video in another ratio; the video fills the area and is cropped."
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:283
-#: assets/src/blocks/shared/editor.js:253
 msgid "Focal point, horizontal (%)"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:284
-#: assets/src/blocks/shared/editor.js:267
 msgid "Focal point, vertical (%)"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:296
-#: assets/src/blocks/shared/editor.js:277
+#: assets/src/blocks/shared/editor.js:274
 msgid "Which part stays visible when the video is cropped. Not supported by the VideoOptimizer player (iframe): it always crops from the centre."
 msgstr ""
 
@@ -406,8 +409,8 @@ msgstr ""
 
 #: src/Editor/Elementor/Widget.php:330
 #: src/Editor/Elementor/Widget.php:334
-#: assets/src/blocks/shared/editor.js:67
-#: assets/src/blocks/shared/editor.js:73
+#: assets/src/blocks/shared/editor.js:75
+#: assets/src/blocks/shared/editor.js:81
 msgid "Player"
 msgstr ""
 
@@ -420,59 +423,59 @@ msgid "VideoOptimizer player (iframe)"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:340
-#: assets/src/blocks/shared/editor.js:89
+#: assets/src/blocks/shared/editor.js:97
 msgid "Native HTML5 player"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:347
-#: assets/src/blocks/shared/editor.js:102
+#: assets/src/blocks/shared/editor.js:110
 msgid "Presentation"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:351
 #: assets/src/admin/pages/VideoSubtitles.js:135
-#: assets/src/blocks/shared/editor.js:38
-#: assets/src/blocks/shared/editor.js:78
-#: assets/src/blocks/shared/editor.js:108
+#: assets/src/blocks/shared/editor.js:41
+#: assets/src/blocks/shared/editor.js:86
+#: assets/src/blocks/shared/editor.js:116
 msgid "Default"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:352
-#: assets/src/blocks/shared/editor.js:110
+#: assets/src/blocks/shared/editor.js:118
 msgid "Poster, plays in place"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:353
 #: assets/src/admin/pages/Settings.js:663
-#: assets/src/blocks/shared/editor.js:117
+#: assets/src/blocks/shared/editor.js:125
 msgid "Poster, plays in a lightbox"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:354
 #: assets/src/admin/pages/Settings.js:670
-#: assets/src/blocks/shared/editor.js:124
+#: assets/src/blocks/shared/editor.js:132
 msgid "Player directly"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:361
 #: assets/src/admin/pages/VideoDetail.js:619
-#: assets/src/blocks/shared/editor.js:137
+#: assets/src/blocks/shared/editor.js:146
 msgid "Autoplay (muted)"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:362
-#: assets/src/blocks/shared/editor.js:149
+#: assets/src/blocks/shared/editor.js:161
 msgid "Muted"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:363
 #: assets/src/admin/pages/VideoDetail.js:629
-#: assets/src/blocks/shared/editor.js:157
+#: assets/src/blocks/shared/editor.js:169
 msgid "Loop"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:364
-#: assets/src/blocks/shared/editor.js:165
+#: assets/src/blocks/shared/editor.js:177
 msgid "Controls"
 msgstr ""
 
@@ -481,22 +484,22 @@ msgid "Above the fold (load immediately)"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:389
-#: assets/src/blocks/shared/editor.js:173
+#: assets/src/blocks/shared/editor.js:185
 msgid "Play while scrolling"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:390
-#: assets/src/blocks/shared/editor.js:174
+#: assets/src/blocks/shared/editor.js:186
 msgid "Only for \"Player directly\": starts muted when the video is half visible and pauses when it leaves. Not for visitors who prefer reduced motion or save data."
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:399
-#: assets/src/blocks/shared/editor.js:187
+#: assets/src/blocks/shared/editor.js:199
 msgid "Floating mini player"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:400
-#: assets/src/blocks/shared/editor.js:188
+#: assets/src/blocks/shared/editor.js:200
 msgid "Only for \"Player directly\": once started, the video keeps playing as a small player in the bottom right when it scrolls out of view (screens from 600 px). Visitors can close it."
 msgstr ""
 
@@ -1430,7 +1433,7 @@ msgstr ""
 msgid "Only on devices with a mouse; respects \"reduce motion\"."
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:877
+#: assets/src/admin/pages/Settings.js:881
 msgid "Save settings"
 msgstr ""
 
@@ -1453,7 +1456,7 @@ msgstr ""
 
 #: assets/src/admin/pages/SubtitleLanguages.js:110
 #: assets/src/admin/pages/VideoTagsMetadata.js:198
-#: assets/src/blocks/video-grid/index.js:105
+#: assets/src/blocks/video-grid/index.js:109
 #: assets/src/components/VideoSelectControl.js:96
 msgid "Remove"
 msgstr ""
@@ -1864,7 +1867,7 @@ msgid "Background video"
 msgstr ""
 
 #: assets/src/blocks/background-hero/index.js:122
-#: assets/src/blocks/shared/editor.js:200
+#: assets/src/blocks/shared/editor.js:212
 #: assets/src/blocks/video-list/index.js:109
 msgid "Above the fold"
 msgstr ""
@@ -1897,50 +1900,58 @@ msgstr ""
 msgid "Switch video side"
 msgstr ""
 
-#: assets/src/blocks/shared/editor.js:82
+#: assets/src/blocks/shared/editor.js:90
 msgid "VideoOptimizer (iframe)"
 msgstr ""
 
-#: assets/src/blocks/shared/editor.js:93
+#: assets/src/blocks/shared/editor.js:101
 msgid "Default uses the plugin settings. The VideoOptimizer player is an iframe with the design configured in your VideoOptimizer account; the native player is part of your page and styled by the browser."
 msgstr ""
 
-#: assets/src/blocks/shared/editor.js:128
+#: assets/src/blocks/shared/editor.js:136
 msgid "\"Poster\" loads no video data until visitors click play — the fastest option."
 msgstr ""
 
-#: assets/src/blocks/shared/editor.js:141
+#: assets/src/blocks/shared/editor.js:152
 msgid "Only for \"Player directly\": starts muted once the video is visible. Browsers never autoplay with sound."
 msgstr ""
 
-#: assets/src/blocks/shared/editor.js:201
+#: assets/src/blocks/shared/editor.js:213
 msgid "Loads the poster with high priority and the player immediately. Use only for the first visible video of a page."
 msgstr ""
 
-#: assets/src/blocks/shared/editor.js:328
+#: assets/src/blocks/shared/editor.js:264
+msgid "The VideoOptimizer player (iframe) always crops from the centre. Use the native player to set a focal point."
+msgstr ""
+
+#: assets/src/blocks/shared/editor.js:273
+msgid "Focal point"
+msgstr ""
+
+#: assets/src/blocks/shared/editor.js:369
 msgid "Lists the videos of this library that are ready to play."
 msgstr ""
 
-#: assets/src/blocks/shared/editor.js:401
+#: assets/src/blocks/shared/editor.js:442
 #: assets/src/components/VideoBrowser.js:78
 msgid "VideoOptimizer is not connected yet."
 msgstr ""
 
-#: assets/src/blocks/shared/editor.js:407
+#: assets/src/blocks/shared/editor.js:448
 #: assets/src/components/VideoBrowser.js:83
 msgid "Enter your API token"
 msgstr ""
 
-#: assets/src/blocks/shared/editor.js:410
+#: assets/src/blocks/shared/editor.js:451
 msgid "Please ask an administrator to connect it."
 msgstr ""
 
-#: assets/src/blocks/spotlight/index.js:49
+#: assets/src/blocks/spotlight/index.js:59
 msgid "VideoOptimizer Spotlight"
 msgstr ""
 
-#: assets/src/blocks/spotlight/index.js:50
-msgid "A centered headline with a large video. Headline and caption are edited in the sidebar."
+#: assets/src/blocks/spotlight/index.js:63
+msgid "A centered headline with a large video. Type the texts above and below the video directly."
 msgstr ""
 
 #: assets/src/blocks/video-chapters/index.js:35
@@ -1984,40 +1995,39 @@ msgstr ""
 msgid "Optional: only videos of this library can be shown, also when the URL names another video."
 msgstr ""
 
-#: assets/src/blocks/video-grid/index.js:84
+#: assets/src/blocks/video-grid/index.js:88
 #: assets/src/woo/index.js:69
 msgid "Move up"
 msgstr ""
 
-#: assets/src/blocks/video-grid/index.js:94
+#: assets/src/blocks/video-grid/index.js:98
 #: assets/src/woo/index.js:76
 msgid "Move down"
 msgstr ""
 
-#: assets/src/blocks/video-grid/index.js:124
-#: assets/src/blocks/video-grid/index.js:188
+#: assets/src/blocks/video-grid/index.js:128
+#: assets/src/blocks/video-grid/index.js:194
 msgid "Add video"
 msgstr ""
 
-#: assets/src/blocks/video-grid/index.js:129
-#: assets/src/blocks/video-list/index.js:76
-msgid "Text & layout"
-msgstr ""
-
-#: assets/src/blocks/video-grid/index.js:174
+#: assets/src/blocks/video-grid/index.js:180
 msgid "VideoOptimizer Video Grid"
 msgstr ""
 
-#: assets/src/blocks/video-grid/index.js:178
+#: assets/src/blocks/video-grid/index.js:184
 msgid "Add a few videos — visitors open them in a lightbox."
 msgstr ""
 
-#: assets/src/blocks/video-grid/index.js:196
+#: assets/src/blocks/video-grid/index.js:202
 msgid "Add a video to the grid"
 msgstr ""
 
 #: assets/src/blocks/video-list/index.js:65
 msgid "The page with a \"VideoOptimizer Video Detail\" block; a card opens it with the video in the URL. Without one, cards open the video in a lightbox."
+msgstr ""
+
+#: assets/src/blocks/video-list/index.js:76
+msgid "Text & layout"
 msgstr ""
 
 #: assets/src/blocks/video-list/index.js:110

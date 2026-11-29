@@ -2,7 +2,9 @@
  * Shared block editor building blocks.
  */
 import { __ } from '@wordpress/i18n';
+import { RichText } from '@wordpress/block-editor';
 import {
+	FocalPointPicker,
 	PanelBody,
 	Placeholder,
 	RangeControl,
@@ -15,8 +17,10 @@ import { useEffect, useState } from '@wordpress/element';
 import { useSelect } from '@wordpress/data';
 import { store as coreStore } from '@wordpress/core-data';
 import ServerSideRender from '@wordpress/server-side-render';
-import VideoSelectControl from '../../components/VideoSelectControl';
-import { api } from '../../components/api';
+import VideoSelectControl, {
+	useVideo,
+} from '../../components/VideoSelectControl';
+import { api, posterPreview } from '../../components/api';
 import { videoIcon } from './icon';
 
 let statusPromise = null;
@@ -62,6 +66,13 @@ export function PlayerPanel( {
 	initialOpen = true,
 } ) {
 	const { player, autoplay, muted, loop, controls, priority } = attributes;
+	// Poster-based presentations load no player up front: autoplay, scroll play and the mini player
+	// only apply to the directly embedded player ("Default" resolves to the site default).
+	const status = usePluginStatus();
+	const effective =
+		attributes.presentation || status?.default_presentation || '';
+	const poster =
+		presentation && [ 'facade', 'lightbox' ].includes( effective );
 	return (
 		<PanelBody
 			title={ __( 'Player', 'videooptimizer' ) }
@@ -131,18 +142,22 @@ export function PlayerPanel( {
 					) }
 				/>
 			) : null }
-			<SelectControl
-				__nextHasNoMarginBottom
-				__next40pxDefaultSize
-				label={ __( 'Autoplay (muted)', 'videooptimizer' ) }
-				value={ autoplay }
-				onChange={ ( value ) => setAttributes( { autoplay: value } ) }
-				options={ TRI }
-				help={ __(
-					'Only for "Player directly": starts muted once the video is visible. Browsers never autoplay with sound.',
-					'videooptimizer'
-				) }
-			/>
+			{ poster ? null : (
+				<SelectControl
+					__nextHasNoMarginBottom
+					__next40pxDefaultSize
+					label={ __( 'Autoplay (muted)', 'videooptimizer' ) }
+					value={ autoplay }
+					onChange={ ( value ) =>
+						setAttributes( { autoplay: value } )
+					}
+					options={ TRI }
+					help={ __(
+						'Only for "Player directly": starts muted once the video is visible. Browsers never autoplay with sound.',
+						'videooptimizer'
+					) }
+				/>
+			) }
 			<SelectControl
 				__nextHasNoMarginBottom
 				__next40pxDefaultSize
@@ -167,7 +182,7 @@ export function PlayerPanel( {
 				onChange={ ( value ) => setAttributes( { controls: value } ) }
 				options={ TRI }
 			/>
-			{ scrollPlay ? (
+			{ scrollPlay && ! poster ? (
 				<ToggleControl
 					__nextHasNoMarginBottom
 					label={ __( 'Play while scrolling', 'videooptimizer' ) }
@@ -181,7 +196,7 @@ export function PlayerPanel( {
 					}
 				/>
 			) : null }
-			{ miniPlayer ? (
+			{ miniPlayer && ! poster ? (
 				<ToggleControl
 					__nextHasNoMarginBottom
 					label={ __( 'Floating mini player', 'videooptimizer' ) }
@@ -217,7 +232,17 @@ export function PlayerPanel( {
  * @param {Object} props.setAttributes
  */
 export function FormatPanel( { attributes, setAttributes } ) {
-	const { format, focalX, focalY } = attributes;
+	const { uuid, format, focalX, focalY, player } = attributes;
+	const { video } = useVideo( uuid );
+	const status = usePluginStatus();
+	const image = posterPreview( video );
+	// "Default" resolves to the site default (unknown until the status is loaded: treat as native).
+	const hosted =
+		( player || status?.default_player || 'native' ) === 'hosted';
+	const helpText = __(
+		'Which part stays visible when the video is cropped. Not supported by the VideoOptimizer player (iframe): it always crops from the centre.',
+		'videooptimizer'
+	);
 	return (
 		<PanelBody
 			title={ __( 'Format', 'videooptimizer' ) }
@@ -245,7 +270,33 @@ export function FormatPanel( { attributes, setAttributes } ) {
 					'videooptimizer'
 				) }
 			/>
-			{ format ? (
+			{ format && hosted ? (
+				<p className="components-base-control__help">
+					{ __(
+						'The VideoOptimizer player (iframe) always crops from the centre. Use the native player to set a focal point.',
+						'videooptimizer'
+					) }
+				</p>
+			) : null }
+			{ format && ! hosted && image ? (
+				<FocalPointPicker
+					__nextHasNoMarginBottom
+					label={ __( 'Focal point', 'videooptimizer' ) }
+					help={ helpText }
+					url={ image }
+					value={ {
+						x: ( focalX ?? 50 ) / 100,
+						y: ( focalY ?? 50 ) / 100,
+					} }
+					onChange={ ( { x, y } ) =>
+						setAttributes( {
+							focalX: Math.round( x * 100 ),
+							focalY: Math.round( y * 100 ),
+						} )
+					}
+				/>
+			) : null }
+			{ format && ! hosted && ! image ? (
 				<>
 					<RangeControl
 						__nextHasNoMarginBottom
@@ -274,14 +325,47 @@ export function FormatPanel( { attributes, setAttributes } ) {
 						onChange={ ( value ) =>
 							setAttributes( { focalY: value ?? 50 } )
 						}
-						help={ __(
-							'Which part stays visible when the video is cropped. Not supported by the VideoOptimizer player (iframe): it always crops from the centre.',
-							'videooptimizer'
-						) }
+						help={ helpText }
 					/>
 				</>
 			) : null }
 		</PanelBody>
+	);
+}
+
+/**
+ * Plain-text inline field (RichText without formatting): the attribute stays a plain string, the
+ * server escapes it on output.
+ *
+ * @param {Object}   props
+ * @param {string}   props.value       Plain text.
+ * @param {Function} props.onChange    Receives plain text.
+ * @param {string}   props.tagName     Element.
+ * @param {string}   props.className   Class.
+ * @param {string}   props.placeholder Placeholder.
+ * @param {string}   props.label       Accessible name.
+ * @param {string}   props.identifier  Stable id (keeps the focus when several fields update).
+ */
+export function PlainText( { value, onChange, label, identifier, ...rest } ) {
+	const escaped = ( value || '' )
+		.replace( /&/g, '&amp;' )
+		.replace( /</g, '&lt;' )
+		.replace( />/g, '&gt;' );
+	return (
+		<RichText
+			{ ...rest }
+			identifier={ identifier }
+			aria-label={ label }
+			value={ escaped }
+			allowedFormats={ [] }
+			disableLineBreaks
+			onChange={ ( html ) =>
+				onChange(
+					new window.DOMParser().parseFromString( html, 'text/html' )
+						.body.textContent
+				)
+			}
+		/>
 	);
 }
 

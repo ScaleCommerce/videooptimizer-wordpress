@@ -867,6 +867,10 @@ export default function SettingsPage() {
 				onChange={ setSettings }
 			/>
 
+			{ settings.token_configured ? <SubtitleLanguages /> : null }
+
+			<Webhook settings={ settings } onChange={ setSettings } />
+
 			<div className="vo-settings__save">
 				<Button
 					variant="primary"
@@ -877,10 +881,6 @@ export default function SettingsPage() {
 					{ __( 'Save settings', 'videooptimizer' ) }
 				</Button>
 			</div>
-
-			{ settings.token_configured ? <SubtitleLanguages /> : null }
-
-			<Webhook settings={ settings } onChange={ setSettings } />
 
 			<p className="vo-version">
 				VideoOptimizer for WordPress { config.version }
