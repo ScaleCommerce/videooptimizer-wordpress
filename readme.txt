@@ -4,7 +4,7 @@ Tags: video, hls, woocommerce, product video, cdn
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.2.1
+Stable tag: 2.2.2
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -84,6 +84,11 @@ Videos embedded with VideoOptimizer blocks are no longer shown; media library vi
 5. Settings.
 
 == Changelog ==
+
+= 2.2.2 =
+* Video detail: a short API outage answers 503 with Retry-After instead of noindex; one visitor can no longer use up the lookup limit for everyone.
+* Accessibility: pause button for autoplaying videos without controls, accessible names for native players, scene buttons named like their visible text.
+* Video list paging links drop campaign parameters; uploads no longer retry permanent errors.
 
 = 2.2.1 =
 * Same code as 2.2.0 with a working release build.
