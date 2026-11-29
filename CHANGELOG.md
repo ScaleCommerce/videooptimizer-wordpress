@@ -10,6 +10,7 @@ All notable changes to this package. Format: [Keep a Changelog](https://keepacha
 - Native players without controls print an extra `<button class="vo-bg-hero__toggle vo-native__toggle">` after the `<video>`; check custom CSS that positions or hides children of `.vo-frame` ([#31](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/31)).
 
 ### Fixed
+- Native `<video>` elements (direct, and the player shown after a facade or lightbox click) have an `aria-label` with the video title (fallback "Video") ([#32](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/32)).
 - A directly shown native video without controls (autoplay with the theme's `controls: false`, play while scrolling, `controls="0"`) gets a visible, keyboard-reachable pause/play button (`.vo-bg-hero__toggle.vo-native__toggle`), also with `interactive: false` ([#31](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/31)).
 - The video list's paging links no longer take over campaign/click parameters (`utm_*`, `gclid`, `gbraid`, `wbraid`, `dclid`, `fbclid`, `msclkid`, `_gl`, `srsltid`, `mc_cid`, `mc_eid`, `_ga`, `_ke`, `yclid`; filter `videooptimizer_ignored_query_args`) of the first visitor ([#30](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/30)).
 - A crawler that hits a detail page during a short outage is no longer told to drop it ([#29](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/29)).

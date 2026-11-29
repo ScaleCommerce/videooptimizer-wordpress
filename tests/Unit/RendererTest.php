@@ -274,7 +274,7 @@ final class RendererTest extends TestCase {
 		);
 
 		$this->assertStringContainsString( 'data-vo-lightbox=', $html );
-		$this->assertStringContainsString( '<div class="vo-native-holder" hidden><video class="vo-native" playsinline preload="none" controls', $html );
+		$this->assertStringContainsString( '<div class="vo-native-holder" hidden><video class="vo-native" aria-label="Demo &lt;b&gt;Film&lt;/b&gt;" playsinline preload="none" controls', $html );
 		$this->assertStringContainsString( 'data-hls="https://cdn.example/hls/master.m3u8"', $html );
 		$this->assertStringContainsString( '<source src="https://cdn.example/720p.mp4" type="video/mp4">', $html );
 	}
@@ -398,6 +398,21 @@ final class RendererTest extends TestCase {
 			$this->native_with_theme( array(), array( 'presentation' => 'facade', 'controls' => '0' ) ),
 			'the player behind a facade is started by the visitor'
 		);
+	}
+
+	public function test_every_native_video_has_an_accessible_name(): void {
+		$direct = $this->native_with_theme( array() );
+		$this->assertStringContainsString( 'aria-label="Demo &lt;b&gt;Film&lt;/b&gt;"', $direct, 'the video title' );
+
+		$this->embed['title'] = '';
+		$this->assertStringContainsString( 'aria-label="Video"', $this->native_with_theme( array() ), 'fallback without a title' );
+		$this->embed['title'] = 'Demo <b>Film</b>';
+
+		$facade = $this->native_with_theme( array(), array( 'presentation' => 'facade' ) );
+		$this->assertMatchesRegularExpression( '#<div class="vo-native-holder" hidden><video[^>]* aria-label="[^"]+"#', $facade, 'the player shown after the click' );
+
+		$lightbox = $this->native_with_theme( array(), array( 'presentation' => 'lightbox' ) );
+		$this->assertMatchesRegularExpression( '#<div class="vo-native-holder" hidden><video[^>]* aria-label="[^"]+"#', $lightbox );
 	}
 
 	public function test_theme_interactive_false_without_autoplay_stays_usable(): void {

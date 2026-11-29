@@ -729,7 +729,7 @@ class Renderer {
 
 		if ( ! $click ) {
 			if ( 'native' === $player ) {
-				$inner = $this->native_video( $embed, $a, $priority, ! $priority );
+				$inner = $this->native_video( $embed, $a, $priority, ! $priority, $label );
 			} elseif ( $scroll ) {
 				// Play while scrolling: the script injects the player once it is half visible
 				// (muted autoplay) or, for visitors who must not get motion, as a plain player.
@@ -766,7 +766,7 @@ class Renderer {
 				self::play_icon()
 			);
 			if ( 'native' === $player ) {
-				$inner .= '<div class="vo-native-holder" hidden>' . $this->native_video( $embed, $a, false, false ) . '</div>';
+				$inner .= '<div class="vo-native-holder" hidden>' . $this->native_video( $embed, $a, false, false, $label ) . '</div>';
 			}
 		}
 
@@ -831,8 +831,9 @@ class Renderer {
 	 * @param array<string, mixed> $a        Attributes.
 	 * @param bool                 $eager    Above the fold: preload + autoplay when requested.
 	 * @param bool                 $autoload Play once scrolled into view (direct, non-priority).
+	 * @param string               $label    Accessible name (the video title).
 	 */
-	private function native_video( array $embed, array $a, bool $eager, bool $autoload ): string {
+	private function native_video( array $embed, array $a, bool $eager, bool $autoload, string $label ): string {
 		$theme    = $embed['theme'];
 		$autoplay = self::resolve( $a['autoplay'], ! empty( $theme['autoplay'] ) );
 		$muted    = self::resolve( $a['muted'], ! empty( $theme['mutedStart'] ) );
@@ -871,6 +872,7 @@ class Renderer {
 
 		$attrs = array(
 			'class'                   => 'vo-native' . ( $static ? ' vo-native--static' : '' ),
+			'aria-label'              => $label,
 			'playsinline'             => true,
 			// Deferred players never preload: they fetch nothing until played.
 			'preload'                 => $eager ? $preload : 'none',
@@ -970,14 +972,14 @@ class Renderer {
 
 		return '<button' . self::attrs(
 			array(
-				'type'                => 'button',
-				'class'               => 'vo-bg-hero__toggle' . ( $native ? ' vo-native__toggle' : '' ),
-				'data-vo-hero-toggle' => $native ? null : true,
+				'type'                  => 'button',
+				'class'                 => 'vo-bg-hero__toggle' . ( $native ? ' vo-native__toggle' : '' ),
+				'data-vo-hero-toggle'   => $native ? null : true,
 				'data-vo-native-toggle' => $native ? true : null,
-				'data-label-pause'    => $pause,
-				'data-label-play'     => $play,
-				'aria-label'          => $pause,
-				'hidden'              => true,
+				'data-label-pause'      => $pause,
+				'data-label-play'       => $play,
+				'aria-label'            => $pause,
+				'hidden'                => true,
 			)
 		) . '>'
 			. '<svg class="vo-bg-hero__toggle-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>'
