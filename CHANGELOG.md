@@ -2,6 +2,27 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [2.4.0] - 2026-11-29
+
+### Upgrade
+- The spotlight and video grid blocks edit their texts inline in the editor; the Text panel of the inspector is gone (the stored attributes are unchanged) ([#40](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/40)).
+- Autoplay, play while scrolling and the mini player are hidden in the inspector while the effective presentation (block setting or site default) is "Poster" or "Lightbox"; stored values are kept but have no effect in those presentations ([#40](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/40)).
+- The two focal point sliders are replaced by a focal point picker on the poster (sliders remain while no poster image is available); it is hidden when the effective player (block setting or site default) is the VideoOptimizer player (iframe), which always crops from the centre. Stored `focalX`/`focalY` are unchanged ([#40](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/40)).
+- The German translation addresses users informally ("du", like WordPress core de_DE) instead of "Sie" ([#40](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/40)).
+- The built admin and block bundles changed; clear page and asset caches.
+
+### Added
+- Playwright E2E suite with a fake API and a test-only mu-plugin (admin, editor, frontend, axe), `npm run test:e2e`, GitHub Actions job `e2e` on wp-env; `npm run test:e2e:live` keeps the read-only real-API smoke tests ([#41](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/41)).
+- Optional nightly/on-demand live smoke workflow with a temporary library, only with the secret `VO_E2E_TOKEN` ([#41](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/41)).
+
+### Changed
+- Spotlight eyebrow, headline and caption and the video grid headline and intro are inline `RichText` fields with placeholders; an empty spotlight shows them too ([#40](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/40)).
+- Focal point: `FocalPointPicker` on the video poster ([#40](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/40)).
+- Settings: the Save button sits in a sticky bar at the end of the form, below all cards ([#40](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/40)).
+
+### Fixed
+- Admin: secondary text (item count, version) meets the WCAG AA contrast ratio ([#41](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/41)).
+
 ## [2.3.1] - 2026-11-29
 
 ### Upgrade

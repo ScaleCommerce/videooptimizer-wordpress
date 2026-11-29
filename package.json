@@ -1,6 +1,6 @@
 {
 	"name": "videooptimizer-wordpress",
-	"version": "2.3.1",
+	"version": "2.4.0",
 	"private": true,
 	"description": "VideoOptimizer for WordPress & WooCommerce — build tooling.",
 	"license": "MIT",
@@ -9,18 +9,23 @@
 		"build": "wp-scripts build --webpack-src-dir=assets/src --webpack-copy-php",
 		"start": "wp-scripts start --webpack-src-dir=assets/src --webpack-copy-php",
 		"lint": "npm run lint:js && npm run lint:css",
-		"lint:js": "wp-scripts lint-js assets/src tests/js",
+		"lint:js": "wp-scripts lint-js --ext .js,.jsx assets/src tests/js tests/e2e",
 		"lint:css": "wp-scripts lint-style \"assets/src/**/*.{css,scss}\"",
-		"lint:fix": "wp-scripts lint-js --fix assets/src tests/js && wp-scripts lint-style --fix \"assets/src/**/*.{css,scss}\"",
+		"lint:fix": "wp-scripts lint-js --fix --ext .js,.jsx assets/src tests/js tests/e2e && wp-scripts lint-style --fix \"assets/src/**/*.{css,scss}\"",
 		"test:unit": "wp-scripts test-unit-js --config tests/js/jest.config.js",
-		"test:e2e": "playwright test"
+		"test:e2e": "playwright test --project=fake",
+		"test:e2e:live": "playwright test --project=live",
+		"fake-api": "node tests/e2e/fake-api/server.js"
 	},
 	"dependencies": {
 		"hls.js": "~1.7.4"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
 		"@playwright/test": "^1.55.0",
 		"@wordpress/api-fetch": "^7.56.0",
+		"@wordpress/e2e-test-utils-playwright": "^3.3.0",
+		"@wordpress/env": "^10.39.0",
 		"@wordpress/i18n": "^6.29.0",
 		"@wordpress/scripts": "^30.25.0",
 		"copy-webpack-plugin": "^12.0.2",

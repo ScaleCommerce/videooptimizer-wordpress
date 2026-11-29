@@ -1,0 +1,34 @@
+name: Live smoke
+
+# Talks to the real VideoOptimizer API: creates a temporary "Plugin QA <date> wordpress e2e" library,
+# uploads a tiny video, waits until it is ready and deletes the library again (also on failure).
+# Runs only when the repository secret VO_E2E_TOKEN exists (Settings > Secrets and variables > Actions,
+# an organisation token with library:view/create/delete and video upload rights); without it the job is skipped.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  live-smoke:
+    name: Live smoke (temporary library)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VO_E2E_TOKEN: ${{ secrets.VO_E2E_TOKEN }}
+    steps:
+      - name: Check the secret
+        id: secret
+        run: |
+          if [ -z "$VO_E2E_TOKEN" ]; then echo "VO_E2E_TOKEN is not set, skipping the live smoke."; echo "run=false" >> "$GITHUB_OUTPUT"; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.secret.outputs.run == 'true'
+        uses: actions/checkout@v7
+      - if: steps.secret.outputs.run == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - if: steps.secret.outputs.run == 'true'
+        run: node tests/e2e/live-smoke.js

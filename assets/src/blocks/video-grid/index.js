@@ -7,11 +7,15 @@ import {
 	Placeholder,
 	RangeControl,
 	TextControl,
-	TextareaControl,
 } from '@wordpress/components';
 import { useState } from '@wordpress/element';
 import metadata from './block.json';
-import { PlayerPanel, Preview, usePluginStatus } from '../shared/editor';
+import {
+	PlainText,
+	PlayerPanel,
+	Preview,
+	usePluginStatus,
+} from '../shared/editor';
 import VideoSelectControl from '../../components/VideoSelectControl';
 import VideoPicker from '../../components/VideoPicker';
 import { videoTitle } from '../../components/api';
@@ -126,26 +130,9 @@ function Edit( { attributes, setAttributes } ) {
 					</div>
 				</PanelBody>
 				<PanelBody
-					title={ __( 'Text & layout', 'videooptimizer' ) }
+					title={ __( 'Layout', 'videooptimizer' ) }
 					initialOpen={ false }
 				>
-					<TextControl
-						__nextHasNoMarginBottom
-						__next40pxDefaultSize
-						label={ __( 'Headline', 'videooptimizer' ) }
-						value={ headline }
-						onChange={ ( value ) =>
-							setAttributes( { headline: value } )
-						}
-					/>
-					<TextareaControl
-						__nextHasNoMarginBottom
-						label={ __( 'Intro', 'videooptimizer' ) }
-						value={ intro }
-						onChange={ ( value ) =>
-							setAttributes( { intro: value } )
-						}
-					/>
 					<RangeControl
 						__nextHasNoMarginBottom
 						__next40pxDefaultSize
@@ -165,8 +152,29 @@ function Edit( { attributes, setAttributes } ) {
 				/>
 			</InspectorControls>
 
+			<PlainText
+				tagName="h2"
+				className="vo-heading"
+				label={ __( 'Headline', 'videooptimizer' ) }
+				identifier="headline"
+				placeholder={ __( 'Headline', 'videooptimizer' ) }
+				value={ headline }
+				onChange={ ( value ) => setAttributes( { headline: value } ) }
+			/>
+			<PlainText
+				tagName="p"
+				className="vo-grid__intro"
+				label={ __( 'Intro', 'videooptimizer' ) }
+				identifier="intro"
+				placeholder={ __( 'Intro', 'videooptimizer' ) }
+				value={ intro }
+				onChange={ ( value ) => setAttributes( { intro: value } ) }
+			/>
 			{ items.length ? (
-				<Preview block={ metadata.name } attributes={ attributes } />
+				<Preview
+					block={ metadata.name }
+					attributes={ { ...attributes, headline: '', intro: '' } }
+				/>
 			) : (
 				<Placeholder
 					className="vo-block-placeholder"

@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/wp-env.json",
+	"core": null,
+	"phpVersion": "8.3",
+	"plugins": [],
+	"mappings": {
+		"wp-content/plugins/videooptimizer": ".",
+		"wp-content/mu-plugins/videooptimizer-e2e.php": "./tests/e2e/mu-plugin/videooptimizer-e2e.php"
+	},
+	"config": {
+		"WP_DEBUG": false
+	}
+}

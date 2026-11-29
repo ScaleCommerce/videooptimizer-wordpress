@@ -103,3 +103,17 @@
 		margin-top: 8px;
 	}
 }
+
+// Inline text fields of the spotlight and grid blocks.
+.vo-editor-spotlight {
+	text-align: center;
+
+	.vo-eyebrow {
+		display: block;
+		min-height: 1.4em;
+	}
+
+	[data-rich-text-placeholder] {
+		opacity: 0.55;
+	}
+}
