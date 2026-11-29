@@ -7,12 +7,14 @@
 
 namespace ScaleCommerce\VideoOptimizer\Render;
 
+use ScaleCommerce\VideoOptimizer\Settings\Settings;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
  * A visitor can make the site ask the API about any uuid or cursor by editing the URL. New
- * (uncached) lookups of that kind share one pool of MAX_PER_MINUTE a minute for the whole site,
- * and one client may use at most MAX_PER_CLIENT of them, so a single client cannot use up the pool
+ * (uncached) lookups of that kind share one pool a minute for the whole site (setting, default
+ * MAX_PER_MINUTE), and one client may use at most its share of them (setting, default MAX_PER_CLIENT), so a single client cannot use up the pool
  * of everybody else. Beyond its limit a caller answers "temporarily unavailable" (never a cacheable
  * 404) without calling the API; a client over its own share does not consume the pool.
  *
@@ -21,6 +23,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class LookupLimit {
 
+	// Defaults; the limits are settings (Settings::lookup_budget_site() / lookup_budget_client()).
 	public const MAX_PER_MINUTE = 30;
 	public const MAX_PER_CLIENT = 10;
 	public const KEY            = 'videooptimizer_lookup_rate';
@@ -32,7 +35,7 @@ final class LookupLimit {
 	 */
 	public static function reserve(): bool {
 		$client_key = self::KEY . '_' . self::client_key();
-		if ( self::used( $client_key ) >= self::MAX_PER_CLIENT || self::used( self::KEY ) >= self::MAX_PER_MINUTE ) {
+		if ( self::used( $client_key ) >= Settings::lookup_budget_client() || self::used( self::KEY ) >= Settings::lookup_budget_site() ) {
 			return false;
 		}
 		self::count( $client_key );

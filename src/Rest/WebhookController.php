@@ -14,7 +14,7 @@ use ScaleCommerce\VideoOptimizer\Settings\Settings;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * POST /wp-json/videooptimizer/v1/webhook — receives video.ready / video.failed / webhook.test
+ * POST /wp-json/videooptimizer/v1/webhook — receives video.ready / video.failed / video.deleted / webhook.test
  * from VideoOptimizer (configured in the VideoOptimizer app under Organization → Webhooks).
  *
  * Signature: X-VideoOptimizer-Signature: sha256=hex(HMAC-SHA256(secret, "{timestamp}.{rawBody}")).
@@ -133,6 +133,8 @@ class WebhookController {
 
 		if ( in_array( $event, array( 'video.ready', 'video.failed' ), true ) ) {
 			$updated = $this->attachments->apply_video( $data );
+			// The event is authoritative for the state, whatever the payload says.
+			do_action( 'videooptimizer_index_update', array( 'status' => 'video.ready' === $event ? 'ready' : 'failed' ) + $data );
 			if ( is_string( $data['uuid'] ?? null ) ) {
 				$this->embeds->forget( $data['uuid'], false ); // apply_video() already reported the change.
 			}
@@ -144,6 +146,11 @@ class WebhookController {
 			 * @param array<string, mixed> $data  Video object.
 			 */
 			do_action( 'videooptimizer_webhook', $event, $data );
+		}
+
+		if ( 'video.deleted' === $event && is_string( $data['uuid'] ?? null ) ) {
+			$this->embeds->forget( $data['uuid'] );
+			do_action( 'videooptimizer_index_remove', $data['uuid'] );
 		}
 
 		update_option(

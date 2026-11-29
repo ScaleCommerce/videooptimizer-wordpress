@@ -13,7 +13,9 @@ namespace ScaleCommerce\VideoOptimizer\Tests\Integration;
  */
 abstract class IntegrationTestCase extends \WP_UnitTestCase {
 
-	public const UUID = 'e7ab89b1-b74f-42fd-b2a9-53bfe1d492a8';
+	public const UUID  = 'e7ab89b1-b74f-42fd-b2a9-53bfe1d492a8';
+	public const NEW_VIDEO = '88888888-8888-4888-8888-888888888888';
+	public const OTHER = '0f0f0f0f-0f0f-4f0f-8f0f-0f0f0f0f0f0f';
 
 	/**
 	 * Requests seen by the fake API [method, url].
@@ -98,6 +100,32 @@ abstract class IntegrationTestCase extends \WP_UnitTestCase {
 					),
 				)
 			);
+		}
+		if ( '/api/v1/videos' === $path && 'GET' === $args['method'] ) {
+			return self::json(
+				200,
+				array(
+					'data'       => array(
+						array(
+							'uuid'       => self::UUID,
+							'library_id' => 'lib-1',
+							'status'     => 'ready',
+						),
+						array(
+							'uuid'       => self::OTHER,
+							'library_id' => 'lib-1',
+							'status'     => 'processing',
+						),
+					),
+					'pagination' => array( 'has_more' => false ),
+				)
+			);
+		}
+		if ( '/api/v1/videos' === $path && 'POST' === $args['method'] ) {
+			return self::json( 201, array( 'data' => array( 'uuid' => self::NEW_VIDEO, 'status' => 'processing' ) ) );
+		}
+		if ( '/api/v1/videos/upload/complete' === $path ) {
+			return self::json( 200, array( 'data' => array( 'uuid' => self::NEW_VIDEO, 'status' => 'processing' ) ) );
 		}
 		if ( str_ends_with( $path, '/subtitle-languages' ) && 'POST' === $args['method'] ) {
 			return self::json( 201, array( 'data' => (array) json_decode( (string) $args['body'], true ) ) );

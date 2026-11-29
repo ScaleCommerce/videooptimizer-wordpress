@@ -634,7 +634,7 @@ final class VideoListDetailTest extends TestCase {
 		$this->assertSame( Ownership::NOT_FOUND, $state['state'], 'not found, not temporary' );
 		$this->assertFalse( PageCache::is_degraded() );
 		$this->assertArrayNotHasKey( 'videooptimizer_own__' . self::A, $this->transients, 'the 24 h verdict is dropped' );
-		$this->assertSame( array( self::A ), $this->repo_forgotten, 'and the embed cache' );
+		$this->assertSame( array(), $this->repo_forgotten, 'the embed failure marker stays (no embed call loop)' );
 	}
 
 	public function test_positive_owner_verdicts_are_cached_for_a_day(): void {

@@ -2,6 +2,20 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [2.3.0] - 2026-11-29
+
+### Upgrade
+- Video detail pages verify the uuid against an ownership index: a uuid that is not in a fresh, complete index answers 404 without an API call; needs the token permission `library:view`. WP-Cron event `videooptimizer_refresh_index` (default 15 min) builds it; sites with `DISABLE_WP_CRON` need a system cron `wp videooptimizer index --quiet`, multisite per site (`--url`) ([#35](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/35)).
+- New non-autoloaded options `videooptimizer_ownership_index`, `_meta`, `_delta` (removed on uninstall) and settings `ownership_index_interval` (5-1440, default 15), `lookup_budget_site` (1-1000, default 30), `lookup_budget_client` (1-1000, default 10); the budgets also limit list cursors ([#35](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/35)).
+- A video uploaded without a webhook answers 404 until the next refresh ([#35](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/35)).
+
+### Added
+- Ownership index with WP-Cron refresh, `wp videooptimizer index [--status]`, "Rebuild now" and state on the settings page; webhooks and admin changes update it ([#35](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/35)).
+- Settings for the site-wide and per-client lookup limits ([#35](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/35)).
+
+### Fixed
+- A video deleted in VideoOptimizer no longer causes an embed request on every page view; its embed failure marker is kept ([#35](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/35)).
+
 ## [2.2.2] - 2026-11-29
 
 ### Upgrade

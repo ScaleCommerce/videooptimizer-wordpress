@@ -1,4 +1,4 @@
-import { __, sprintf } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import {
 	Button,
 	Card,
@@ -319,6 +319,159 @@ function Webhook( { settings, onChange } ) {
 					) : null }
 				</div>
 				<p className="description">{ webhookStatusText( settings ) }</p>
+			</CardBody>
+		</Card>
+	);
+}
+
+function indexStatusText( index ) {
+	if ( ! index || ! index.built_at ) {
+		return __(
+			'Not built yet. It is built in the background by WP-Cron, or use "Rebuild now".',
+			'videooptimizer'
+		);
+	}
+	return sprintf(
+		/* translators: 1: number of videos (e.g. "73 videos"), 2: date/time, 3: "complete" or "incomplete" */
+		__( '%1$s, built %2$s (%3$s).', 'videooptimizer' ),
+		sprintf(
+			/* translators: %d: number of videos */
+			_n( '%d video', '%d videos', index.count, 'videooptimizer' ),
+			index.count
+		),
+		index.built_at_text,
+		index.complete
+			? __( 'complete', 'videooptimizer' )
+			: __(
+					'incomplete: unknown videos are checked one by one',
+					'videooptimizer'
+			  )
+	);
+}
+
+function indexWarning( settings ) {
+	const index = settings.ownership_index;
+	if ( ! settings.token_configured || ! index ) {
+		return null;
+	}
+	if ( index.failed ) {
+		return sprintf(
+			/* translators: %s: reason reported by the API or the plugin */
+			__(
+				'The last index build failed: %s Detail pages fall back to one API call per unknown video.',
+				'videooptimizer'
+			),
+			index.message
+		);
+	}
+	const overdue =
+		index.built_at === 0 &&
+		index.next_run > 0 &&
+		Date.now() / 1000 > index.next_run + index.interval * 60;
+	if ( ( index.built_at > 0 && ! index.fresh ) || overdue ) {
+		return __(
+			'The index is missing or out of date (WP-Cron may not be running). Detail pages fall back to one API call per unknown video.',
+			'videooptimizer'
+		);
+	}
+	return null;
+}
+
+function IndexSettings( { settings, value, set, onChange } ) {
+	const [ busy, setBusy ] = useState( false );
+	const notify = useNotify();
+
+	const rebuild = () => {
+		setBusy( true );
+		api.rebuildIndex()
+			.then( ( s ) => {
+				onChange( s );
+				notify( __( 'Index rebuilt.', 'videooptimizer' ) );
+			} )
+			.catch( ( e ) => notify( e.message, 'error' ) )
+			.finally( () => setBusy( false ) );
+	};
+
+	const number = ( key, label, min, max, help ) => (
+		<TextControl
+			__nextHasNoMarginBottom
+			__next40pxDefaultSize
+			type="number"
+			min={ min }
+			max={ max }
+			label={ label }
+			value={ String( value( key ) ) }
+			onChange={ set( key ) }
+			help={ help }
+		/>
+	);
+
+	return (
+		<Card>
+			<CardHeader>
+				<h2>{ __( 'Video detail pages', 'videooptimizer' ) }</h2>
+			</CardHeader>
+			<CardBody>
+				<p>
+					{ __(
+						'A video named in the URL is checked against an index of all videos of your organization, so detail pages need no API call per video. The index is refreshed by WP-Cron (or "wp videooptimizer index") and by webhooks.',
+						'videooptimizer'
+					) }
+				</p>
+				<p className="description">
+					{ indexStatusText( settings.ownership_index ) }
+				</p>
+				{ indexWarning( settings ) ? (
+					<Notice status="warning" isDismissible={ false }>
+						{ indexWarning( settings ) }
+					</Notice>
+				) : null }
+				<div className="vo-row">
+					<Button
+						variant="secondary"
+						onClick={ rebuild }
+						isBusy={ busy }
+						disabled={ busy || ! settings.token_configured }
+					>
+						{ __( 'Rebuild now', 'videooptimizer' ) }
+					</Button>
+				</div>
+				{ number(
+					'ownership_index_interval',
+					__( 'Index refresh interval (minutes)', 'videooptimizer' ),
+					5,
+					1440,
+					__(
+						'5 to 1440, default 15. A new video without a webhook can answer "not found" for up to this long.',
+						'videooptimizer'
+					)
+				) }
+				{ number(
+					'lookup_budget_site',
+					__(
+						'Video lookups per minute, whole site',
+						'videooptimizer'
+					),
+					1,
+					1000,
+					__(
+						'Also limits list pages with a cursor in the URL. For video detail pages only used while the index is missing or incomplete. 1 to 1000, default 30.',
+						'videooptimizer'
+					)
+				) }
+				{ number(
+					'lookup_budget_client',
+					__(
+						'Video lookups per minute, per visitor',
+						'videooptimizer'
+					),
+					1,
+					1000,
+					__(
+						'Also limits list pages with a cursor in the URL. For video detail pages only used while the index is missing or incomplete. 1 to 1000, default 10.',
+						'videooptimizer'
+					)
+				) }
 			</CardBody>
 		</Card>
 	);
@@ -654,6 +807,13 @@ export default function SettingsPage() {
 					</CardBody>
 				</Card>
 			) : null }
+
+			<IndexSettings
+				settings={ settings }
+				value={ value }
+				set={ set }
+				onChange={ setSettings }
+			/>
 
 			<div className="vo-settings__save">
 				<Button

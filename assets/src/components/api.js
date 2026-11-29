@@ -36,6 +36,7 @@ export const api = {
 	saveSettings: ( data ) => post( '/settings', data ),
 	deleteToken: () => del( '/settings/token' ),
 	testConnection: () => post( '/settings/test' ),
+	rebuildIndex: () => post( '/settings/index' ),
 
 	libraries: () => get( '/libraries' ),
 	createLibrary: ( data ) => post( '/libraries', data ),
