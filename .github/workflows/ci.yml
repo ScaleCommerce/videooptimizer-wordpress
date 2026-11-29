@@ -99,6 +99,9 @@ jobs:
         run: echo '{"core":"https://wordpress.org/wordpress-${{ matrix.wp }}.zip"}' > .wp-env.override.json
       - name: Start WordPress (wp-env)
         run: npx wp-env start
+      - name: Check the WordPress version
+        if: matrix.wp != 'latest'
+        run: npx wp-env run tests-cli wp core version | tee /dev/stderr | grep -qx '${{ matrix.wp }}'
       - run: bash tests/e2e/bin/wp-env-prepare.sh
       - run: npm run test:e2e
         env:
