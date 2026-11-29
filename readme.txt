@@ -4,7 +4,7 @@ Tags: video, hls, woocommerce, product video, cdn
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.2.2
+Stable tag: 2.3.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -84,6 +84,10 @@ Videos embedded with VideoOptimizer blocks are no longer shown; media library vi
 5. Settings.
 
 == Changelog ==
+
+= 2.3.0 =
+* Video detail pages are verified from an index of your videos (refreshed by WP-Cron every 15 minutes and by webhooks) instead of one API lookup per video, so high-traffic sites and crawlers no longer run into the lookup limit.
+* New settings: index refresh interval and the lookup limits; index status and "Rebuild now" in the settings; WP-CLI command `wp videooptimizer index`.
 
 = 2.2.2 =
 * Video detail: a short API outage answers 503 with Retry-After instead of noindex; one visitor can no longer use up the lookup limit for everyone.

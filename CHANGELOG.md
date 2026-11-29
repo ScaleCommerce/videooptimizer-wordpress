@@ -2,7 +2,7 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [2.3.0] - 2026-11-29
 
 ### Upgrade
 - Video detail pages verify the uuid against an ownership index: a uuid that is not in a fresh, complete index answers 404 without an API call; needs the token permission `library:view`. WP-Cron event `videooptimizer_refresh_index` (default 15 min) builds it; sites with `DISABLE_WP_CRON` need a system cron `wp videooptimizer index --quiet`, multisite per site (`--url`) ([#35](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/35)).
