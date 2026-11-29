@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T08:45:30+00:00\n"
+"POT-Creation-Date: 2026-11-29T08:46:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: videooptimizer\n"
@@ -191,8 +191,8 @@ msgstr ""
 #: src/Editor/Elementor/Widget.php:139
 #: src/Render/Renderer.php:440
 #: src/Render/Renderer.php:540
-#: src/Render/Renderer.php:697
-#: src/Render/Renderer.php:1067
+#: src/Render/Renderer.php:694
+#: src/Render/Renderer.php:1066
 #: src/Woo/WooCommerce.php:330
 #: assets/src/admin/pages/Settings.js:638
 #: assets/src/blocks/media-split/index.js:119
@@ -377,7 +377,7 @@ msgid "Which part stays visible when the video is cropped. Not supported by the 
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:305
-#: src/Render/Renderer.php:656
+#: src/Render/Renderer.php:653
 #: assets/src/blocks/video-chapters/index.js:61
 msgid "Scenes"
 msgstr ""
@@ -620,7 +620,7 @@ msgid "Close video"
 msgstr ""
 
 #: src/Render/Assets.php:57
-#: src/Render/Renderer.php:967
+#: src/Render/Renderer.php:966
 msgid "Play video"
 msgstr ""
 
@@ -638,7 +638,7 @@ msgstr ""
 
 #. translators: %s: video title
 #: src/Render/Renderer.php:470
-#: src/Render/Renderer.php:762
+#: src/Render/Renderer.php:759
 #, php-format
 msgid "Play video: %s"
 msgstr ""
@@ -674,30 +674,24 @@ msgstr ""
 msgid "Scene %d"
 msgstr ""
 
-#. translators: 1: scene name or number, 2: start time
-#: src/Render/Renderer.php:636
-#, php-format
-msgid "%1$s · %2$s"
-msgstr ""
-
-#: src/Render/Renderer.php:966
+#: src/Render/Renderer.php:965
 msgid "Pause video"
 msgstr ""
 
-#: src/Render/Renderer.php:966
+#: src/Render/Renderer.php:965
 msgid "Pause background video"
 msgstr ""
 
-#: src/Render/Renderer.php:967
+#: src/Render/Renderer.php:966
 msgid "Play background video"
 msgstr ""
 
-#: src/Render/Renderer.php:1110
+#: src/Render/Renderer.php:1109
 msgid "No video selected yet."
 msgstr ""
 
 #. translators: %s: video uuid
-#: src/Render/Renderer.php:1112
+#: src/Render/Renderer.php:1111
 #, php-format
 msgid "The video %s could not be loaded (deleted, or VideoOptimizer is unreachable). Only editors see this notice."
 msgstr ""

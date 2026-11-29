@@ -633,12 +633,8 @@ class Renderer {
 					'type'         => 'button',
 					'class'        => 'vo-scene',
 					'data-vo-seek' => (string) $start,
-					'aria-label'   => sprintf(
-						/* translators: 1: scene name or number, 2: start time */
-						__( '%1$s · %2$s', 'videooptimizer' ),
-						$name,
-						$clock
-					),
+					// The visible text is the time, then the title: the name starts with it (WCAG 2.5.3).
+					'aria-label'   => $clock . ' ' . $name,
 				)
 			) . '><img' . self::attrs(
 				array(

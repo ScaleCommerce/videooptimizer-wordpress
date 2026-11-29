@@ -190,7 +190,7 @@ final class RendererTest extends TestCase {
 		$this->assertStringContainsString( 'data-vo-seek="8"', $html );
 		$this->assertStringContainsString( 'data-vo-seek="49"', $html );
 		$this->assertStringContainsString( 'data-vo-seek="81"', $html );
-		$this->assertStringContainsString( 'aria-label="Scene 2 · 00:49"', $html );
+		$this->assertStringContainsString( 'aria-label="00:49 Scene 2"', $html );
 		$this->assertStringContainsString( 'src="https://api.videooptimizer.eu/api/v1/videos/' . self::UUID . '/thumbnails/5"', $html );
 		$this->assertStringContainsString( 'width="320" height="180" alt="" loading="lazy" decoding="async"', $html );
 		$this->assertStringContainsString( 'data-vo-embed-base="https://player.videooptimizer.eu/embed/' . self::UUID . '"', $html );
@@ -225,9 +225,9 @@ final class RendererTest extends TestCase {
 			)
 		);
 
-		$this->assertStringContainsString( 'aria-label="Intro · 00:08"', $html );
-		$this->assertStringContainsString( 'aria-label="The demo · 00:32"', $html );
-		$this->assertStringContainsString( 'aria-label="Scene 3 · 00:57"', $html );
+		$this->assertStringContainsString( 'aria-label="00:08 Intro"', $html );
+		$this->assertStringContainsString( 'aria-label="00:32 The demo"', $html );
+		$this->assertStringContainsString( 'aria-label="00:57 Scene 3"', $html );
 		$this->assertStringContainsString( '<span class="vo-scene__title">Intro</span>', $html );
 		$this->assertStringContainsString( 'data-vo-autoload="https://player.videooptimizer.eu/embed/' . self::UUID . '"', $html );
 	}
