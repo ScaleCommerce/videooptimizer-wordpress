@@ -57,23 +57,72 @@ final class Settings {
 	 */
 	public static function defaults(): array {
 		return array(
-			'token'                => '',
-			'webhook_secret'       => '',
-			'default_library'      => '',
-			'default_player'       => 'hosted',
-			'default_presentation' => 'facade',
-			'media_integration'    => true,
-			'auto_send'            => false,
-			'transfer'             => 'auto',
-			'delete_behavior'      => 'ask',
-			'replace_core_video'   => true,
-			'woo_gallery'          => true,
-			'woo_gallery_position' => 'end',
-			'woo_tab'              => true,
-			'woo_tab_title'        => '',
-			'woo_hover'            => true,
-			'schema'               => true,
+			'token'                    => '',
+			'webhook_secret'           => '',
+			'default_library'          => '',
+			'default_player'           => 'hosted',
+			'default_presentation'     => 'facade',
+			'media_integration'        => true,
+			'auto_send'                => false,
+			'transfer'                 => 'auto',
+			'delete_behavior'          => 'ask',
+			'replace_core_video'       => true,
+			'woo_gallery'              => true,
+			'woo_gallery_position'     => 'end',
+			'woo_tab'                  => true,
+			'woo_tab_title'            => '',
+			'woo_hover'                => true,
+			'schema'                   => true,
+			'lookup_budget_site'       => 30,
+			'lookup_budget_client'     => 10,
+			'ownership_index_interval' => 15,
 		);
+	}
+
+	/**
+	 * Integer limits of the numeric settings: [min, max].
+	 */
+	public const INT_LIMITS = array(
+		'lookup_budget_site'       => array( 1, 1000 ),
+		'lookup_budget_client'     => array( 1, 1000 ),
+		'ownership_index_interval' => array( 5, 1440 ),
+	);
+
+	/**
+	 * Uncached video lookups per minute for the whole site (only used without a usable ownership index).
+	 */
+	public static function lookup_budget_site(): int {
+		return self::int_setting( 'lookup_budget_site' );
+	}
+
+	/**
+	 * Uncached video lookups per minute for one client.
+	 */
+	public static function lookup_budget_client(): int {
+		return self::int_setting( 'lookup_budget_client' );
+	}
+
+	/**
+	 * Refresh interval of the ownership index in minutes.
+	 */
+	public static function index_interval(): int {
+		return self::int_setting( 'ownership_index_interval' );
+	}
+
+	/**
+	 * A numeric setting, clamped to its limits (the default for missing or invalid values).
+	 *
+	 * @param string $key Setting key.
+	 */
+	private static function int_setting( string $key ): int {
+		$stored        = get_option( self::OPTION, array() );
+		$value         = is_array( $stored ) && isset( $stored[ $key ] ) ? $stored[ $key ] : null;
+		[ $min, $max ] = self::INT_LIMITS[ $key ];
+		if ( ! is_numeric( $value ) ) {
+			return (int) self::defaults()[ $key ];
+		}
+
+		return max( $min, min( $max, (int) $value ) );
 	}
 
 	/**
@@ -158,6 +207,12 @@ final class Settings {
 		foreach ( $enums as $key => $allowed ) {
 			if ( isset( $input[ $key ] ) && in_array( $input[ $key ], $allowed, true ) ) {
 				$current[ $key ] = $input[ $key ];
+			}
+		}
+
+		foreach ( self::INT_LIMITS as $key => $limits ) {
+			if ( array_key_exists( $key, $input ) && is_numeric( $input[ $key ] ) ) {
+				$current[ $key ] = max( $limits[0], min( $limits[1], (int) $input[ $key ] ) );
 			}
 		}
 

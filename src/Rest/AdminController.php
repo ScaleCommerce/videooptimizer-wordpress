@@ -15,6 +15,7 @@ use ScaleCommerce\VideoOptimizer\Media\DeleteOffers;
 use ScaleCommerce\VideoOptimizer\Media\Usage;
 use ScaleCommerce\VideoOptimizer\Media\Sender;
 use ScaleCommerce\VideoOptimizer\Render\EmbedRepository;
+use ScaleCommerce\VideoOptimizer\Render\OwnershipIndex;
 use ScaleCommerce\VideoOptimizer\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -73,19 +74,28 @@ class AdminController {
 	/**
 	 * Constructor.
 	 *
-	 * @param Settings        $settings      Settings.
-	 * @param Client          $client        API client.
-	 * @param EmbedRepository $embeds        Embed cache.
-	 * @param Attachments     $attachments   Attachment mapping.
-	 * @param DeleteOffers    $delete_offers Delete offers.
+	 * @param Settings            $settings      Settings.
+	 * @param Client              $client        API client.
+	 * @param EmbedRepository     $embeds        Embed cache.
+	 * @param Attachments         $attachments   Attachment mapping.
+	 * @param DeleteOffers        $delete_offers Delete offers.
+	 * @param OwnershipIndex|null $index     Ownership index (status and manual rebuild).
 	 */
-	public function __construct( Settings $settings, Client $client, EmbedRepository $embeds, Attachments $attachments, DeleteOffers $delete_offers ) {
+	public function __construct( Settings $settings, Client $client, EmbedRepository $embeds, Attachments $attachments, DeleteOffers $delete_offers, ?OwnershipIndex $index = null ) {
+		$this->index         = $index;
 		$this->settings      = $settings;
 		$this->client        = $client;
 		$this->embeds        = $embeds;
 		$this->attachments   = $attachments;
 		$this->delete_offers = $delete_offers;
 	}
+
+	/**
+	 * Ownership index.
+	 *
+	 * @var OwnershipIndex|null
+	 */
+	private ?OwnershipIndex $index;
 
 	/**
 	 * Hooks registration.
@@ -106,6 +116,7 @@ class AdminController {
 			array( 'POST', '/settings', 'save_settings', 'manage_options' ),
 			array( 'DELETE', '/settings/token', 'delete_token', 'manage_options' ),
 			array( 'POST', '/settings/test', 'test_connection', 'manage_options' ),
+			array( 'POST', '/settings/index', 'rebuild_index', 'manage_options' ),
 
 			array( 'GET', '/libraries', 'list_libraries', 'upload_files' ),
 			array( 'POST', '/libraries', 'create_library', 'manage_options' ),
@@ -264,7 +275,46 @@ class AdminController {
 	 * @return array<string, mixed>
 	 */
 	private function get_settings(): array {
-		return $this->settings->public_view() + array( 'webhook_url' => rest_url( self::NAMESPACE . '/webhook' ) );
+		return $this->settings->public_view() + array(
+			'webhook_url'     => rest_url( self::NAMESPACE . '/webhook' ),
+			'ownership_index' => $this->index_state(),
+		);
+	}
+
+	/**
+	 * Index state for the settings page (build time formatted in the site's locale).
+	 *
+	 * @return array<string, mixed>|null
+	 */
+	private function index_state(): ?array {
+		if ( null === $this->index ) {
+			return null;
+		}
+		$state                  = $this->index->status();
+		$state['built_at_text'] = $state['built_at'] > 0 ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $state['built_at'] ) : '';
+
+		return $state;
+	}
+
+	/**
+	 * Rebuilds the ownership index now.
+	 *
+	 * @return array<string, mixed>|\WP_Error
+	 */
+	private function rebuild_index() {
+		if ( null === $this->index || null === $this->settings->token() ) {
+			return new \WP_Error( 'videooptimizer_no_token', __( 'Please connect VideoOptimizer first.', 'videooptimizer' ), array( 'status' => 400 ) );
+		}
+		$result = $this->index->build();
+		if ( 'ok' !== $result['status'] ) {
+			return new \WP_Error(
+				'videooptimizer_index_' . $result['status'],
+				'locked' === $result['status'] ? __( 'The index is being rebuilt right now. Please try again in a minute.', 'videooptimizer' ) : __( 'The index could not be built. The previous one is kept.', 'videooptimizer' ),
+				array( 'status' => 'locked' === $result['status'] ? 409 : 502 )
+			);
+		}
+
+		return $this->get_settings();
 	}
 
 	/**
@@ -447,6 +497,7 @@ class AdminController {
 		$this->client->delete_library( (string) $request['id'] );
 		delete_transient( Sender::LIBRARY_CACHE );
 		$this->forget_embeds( $uuids );
+		do_action( 'videooptimizer_index_remove_library', (string) $request['id'] );
 
 		return array( 'deleted' => true );
 	}
@@ -468,6 +519,7 @@ class AdminController {
 
 		$result = $this->client->reprocess_library( (string) $request['id'], $force );
 		$this->forget_embeds( $this->library_video_uuids( (string) $request['id'] ) );
+		do_action( 'videooptimizer_index_reset_library', (string) $request['id'] );
 
 		return $result;
 	}
@@ -633,7 +685,16 @@ class AdminController {
 			unset( $payload['title'] );
 		}
 
-		return $this->client->ingest_url( $payload );
+		$video = $this->client->ingest_url( $payload );
+		do_action(
+			'videooptimizer_index_update',
+			$video + array(
+				'status'     => 'processing',
+				'library_id' => $payload['library_id'] ?? '',
+			)
+		);
+
+		return $video;
 	}
 
 	/**
@@ -683,7 +744,17 @@ class AdminController {
 		}
 		$payload += $fields;
 
-		return $this->client->complete_upload( $payload );
+		$video = $this->client->complete_upload( $payload );
+		do_action(
+			'videooptimizer_index_update',
+			$video + array(
+				'status'     => 'processing',
+				'library_id' => $payload['libraryId'] ?? '',
+				'uuid'       => $payload['uuid'] ?? '',
+			)
+		);
+
+		return $video;
 	}
 
 	/**
@@ -724,6 +795,7 @@ class AdminController {
 		$uuid     = (string) $request['uuid'];
 		$result   = $this->client->update_video( $uuid, $payload );
 		$this->embeds->forget( $uuid );
+		do_action( 'videooptimizer_index_update', $result );
 
 		return $result;
 	}
@@ -738,6 +810,7 @@ class AdminController {
 		$uuid = (string) $request['uuid'];
 		$this->client->delete_video( $uuid );
 		$this->embeds->forget( $uuid );
+		do_action( 'videooptimizer_index_remove', $uuid );
 		foreach ( $this->attachments->find_by_uuid( $uuid ) as $id ) {
 			$this->attachments->unlink( $id );
 		}

@@ -24,6 +24,8 @@ defined( 'ABSPATH' ) || exit;
  *     wp videooptimizer videos
  *     wp videooptimizer send 123
  *     wp videooptimizer sync
+ *     wp videooptimizer index
+ *     wp videooptimizer index --status
  */
 class Command {
 
@@ -182,5 +184,61 @@ class Command {
 			wp_cache_flush();
 		}
 		\WP_CLI::success( 'Embed cache flushed.' );
+	}
+
+	/**
+	 * Builds the ownership index (all videos of the organization) or shows its state.
+	 *
+	 * Video detail pages verify a uuid from the URL against this snapshot instead of asking the API
+	 * once per uuid. WP-Cron rebuilds it at the configured interval; on sites with DISABLE_WP_CRON run
+	 * this command from the system cron (see the README).
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--status]
+	 * : Only show the current state, do not build.
+	 *
+	 * [--format=<format>]
+	 * : With --status: table, json, yaml.
+	 * ---
+	 * default: table
+	 * ---
+	 *
+	 * @param array<int, string>    $args  Positional args.
+	 * @param array<string, string> $assoc Assoc args.
+	 */
+	public function index( array $args, array $assoc ): void {
+		unset( $args );
+		$index = $this->plugin->index;
+		if ( isset( $assoc['status'] ) ) {
+			$status = $index->status();
+			$row    = array(
+				'videos'   => $status['count'],
+				'built_at' => $status['built_at'] > 0 ? gmdate( 'Y-m-d H:i:s', $status['built_at'] ) . ' UTC' : 'never',
+				'complete' => $status['complete'] ? 'yes' : 'no',
+				'fresh'    => $status['fresh'] ? 'yes' : 'no',
+				'interval' => $status['interval'] . ' min',
+				'next_run' => $status['next_run'] > 0 ? gmdate( 'Y-m-d H:i:s', $status['next_run'] ) . ' UTC' : 'not scheduled',
+			);
+			\WP_CLI\Utils\format_items( $assoc['format'] ?? 'table', array( $row ), array_keys( $row ) );
+
+			return;
+		}
+		if ( null === $this->plugin->settings->token() ) {
+			\WP_CLI::error( 'No usable API token configured.' );
+		}
+		$result = $index->build();
+		if ( 'locked' === $result['status'] ) {
+			\WP_CLI::warning( 'Another build is running; nothing to do.' );
+
+			return;
+		}
+		if ( 'failed' === $result['status'] ) {
+			\WP_CLI::error( 'The API could not be reached or rejected the token; the previous index is kept.' );
+		}
+		if ( ! $result['complete'] ) {
+			\WP_CLI::warning( 'The index is incomplete (time or page budget reached): unknown uuids are still verified one by one.' );
+		}
+		\WP_CLI::success( sprintf( '%d video(s) indexed in %d request(s).', $result['count'], $result['pages'] ) );
 	}
 }

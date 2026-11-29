@@ -8,11 +8,12 @@
 namespace ScaleCommerce\VideoOptimizer;
 
 use ScaleCommerce\VideoOptimizer\Media\StatusSync;
+use ScaleCommerce\VideoOptimizer\Render\OwnershipIndex;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Keeps activation side effects minimal: seed default settings and (un)schedule the status sync.
+ * Keeps activation side effects minimal: seed default settings and (un)schedule the status sync and the ownership index refresh.
  */
 final class Lifecycle {
 
@@ -24,6 +25,7 @@ final class Lifecycle {
 			add_option( Settings\Settings::OPTION, Settings\Settings::defaults() );
 		}
 		StatusSync::schedule();
+		OwnershipIndex::schedule();
 	}
 
 	/**
@@ -31,5 +33,6 @@ final class Lifecycle {
 	 */
 	public static function deactivate(): void {
 		StatusSync::unschedule();
+		OwnershipIndex::unschedule();
 	}
 }

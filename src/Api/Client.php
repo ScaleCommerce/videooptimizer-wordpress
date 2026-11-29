@@ -224,6 +224,39 @@ class Client {
 	}
 
 	/**
+	 * One page of the organization's videos (all libraries) with a strictly validated envelope: a
+	 * 2xx answer without `data` (list) and `pagination.has_more` (bool, plus `next_cursor` when true)
+	 * is an error, so a malformed body can never pass for an empty list.
+	 *
+	 * @param string|null $cursor Pagination cursor.
+	 * @return array{items: array<int, array<string, mixed>>, next_cursor: ?string}
+	 * @throws ApiException When the response has an unexpected shape.
+	 */
+	public function list_videos_checked( ?string $cursor = null ): array {
+		$query = array( 'limit' => self::PAGE_LIMIT );
+		if ( null !== $cursor && '' !== $cursor ) {
+			$query['cursor'] = $cursor;
+		}
+		$body       = $this->request( 'GET', '/videos', null, $query )['body'];
+		$pagination = $body['pagination'] ?? null;
+		if ( ! is_array( $body['data'] ?? null ) || ! is_array( $pagination ) || ! is_bool( $pagination['has_more'] ?? null ) ) {
+			throw new ApiException( 'Unexpected response from the video list.', 502 );
+		}
+		$next = null;
+		if ( true === $pagination['has_more'] ) {
+			if ( ! is_string( $pagination['next_cursor'] ?? null ) || '' === $pagination['next_cursor'] ) {
+				throw new ApiException( 'Unexpected response from the video list.', 502 );
+			}
+			$next = $pagination['next_cursor'];
+		}
+
+		return array(
+			'items'       => self::list_of_arrays( $body['data'] ),
+			'next_cursor' => $next,
+		);
+	}
+
+	/**
 	 * Every video (all pages), optionally of one library.
 	 *
 	 * @param string|null $library_id Optional library filter.
@@ -577,7 +610,7 @@ class Client {
 			}
 
 			$status = (int) wp_remote_retrieve_response_code( $response );
-			// Respect Retry-After once; paginated loops can trip the 120 req/min limit.
+			// Respect Retry-After once; paginated loops count against the API's read limit (600 reads/min per token).
 			if ( 429 === $status && $retry_429 && 0 === $attempt ) {
 				sleep( self::retry_after( wp_remote_retrieve_header( $response, 'retry-after' ) ) );
 				continue;

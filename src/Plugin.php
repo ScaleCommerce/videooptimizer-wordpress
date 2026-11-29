@@ -22,6 +22,7 @@ use ScaleCommerce\VideoOptimizer\Render\Assets;
 use ScaleCommerce\VideoOptimizer\Render\DetailPage;
 use ScaleCommerce\VideoOptimizer\Render\EmbedRepository;
 use ScaleCommerce\VideoOptimizer\Render\Ownership;
+use ScaleCommerce\VideoOptimizer\Render\OwnershipIndex;
 use ScaleCommerce\VideoOptimizer\Render\Renderer;
 use ScaleCommerce\VideoOptimizer\Render\TemporaryResponse;
 use ScaleCommerce\VideoOptimizer\Render\VideoLists;
@@ -72,6 +73,13 @@ final class Plugin {
 	 * @var Assets
 	 */
 	public readonly Assets $assets;
+
+	/**
+	 * Snapshot of the organization's videos.
+	 *
+	 * @var OwnershipIndex
+	 */
+	public readonly OwnershipIndex $index;
 
 	/**
 	 * Video list pages.
@@ -130,7 +138,9 @@ final class Plugin {
 		$this->client        = new Client( fn (): ?string => $this->settings->token(), Settings::api_base_url() );
 		$this->embeds        = new EmbedRepository( $this->client );
 		$this->assets        = new Assets();
-		$this->ownership     = new Ownership( $this->client, fn (): string => substr( md5( (string) $this->settings->token() ), 0, 10 ) );
+		$fingerprint         = fn (): string => substr( md5( (string) $this->settings->token() ), 0, 10 );
+		$this->index         = new OwnershipIndex( $this->client, $fingerprint );
+		$this->ownership     = new Ownership( $this->client, $fingerprint, $this->index );
 		$this->lists         = new VideoLists( $this->client, $this->ownership );
 		$this->detail        = new DetailPage( $this->embeds, $this->ownership );
 		$this->renderer      = new Renderer( $this->embeds, $this->settings, $this->assets, $this->lists, $this->detail );
@@ -160,11 +170,12 @@ final class Plugin {
 		$plugin->page_cache->register_hooks();
 		$plugin->lists->register_hooks();
 		$plugin->ownership->register_hooks();
+		$plugin->index->register_hooks();
 		$plugin->detail->register_hooks();
 		TemporaryResponse::register_hooks();
 		( new Blocks( $plugin->renderer ) )->register_hooks();
 		( new Shortcode( $plugin->renderer ) )->register_hooks();
-		( new AdminController( $plugin->settings, $plugin->client, $plugin->embeds, $plugin->attachments, $plugin->delete_offers ) )->register_hooks();
+		( new AdminController( $plugin->settings, $plugin->client, $plugin->embeds, $plugin->attachments, $plugin->delete_offers, $plugin->index ) )->register_hooks();
 		$plugin->delete_offers->register_hooks();
 		( new WebhookController( $plugin->settings, $plugin->embeds, $plugin->attachments ) )->register_hooks();
 		( new StatusSync( $plugin->attachments ) )->register_hooks();

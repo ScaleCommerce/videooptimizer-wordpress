@@ -52,13 +52,22 @@ class Ownership {
 	private $fingerprint;
 
 	/**
+	 * Ownership index (null: not used).
+	 *
+	 * @var OwnershipIndex|null
+	 */
+	private ?OwnershipIndex $index;
+
+	/**
 	 * Constructor.
 	 *
-	 * @param Client        $client      API client.
-	 * @param callable|null $fingerprint Returns a short fingerprint of the token (keys change with the token).
+	 * @param Client              $client      API client.
+	 * @param callable|null       $fingerprint Returns a short fingerprint of the token (keys change with the token).
+	 * @param OwnershipIndex|null $index Snapshot of the organization's videos (null: per-uuid lookups only).
 	 */
-	public function __construct( Client $client, ?callable $fingerprint = null ) {
+	public function __construct( Client $client, ?callable $fingerprint = null, ?OwnershipIndex $index = null ) {
 		$this->client      = $client;
+		$this->index       = $index;
 		$this->fingerprint = $fingerprint ?? static fn (): string => '';
 	}
 
@@ -141,10 +150,32 @@ class Ownership {
 		if ( isset( $this->memo[ $uuid ] ) ) {
 			return $this->memo[ $uuid ];
 		}
+		// A cached positive verdict (seeded by a list page or an earlier lookup) needs no snapshot.
 		$key    = $this->key( $uuid );
 		$cached = get_transient( $key );
+		if ( is_array( $cached ) && self::FOUND === ( $cached['state'] ?? null ) ) {
+			$this->memo[ $uuid ] = array( self::FOUND, (string) ( $cached['library'] ?? '' ) );
+
+			return $this->memo[ $uuid ];
+		}
+		// A fresh snapshot of the organization answers "found" without an API call and wins over a
+		// cached negative or temporary result (the video may have appeared since).
+		$known = $this->index?->lookup( $uuid );
+		if ( null !== $known && true === $known['found'] ) {
+			$this->memo[ $uuid ] = array( self::FOUND, $known['library'] ?? '' );
+
+			return $this->memo[ $uuid ];
+		}
 		if ( is_array( $cached ) && isset( $cached['state'] ) ) {
 			$this->memo[ $uuid ] = array( (string) $cached['state'], (string) ( $cached['library'] ?? '' ) );
+
+			return $this->memo[ $uuid ];
+		}
+
+		// A fresh complete snapshot proves the video is not ours (or does not exist): no API call, and
+		// not cached either, so it is found as soon as the snapshot knows it.
+		if ( null !== $known ) {
+			$this->memo[ $uuid ] = array( self::NOT_FOUND, '' );
 
 			return $this->memo[ $uuid ];
 		}
