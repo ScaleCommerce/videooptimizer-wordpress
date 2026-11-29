@@ -67,9 +67,14 @@ jobs:
           exclude-checks: plugin_updater
 
   e2e:
-    name: E2E (Playwright, fake API)
+    name: E2E (Playwright, fake API, WordPress ${{ matrix.wp }})
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # latest and the minimum supported version ("Requires at least", newest patch release)
+        wp: [latest, '6.6.12']
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -89,8 +94,14 @@ jobs:
         run: |
           nohup node tests/e2e/fake-api/server.js > fake-api.log 2>&1 &
           for i in $(seq 1 20); do curl -fs http://localhost:4710/__health && break; sleep 1; done
+      - name: Pin the WordPress version
+        if: matrix.wp != 'latest'
+        run: echo '{"core":"https://wordpress.org/wordpress-${{ matrix.wp }}.zip"}' > .wp-env.override.json
       - name: Start WordPress (wp-env)
         run: npx wp-env start
+      - name: Check the WordPress version
+        if: matrix.wp != 'latest'
+        run: npx wp-env run tests-cli wp core version | tee /dev/stderr | grep -qx '${{ matrix.wp }}'
       - run: bash tests/e2e/bin/wp-env-prepare.sh
       - run: npm run test:e2e
         env:
@@ -100,7 +111,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.wp }}
           path: |
             playwright-report
             test-results

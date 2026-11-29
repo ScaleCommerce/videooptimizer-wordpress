@@ -1,10 +1,10 @@
 === VideoOptimizer ===
 Contributors: scalecommerce
 Tags: video, hls, woocommerce, product video, cdn
-Requires at least: 6.5
+Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -33,7 +33,7 @@ This plugin connects WordPress and WooCommerce to your [VideoOptimizer](https://
 = Requirements =
 
 * A VideoOptimizer account and an organization API token (Organization → API tokens).
-* PHP 8.1+, WordPress 6.5+. WooCommerce 8.0+ and Elementor are optional.
+* PHP 8.1+, WordPress 6.6+. WooCommerce 8.0+ and Elementor are optional.
 
 == External services ==
 
@@ -84,6 +84,9 @@ Videos embedded with VideoOptimizer blocks are no longer shown; media library vi
 5. Settings.
 
 == Changelog ==
+
+= 2.4.1 =
+* Requires WordPress 6.6: on 6.5 the blocks and the admin page did not load.
 
 = 2.4.0 =
 * Block editor: spotlight and grid texts are edited inline, focal point with the WordPress focal point picker, options shown only where they apply.

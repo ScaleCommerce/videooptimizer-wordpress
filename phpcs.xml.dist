@@ -14,7 +14,7 @@
 	<arg value="sp"/>
 	<arg name="parallel" value="8"/>
 
-	<config name="minimum_wp_version" value="6.5"/>
+	<config name="minimum_wp_version" value="6.6"/>
 	<config name="testVersion" value="8.1-"/>
 
 	<rule ref="PHPCompatibilityWP"/>
