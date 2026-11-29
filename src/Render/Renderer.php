@@ -920,7 +920,11 @@ class Renderer {
 			$attrs['crossorigin'] = 'anonymous';
 		}
 
-		return '<video' . self::attrs( $attrs ) . '>' . $sources . $tracks . '</video>';
+		// Without native controls the visitor needs a visible, keyboard-reachable way to pause and
+		// start (WCAG 2.2.2, 2.1.1); it also stays usable when the theme makes the video static.
+		$toggle = $direct && ! $controls ? $this->hero_toggle( true ) : '';
+
+		return '<video' . self::attrs( $attrs ) . '>' . $sources . $tracks . '</video>' . $toggle;
 	}
 
 	/**
@@ -954,19 +958,24 @@ class Renderer {
 	}
 
 	/**
-	 * Pause/play button for the looping background video (WCAG 2.2.2). Hidden until the frontend
-	 * script runs, because without it the video does not play at all.
+	 * Pause/play button (WCAG 2.2.2): for the looping background video and for a native player
+	 * without controls. Hidden until the frontend script runs, because without it the video does
+	 * not play at all (background) or cannot be controlled.
+	 *
+	 * @param bool $native Button of a native player (not of the hero background).
 	 */
-	private function hero_toggle(): string {
-		$pause = __( 'Pause background video', 'videooptimizer' );
+	private function hero_toggle( bool $native = false ): string {
+		$pause = $native ? __( 'Pause video', 'videooptimizer' ) : __( 'Pause background video', 'videooptimizer' );
+		$play  = $native ? __( 'Play video', 'videooptimizer' ) : __( 'Play background video', 'videooptimizer' );
 
 		return '<button' . self::attrs(
 			array(
 				'type'                => 'button',
-				'class'               => 'vo-bg-hero__toggle',
-				'data-vo-hero-toggle' => true,
+				'class'               => 'vo-bg-hero__toggle' . ( $native ? ' vo-native__toggle' : '' ),
+				'data-vo-hero-toggle' => $native ? null : true,
+				'data-vo-native-toggle' => $native ? true : null,
 				'data-label-pause'    => $pause,
-				'data-label-play'     => __( 'Play background video', 'videooptimizer' ),
+				'data-label-play'     => $play,
 				'aria-label'          => $pause,
 				'hidden'              => true,
 			)

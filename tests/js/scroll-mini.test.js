@@ -149,6 +149,21 @@ describe( 'play while scrolling (native)', () => {
 		expect( video.controls ).toBe( true );
 	} );
 
+	it( 'drops the pause button when the browser controls take over', async () => {
+		setViewport( { reduced: true } );
+		load(
+			`<div class="vo-frame"><video class="vo-native" muted preload="none" data-vo-scroll-play data-vo-tap src="${ MP4 }"></video><button type="button" data-vo-native-toggle hidden></button></div>`
+		);
+		const video = document.querySelector( 'video' );
+		intersect( video, 1 );
+		await flush();
+
+		expect( video.controls ).toBe( true );
+		expect(
+			document.querySelector( '[data-vo-native-toggle]' )
+		).toBeNull();
+	} );
+
 	it( 'never autoplays with Save-Data', async () => {
 		window.navigator.connection = { saveData: true };
 		load( scrollVideo() );

@@ -2,14 +2,14 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: VideoOptimizer 2.1.0\n"
+"Project-Id-Version: VideoOptimizer 2.2.1\n"
 "Report-Msgid-Bugs-To: https://github.com/ScaleCommerce/videooptimizer-wordpress/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T00:15:44+00:00\n"
+"POT-Creation-Date: 2026-11-29T08:45:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: videooptimizer\n"
@@ -189,10 +189,10 @@ msgstr ""
 #: src/Editor/Elementor/Widget.php:115
 #: src/Editor/Elementor/Widget.php:129
 #: src/Editor/Elementor/Widget.php:139
-#: src/Render/Renderer.php:436
-#: src/Render/Renderer.php:536
-#: src/Render/Renderer.php:667
-#: src/Render/Renderer.php:1028
+#: src/Render/Renderer.php:440
+#: src/Render/Renderer.php:540
+#: src/Render/Renderer.php:697
+#: src/Render/Renderer.php:1067
 #: src/Woo/WooCommerce.php:330
 #: assets/src/admin/pages/Settings.js:638
 #: assets/src/blocks/media-split/index.js:119
@@ -377,7 +377,7 @@ msgid "Which part stays visible when the video is cropped. Not supported by the 
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:305
-#: src/Render/Renderer.php:626
+#: src/Render/Renderer.php:656
 #: assets/src/blocks/video-chapters/index.js:61
 msgid "Scenes"
 msgstr ""
@@ -620,6 +620,7 @@ msgid "Close video"
 msgstr ""
 
 #: src/Render/Assets.php:57
+#: src/Render/Renderer.php:967
 msgid "Play video"
 msgstr ""
 
@@ -627,72 +628,76 @@ msgstr ""
 msgid "Close mini player"
 msgstr ""
 
-#: src/Render/Renderer.php:402
+#: src/Render/Renderer.php:406
 msgid "The videos are temporarily unavailable."
 msgstr ""
 
-#: src/Render/Renderer.php:416
+#: src/Render/Renderer.php:420
 msgid "There are no videos yet."
 msgstr ""
 
 #. translators: %s: video title
-#: src/Render/Renderer.php:466
-#: src/Render/Renderer.php:732
+#: src/Render/Renderer.php:470
+#: src/Render/Renderer.php:762
 #, php-format
 msgid "Play video: %s"
 msgstr ""
 
-#: src/Render/Renderer.php:481
+#: src/Render/Renderer.php:485
 msgid "Video pages"
 msgstr ""
 
-#: src/Render/Renderer.php:483
+#: src/Render/Renderer.php:487
 msgid "First page"
 msgstr ""
 
-#: src/Render/Renderer.php:486
+#: src/Render/Renderer.php:490
 msgid "Next page"
 msgstr ""
 
-#: src/Render/Renderer.php:505
+#: src/Render/Renderer.php:509
 msgid "The video list could not be loaded. Check the API token and the library. Only editors see this notice."
 msgstr ""
 
-#: src/Render/Renderer.php:521
-#: src/Render/Renderer.php:533
+#: src/Render/Renderer.php:525
+#: src/Render/Renderer.php:537
 msgid "This video is temporarily unavailable."
 msgstr ""
 
-#: src/Render/Renderer.php:524
+#: src/Render/Renderer.php:528
 msgid "This video could not be found."
 msgstr ""
 
 #. translators: %d: scene number
-#: src/Render/Renderer.php:596
+#: src/Render/Renderer.php:626
 #, php-format
 msgid "Scene %d"
 msgstr ""
 
 #. translators: 1: scene name or number, 2: start time
-#: src/Render/Renderer.php:606
+#: src/Render/Renderer.php:636
 #, php-format
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: src/Render/Renderer.php:929
+#: src/Render/Renderer.php:966
+msgid "Pause video"
+msgstr ""
+
+#: src/Render/Renderer.php:966
 msgid "Pause background video"
 msgstr ""
 
-#: src/Render/Renderer.php:937
+#: src/Render/Renderer.php:967
 msgid "Play background video"
 msgstr ""
 
-#: src/Render/Renderer.php:1071
+#: src/Render/Renderer.php:1110
 msgid "No video selected yet."
 msgstr ""
 
 #. translators: %s: video uuid
-#: src/Render/Renderer.php:1073
+#: src/Render/Renderer.php:1112
 #, php-format
 msgid "The video %s could not be loaded (deleted, or VideoOptimizer is unreachable). Only editors see this notice."
 msgstr ""

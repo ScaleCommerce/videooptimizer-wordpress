@@ -140,6 +140,7 @@ The theme of the organization/library/video (VideoOptimizer app) is applied to t
 | `loopButton` | `loop` |
 | `preload` | `none` stays `none`; `auto` and `metadata` become `metadata` for above-the-fold videos (native players never buffer segments before playback); deferred videos never preload. Only a prioritised background hero buffers eagerly |
 | `interactive: false` | `pointer-events: none`, no controls (unless the block sets `controls` explicitly), only for videos that autoplay directly |
+| controls off (theme or `controls="0"`) on a directly shown video | a visible pause/play button (keyboard reachable, label switches "Pause video" / "Play video") in the bottom right corner of the video, also with `interactive: false` |
 | `fullscreenButton`, `playbackSpeed` | `controlslist="nofullscreen noplaybackrate"` |
 | `pictureInPicture` | `disablepictureinpicture` |
 | `accentColor` | `--vo-player-accent` (controls, focus ring) |

@@ -366,6 +366,40 @@ final class RendererTest extends TestCase {
 		$this->assertStringContainsString( 'class="vo-native vo-native--static"', $html );
 	}
 
+	public function test_a_direct_native_video_without_controls_gets_a_visible_toggle(): void {
+		$auto = $this->native_with_theme(
+			array(
+				'controls' => false,
+				'autoplay' => true,
+			)
+		);
+		$this->assertStringContainsString( 'data-vo-native-toggle', $auto );
+		$this->assertStringContainsString( 'class="vo-bg-hero__toggle vo-native__toggle"', $auto );
+		$this->assertStringContainsString( 'data-label-pause="Pause video" data-label-play="Play video" aria-label="Pause video"', $auto );
+		$this->assertMatchesRegularExpression( '#</video><button type="button"[^>]*data-vo-native-toggle#', $auto, 'next to the video, inside the frame' );
+
+		$static = $this->native_with_theme(
+			array(
+				'interactive' => false,
+				'autoplay'    => true,
+			)
+		);
+		$this->assertStringContainsString( 'vo-native--static', $static );
+		$this->assertStringContainsString( 'data-vo-native-toggle', $static, 'a design element stays pausable' );
+
+		$off = $this->native_with_theme( array(), array( 'controls' => '0' ) );
+		$this->assertStringContainsString( 'data-vo-native-toggle', $off, 'a video without controls must be startable by keyboard' );
+	}
+
+	public function test_players_with_controls_or_behind_a_facade_have_no_toggle(): void {
+		$this->assertStringNotContainsString( 'data-vo-native-toggle', $this->native_with_theme( array() ) );
+		$this->assertStringNotContainsString(
+			'data-vo-native-toggle',
+			$this->native_with_theme( array(), array( 'presentation' => 'facade', 'controls' => '0' ) ),
+			'the player behind a facade is started by the visitor'
+		);
+	}
+
 	public function test_theme_interactive_false_without_autoplay_stays_usable(): void {
 		$html = $this->native_with_theme( array( 'interactive' => false ) );
 
