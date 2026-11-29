@@ -466,3 +466,12 @@
 		font-size: 12px;
 	}
 }
+
+.vo-admin__errors {
+	max-width: 960px;
+	margin-bottom: 16px;
+
+	.components-notice {
+		margin: 0 0 8px;
+	}
+}
