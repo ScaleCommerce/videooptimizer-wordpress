@@ -2,7 +2,7 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [2.3.1] - 2026-11-29
 
 ### Upgrade
 - The admin page prints the `VideoOptimizer` heading and `<hr class="wp-header-end">` from PHP before the app root; the app header no longer contains the `h1` and the content wrapper is a `div` instead of `main`. Custom CSS targeting `.vo-admin__title` or `main.vo-admin__main` needs to follow ([#39](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/39)).
