@@ -40,39 +40,42 @@ msgstr "https://scale.sc"
 
 #: src/Admin/AdminPage.php:68
 #: src/Editor/Elementor/Widget.php:153
-#: assets/src/admin/index.js:71
-#: assets/src/blocks/video-grid/index.js:37
+#: assets/src/admin/index.js:69
+#: assets/src/admin/index.js:104
+#: assets/src/blocks/video-grid/index.js:38
 #: assets/src/blocks/video-list/index.js:32
 msgid "Videos"
 msgstr "Videos"
 
 #: src/Admin/AdminPage.php:69
-#: assets/src/admin/index.js:74
+#: assets/src/admin/index.js:65
+#: assets/src/admin/index.js:107
 msgid "Libraries"
 msgstr "Bibliotheken"
 
 #: src/Admin/AdminPage.php:70
-#: src/Admin/AdminPage.php:186
-#: assets/src/admin/index.js:79
+#: src/Admin/AdminPage.php:187
+#: assets/src/admin/index.js:66
+#: assets/src/admin/index.js:112
 #: assets/src/admin/pages/Send.js:139
-#: assets/src/media/index.js:55
+#: assets/src/media/index.js:56
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: src/Admin/AdminPage.php:77
+#: src/Admin/AdminPage.php:78
 #: src/Woo/WooCommerce.php:109
 msgid "Loading…"
 msgstr "Wird geladen …"
 
-#: src/Admin/AdminPage.php:143
+#: src/Admin/AdminPage.php:144
 msgid "The stored API token can no longer be decrypted (the security keys in wp-config.php changed). Please enter it again."
 msgstr "Das gespeicherte API-Token kann nicht mehr entschlüsselt werden (die Sicherheitsschlüssel in der wp-config.php wurden geändert). Bitte geben Sie es erneut ein."
 
-#: src/Admin/AdminPage.php:144
+#: src/Admin/AdminPage.php:145
 msgid "Almost done — connect your VideoOptimizer account to deliver fast, adaptive video."
 msgstr "Fast geschafft – verbinden Sie Ihr VideoOptimizer-Konto, um Videos schnell und adaptiv auszuliefern."
 
-#: src/Admin/AdminPage.php:147
+#: src/Admin/AdminPage.php:148
 msgid "Connect now"
 msgstr "Jetzt verbinden"
 
@@ -127,17 +130,16 @@ msgid "The VideoOptimizer request failed."
 msgstr "Die Anfrage an VideoOptimizer ist fehlgeschlagen."
 
 #: src/Editor/Elementor/Widget.php:102
-#: assets/src/blocks/shared/editor.js:38
 msgid "Default (VideoOptimizer player settings)"
 msgstr "Standard (Player-Einstellungen aus VideoOptimizer)"
 
 #: src/Editor/Elementor/Widget.php:103
-#: assets/src/blocks/shared/editor.js:44
+#: assets/src/blocks/shared/editor.js:41
 msgid "On"
 msgstr "An"
 
 #: src/Editor/Elementor/Widget.php:104
-#: assets/src/blocks/shared/editor.js:45
+#: assets/src/blocks/shared/editor.js:42
 msgid "Off"
 msgstr "Aus"
 
@@ -150,9 +152,9 @@ msgstr "Aus"
 #: src/Render/Renderer.php:695
 #: src/Render/Renderer.php:1067
 #: src/Woo/WooCommerce.php:330
-#: assets/src/admin/pages/Settings.js:791
+#: assets/src/admin/pages/Settings.js:843
 #: assets/src/blocks/media-split/index.js:119
-#: assets/src/blocks/shared/editor.js:386
+#: assets/src/blocks/shared/editor.js:380
 msgid "Video"
 msgstr "Video"
 
@@ -179,12 +181,12 @@ msgid "Video grid"
 msgstr "Video-Raster"
 
 #: src/Editor/Elementor/Widget.php:146
-#: assets/src/blocks/video-grid/index.js:67
+#: assets/src/blocks/video-grid/index.js:68
 msgid "Label"
 msgstr "Beschriftung"
 
 #: src/Editor/Elementor/Widget.php:163
-#: assets/src/blocks/video-grid/index.js:151
+#: assets/src/blocks/video-grid/index.js:152
 #: assets/src/blocks/video-list/index.js:99
 msgid "Columns"
 msgstr "Spalten"
@@ -208,7 +210,7 @@ msgstr "Dachzeile"
 #: assets/src/blocks/background-hero/index.js:138
 #: assets/src/blocks/media-split/index.js:25
 #: assets/src/blocks/spotlight/index.js:36
-#: assets/src/blocks/video-grid/index.js:134
+#: assets/src/blocks/video-grid/index.js:135
 #: assets/src/blocks/video-list/index.js:82
 msgid "Headline"
 msgstr "Überschrift"
@@ -218,7 +220,7 @@ msgid "Subline"
 msgstr "Unterzeile"
 
 #: src/Editor/Elementor/Widget.php:233
-#: assets/src/blocks/video-grid/index.js:142
+#: assets/src/blocks/video-grid/index.js:143
 #: assets/src/blocks/video-list/index.js:90
 msgid "Intro"
 msgstr "Einleitung"
@@ -241,73 +243,73 @@ msgstr "Button-Link"
 
 #: src/Editor/Elementor/Widget.php:330
 #: src/Editor/Elementor/Widget.php:334
-#: assets/src/blocks/shared/editor.js:70
-#: assets/src/blocks/shared/editor.js:76
+#: assets/src/blocks/shared/editor.js:67
+#: assets/src/blocks/shared/editor.js:73
 msgid "Player"
 msgstr "Player"
 
 #: src/Editor/Elementor/Widget.php:338
-#: assets/src/blocks/shared/editor.js:81
 msgid "Default (plugin settings)"
 msgstr "Standard (Plugin-Einstellungen)"
 
 #: src/Editor/Elementor/Widget.php:339
-#: assets/src/blocks/shared/editor.js:88
 msgid "VideoOptimizer player (iframe)"
 msgstr "VideoOptimizer-Player (iframe)"
 
 #: src/Editor/Elementor/Widget.php:340
-#: assets/src/blocks/shared/editor.js:95
+#: assets/src/blocks/shared/editor.js:89
 msgid "Native HTML5 player"
 msgstr "Nativer HTML5-Player"
 
 #: src/Editor/Elementor/Widget.php:347
-#: assets/src/blocks/shared/editor.js:108
+#: assets/src/blocks/shared/editor.js:102
 msgid "Presentation"
 msgstr "Darstellung"
 
 #: src/Editor/Elementor/Widget.php:351
 #: assets/src/admin/pages/VideoSubtitles.js:135
-#: assets/src/blocks/shared/editor.js:114
+#: assets/src/blocks/shared/editor.js:38
+#: assets/src/blocks/shared/editor.js:78
+#: assets/src/blocks/shared/editor.js:108
 msgid "Default"
 msgstr "Standard"
 
 #: src/Editor/Elementor/Widget.php:352
-#: assets/src/blocks/shared/editor.js:116
+#: assets/src/blocks/shared/editor.js:110
 msgid "Poster, plays in place"
 msgstr "Poster, spielt an Ort und Stelle"
 
 #: src/Editor/Elementor/Widget.php:353
-#: assets/src/admin/pages/Settings.js:611
-#: assets/src/blocks/shared/editor.js:123
+#: assets/src/admin/pages/Settings.js:663
+#: assets/src/blocks/shared/editor.js:117
 msgid "Poster, plays in a lightbox"
 msgstr "Poster, spielt in einer Lightbox"
 
 #: src/Editor/Elementor/Widget.php:354
-#: assets/src/admin/pages/Settings.js:618
-#: assets/src/blocks/shared/editor.js:130
+#: assets/src/admin/pages/Settings.js:670
+#: assets/src/blocks/shared/editor.js:124
 msgid "Player directly"
 msgstr "Player direkt"
 
 #: src/Editor/Elementor/Widget.php:361
-#: assets/src/admin/pages/VideoDetail.js:566
-#: assets/src/blocks/shared/editor.js:143
+#: assets/src/admin/pages/VideoDetail.js:619
+#: assets/src/blocks/shared/editor.js:137
 msgid "Autoplay (muted)"
 msgstr "Autoplay (stumm)"
 
 #: src/Editor/Elementor/Widget.php:362
-#: assets/src/blocks/shared/editor.js:155
+#: assets/src/blocks/shared/editor.js:149
 msgid "Muted"
 msgstr "Stumm"
 
 #: src/Editor/Elementor/Widget.php:363
-#: assets/src/admin/pages/VideoDetail.js:576
-#: assets/src/blocks/shared/editor.js:163
+#: assets/src/admin/pages/VideoDetail.js:629
+#: assets/src/blocks/shared/editor.js:157
 msgid "Loop"
 msgstr "Endlosschleife"
 
 #: src/Editor/Elementor/Widget.php:364
-#: assets/src/blocks/shared/editor.js:171
+#: assets/src/blocks/shared/editor.js:165
 msgid "Controls"
 msgstr "Bedienelemente"
 
@@ -384,7 +386,8 @@ msgstr "Das Video wurde in VideoOptimizer gelöscht."
 
 #: src/Media/MediaLibrary.php:156
 #: src/Media/MediaLibrary.php:171
-#: assets/src/media/index.js:137
+#: assets/src/admin/index.js:67
+#: assets/src/media/index.js:138
 msgid "Send to VideoOptimizer"
 msgstr "An VideoOptimizer senden"
 
@@ -404,19 +407,19 @@ msgstr "Wartet auf Übertragung"
 
 #: src/Media/MediaLibrary.php:283
 #: assets/src/components/ui.js:10
-#: assets/src/media/index.js:218
+#: assets/src/media/index.js:219
 msgid "Processing"
 msgstr "Wird verarbeitet"
 
 #: src/Media/MediaLibrary.php:284
-#: assets/src/media/index.js:216
+#: assets/src/media/index.js:217
 msgid "Optimized"
 msgstr "Optimiert"
 
 #: src/Media/MediaLibrary.php:285
 #: assets/src/components/ui.js:12
 #: assets/src/components/VideoBrowser.js:110
-#: assets/src/media/index.js:217
+#: assets/src/media/index.js:218
 msgid "Failed"
 msgstr "Fehlgeschlagen"
 
@@ -521,18 +524,17 @@ msgid "Shown in the product gallery; the gallery jumps to it when shoppers selec
 msgstr "Erscheint in der Produktgalerie; die Galerie springt dorthin, sobald Kunden diese Variante wählen."
 
 #. translators: %s: product name
-#: src/Woo/WooCommerce.php:248
 #: src/Woo/WooCommerce.php:265
 #: src/Woo/WooCommerce.php:273
 #, php-format
 msgid "Video: %s"
 msgstr "Video: %s"
 
-#: assets/src/admin/index.js:118
+#: assets/src/admin/index.js:149
 msgid "VideoOptimizer sections"
 msgstr "VideoOptimizer-Bereiche"
 
-#: assets/src/admin/index.js:149
+#: assets/src/admin/index.js:180
 msgid "Open VideoOptimizer app"
 msgstr "VideoOptimizer-App öffnen"
 
@@ -581,8 +583,8 @@ msgid "Re-encode existing videos?"
 msgstr "Vorhandene Videos neu encodieren?"
 
 #: assets/src/admin/pages/Libraries.js:304
-#: assets/src/admin/pages/Libraries.js:397
-#: assets/src/components/ui.js:120
+#: assets/src/admin/pages/Libraries.js:398
+#: assets/src/components/ui.js:125
 #: assets/src/components/VideoBrowser.js:491
 msgid "Cancel"
 msgstr "Abbrechen"
@@ -604,78 +606,66 @@ msgid "Edit library"
 msgstr "Bibliothek bearbeiten"
 
 #: assets/src/admin/pages/Libraries.js:363
-#: assets/src/admin/pages/Libraries.js:480
+#: assets/src/admin/pages/Libraries.js:481
 msgid "New library"
 msgstr "Neue Bibliothek"
 
-#: assets/src/admin/pages/Libraries.js:375
+#: assets/src/admin/pages/Libraries.js:376
 msgid "Name"
 msgstr "Name"
 
-#: assets/src/admin/pages/Libraries.js:381
+#: assets/src/admin/pages/Libraries.js:382
 msgid "Description"
 msgstr "Beschreibung"
 
-#: assets/src/admin/pages/Libraries.js:411
-#: assets/src/admin/pages/Settings.js:308
-#: assets/src/admin/pages/VideoDetail.js:474
+#: assets/src/admin/pages/Libraries.js:412
+#: assets/src/admin/pages/Settings.js:354
+#: assets/src/admin/pages/VideoDetail.js:517
 msgid "Save"
 msgstr "Speichern"
 
-#: assets/src/admin/pages/Libraries.js:412
+#: assets/src/admin/pages/Libraries.js:413
 msgid "Create library"
 msgstr "Bibliothek anlegen"
 
-#: assets/src/admin/pages/Libraries.js:458
+#: assets/src/admin/pages/Libraries.js:459
 msgid "Library deleted."
 msgstr "Bibliothek gelöscht."
 
-#: assets/src/admin/pages/Libraries.js:474
+#: assets/src/admin/pages/Libraries.js:475
 msgid "Libraries group your videos and define how they are encoded (codecs and resolutions). New uploads go to the default library from the settings."
 msgstr "Bibliotheken gruppieren Ihre Videos und legen fest, wie sie encodiert werden (Codecs und Auflösungen). Neue Uploads landen in der Standard-Bibliothek aus den Einstellungen."
 
-#. translators: %d: number of videos
-#: assets/src/admin/pages/Libraries.js:502
-#, js-format
-msgid "%d videos"
-msgstr "%d Videos"
-
-#: assets/src/admin/pages/Libraries.js:525
+#: assets/src/admin/pages/Libraries.js:529
 msgid "Encoding settings"
 msgstr "Encoding-Einstellungen"
 
-#: assets/src/admin/pages/Libraries.js:531
+#: assets/src/admin/pages/Libraries.js:535
 msgid "Rename"
 msgstr "Umbenennen"
 
-#: assets/src/admin/pages/Libraries.js:540
+#: assets/src/admin/pages/Libraries.js:544
 msgid "Show videos"
 msgstr "Videos anzeigen"
 
-#: assets/src/admin/pages/Libraries.js:547
+#: assets/src/admin/pages/Libraries.js:551
 #: assets/src/admin/pages/VideoSubtitles.js:182
 msgid "Delete"
 msgstr "Löschen"
 
-#: assets/src/admin/pages/Libraries.js:574
+#: assets/src/admin/pages/Libraries.js:578
 msgid "Library saved."
 msgstr "Bibliothek gespeichert."
 
 #. translators: %s: library name
-#: assets/src/admin/pages/Libraries.js:584
+#: assets/src/admin/pages/Libraries.js:588
 #, js-format
 msgid "Delete \"%s\"?"
 msgstr "„%s“ löschen?"
 
-#: assets/src/admin/pages/Libraries.js:590
+#: assets/src/admin/pages/Libraries.js:594
 msgid "Delete library and all its videos"
 msgstr "Bibliothek samt aller Videos löschen"
-
-#. translators: %d: number of videos
-#: assets/src/admin/pages/Libraries.js:601
-#, js-format
-msgid "All %d videos of this library are deleted permanently and disappear from every page that embeds them."
-msgstr "Alle %d Videos dieser Bibliothek werden endgültig gelöscht und verschwinden von allen Seiten, die sie einbinden."
 
 #: assets/src/admin/pages/Send.js:121
 msgid "Send media library videos to VideoOptimizer"
@@ -695,7 +685,7 @@ msgid "No videos selected."
 msgstr "Keine Videos ausgewählt."
 
 #: assets/src/admin/pages/Send.js:176
-#: assets/src/admin/pages/VideoDetail.js:455
+#: assets/src/admin/pages/VideoDetail.js:495
 msgid "Details"
 msgstr "Details"
 
@@ -713,270 +703,270 @@ msgstr "%d Videos senden"
 msgid "Back to the media library"
 msgstr "Zurück zur Mediathek"
 
-#: assets/src/admin/pages/Settings.js:60
+#: assets/src/admin/pages/Settings.js:114
 msgid "Token removed."
 msgstr "Token entfernt."
 
-#: assets/src/admin/pages/Settings.js:68
+#: assets/src/admin/pages/Settings.js:122
 msgid "Connection"
 msgstr "Verbindung"
 
-#: assets/src/admin/pages/Settings.js:73
+#: assets/src/admin/pages/Settings.js:127
 msgid "The stored token can no longer be decrypted (the security keys in wp-config.php changed). Please enter it again."
 msgstr "Das gespeicherte Token kann nicht mehr entschlüsselt werden (die Sicherheitsschlüssel in der wp-config.php wurden geändert). Bitte geben Sie es erneut ein."
 
-#: assets/src/admin/pages/Settings.js:82
+#: assets/src/admin/pages/Settings.js:52
 msgid "Connected"
 msgstr "Verbunden"
 
-#: assets/src/admin/pages/Settings.js:86
+#: assets/src/admin/pages/Settings.js:45
 msgid "Not connected"
 msgstr "Nicht verbunden"
 
-#: assets/src/admin/pages/Settings.js:90
+#: assets/src/admin/pages/Settings.js:136
 msgid "The token is defined in wp-config.php (VIDEOOPTIMIZER_API_TOKEN)."
 msgstr "Das Token ist in der wp-config.php definiert (VIDEOOPTIMIZER_API_TOKEN)."
 
-#: assets/src/admin/pages/Settings.js:105
+#: assets/src/admin/pages/Settings.js:151
 msgid "Replace API token"
 msgstr "API-Token ersetzen"
 
-#: assets/src/admin/pages/Settings.js:109
+#: assets/src/admin/pages/Settings.js:155
 msgid "API token"
 msgstr "API-Token"
 
-#: assets/src/admin/pages/Settings.js:116
+#: assets/src/admin/pages/Settings.js:162
 msgid "Create an organization token in VideoOptimizer under Organization → API tokens. It is stored encrypted and never shown again."
 msgstr "Erstellen Sie in VideoOptimizer unter Organisation → API-Tokens ein Organisations-Token. Es wird verschlüsselt gespeichert und nie wieder angezeigt."
 
-#: assets/src/admin/pages/Settings.js:133
+#: assets/src/admin/pages/Settings.js:179
 msgid "Save & test"
 msgstr "Speichern & testen"
 
-#: assets/src/admin/pages/Settings.js:147
-#: assets/src/admin/pages/Settings.js:176
+#: assets/src/admin/pages/Settings.js:193
+#: assets/src/admin/pages/Settings.js:222
 msgid "Test connection"
 msgstr "Verbindung testen"
 
-#: assets/src/admin/pages/Settings.js:158
+#: assets/src/admin/pages/Settings.js:204
 msgid "Remove token"
 msgstr "Token entfernen"
 
 #. translators: 1: number of libraries, 2: number of media-managed libraries
-#: assets/src/admin/pages/Settings.js:188
+#: assets/src/admin/pages/Settings.js:234
 #, js-format
 msgid "Connection works. %1$d libraries found (%2$d accept uploads)."
 msgstr "Die Verbindung funktioniert. %1$d Bibliotheken gefunden (%2$d nehmen Uploads an)."
 
-#: assets/src/admin/pages/Settings.js:199
+#: assets/src/admin/pages/Settings.js:245
 msgid "Create a library under \"Libraries\" to start uploading."
 msgstr "Legen Sie unter „Bibliotheken“ eine Bibliothek an, um mit dem Hochladen zu beginnen."
 
-#: assets/src/admin/pages/Settings.js:215
+#: assets/src/admin/pages/Settings.js:261
 msgid "Not configured."
 msgstr "Nicht eingerichtet."
 
-#: assets/src/admin/pages/Settings.js:218
+#: assets/src/admin/pages/Settings.js:264
 msgid "Active. No delivery received yet — use \"Send test\" in the VideoOptimizer app."
 msgstr "Aktiv. Noch keine Zustellung empfangen – nutzen Sie „Test senden“ in der VideoOptimizer-App."
 
 #. translators: 1: event name, 2: date/time
-#: assets/src/admin/pages/Settings.js:225
+#: assets/src/admin/pages/Settings.js:271
 #, js-format
 msgid "Last delivery: %1$s at %2$s."
 msgstr "Letzte Zustellung: %1$s am %2$s."
 
-#: assets/src/admin/pages/Settings.js:244
+#: assets/src/admin/pages/Settings.js:290
 msgid "Webhook secret saved."
 msgstr "Webhook-Secret gespeichert."
 
-#: assets/src/admin/pages/Settings.js:245
+#: assets/src/admin/pages/Settings.js:291
 msgid "Webhook disabled."
 msgstr "Webhook deaktiviert."
 
-#: assets/src/admin/pages/Settings.js:255
+#: assets/src/admin/pages/Settings.js:301
 msgid "Webhook (optional)"
 msgstr "Webhook (optional)"
 
-#: assets/src/admin/pages/Settings.js:259
+#: assets/src/admin/pages/Settings.js:305
 msgid "Without a webhook, WordPress checks every five minutes whether media library videos are ready. With a webhook, VideoOptimizer reports it instantly. Webhooks are created in the VideoOptimizer app under Organization → Webhooks (events video.ready and video.failed). Your site must be publicly reachable."
 msgstr "Ohne Webhook prüft WordPress alle fünf Minuten, ob Mediathek-Videos fertig sind. Mit Webhook meldet VideoOptimizer das sofort. Webhooks legen Sie in der VideoOptimizer-App unter Organisation → Webhooks an (Events video.ready und video.failed). Ihre Website muss öffentlich erreichbar sein."
 
-#: assets/src/admin/pages/Settings.js:268
+#: assets/src/admin/pages/Settings.js:314
 msgid "Webhook URL"
 msgstr "Webhook-URL"
 
-#: assets/src/admin/pages/Settings.js:278
+#: assets/src/admin/pages/Settings.js:324
 #: assets/src/admin/pages/VideoDetail.js:276
 msgid "Copied."
 msgstr "Kopiert."
 
-#: assets/src/admin/pages/Settings.js:282
+#: assets/src/admin/pages/Settings.js:328
 #: assets/src/admin/pages/VideoDetail.js:280
 msgid "Copy"
 msgstr "Kopieren"
 
-#: assets/src/admin/pages/Settings.js:293
+#: assets/src/admin/pages/Settings.js:339
 msgid "Replace signing secret"
 msgstr "Signatur-Secret ersetzen"
 
-#: assets/src/admin/pages/Settings.js:297
+#: assets/src/admin/pages/Settings.js:343
 msgid "Signing secret"
 msgstr "Signatur-Secret"
 
-#: assets/src/admin/pages/Settings.js:317
+#: assets/src/admin/pages/Settings.js:363
 msgid "Disable"
 msgstr "Deaktivieren"
 
-#: assets/src/admin/pages/Settings.js:519
+#: assets/src/admin/pages/Settings.js:570
 msgid "Settings saved."
 msgstr "Einstellungen gespeichert."
 
-#: assets/src/admin/pages/Settings.js:541
+#: assets/src/admin/pages/Settings.js:593
 msgid "Defaults"
 msgstr "Standardwerte"
 
-#: assets/src/admin/pages/Settings.js:547
+#: assets/src/admin/pages/Settings.js:599
 msgid "Library for new uploads"
 msgstr "Bibliothek für neue Uploads"
 
-#: assets/src/admin/pages/Settings.js:555
+#: assets/src/admin/pages/Settings.js:607
 msgid "Automatic (first library that accepts uploads)"
 msgstr "Automatisch (erste Bibliothek, die Uploads annimmt)"
 
-#: assets/src/admin/pages/Settings.js:568
+#: assets/src/admin/pages/Settings.js:620
 msgid "Used for media library transfers. In the upload dialogs you can pick any library."
 msgstr "Wird für Übertragungen aus der Mediathek verwendet. In den Upload-Dialogen können Sie jede Bibliothek wählen."
 
-#: assets/src/admin/pages/Settings.js:576
+#: assets/src/admin/pages/Settings.js:628
 msgid "Default player"
 msgstr "Standard-Player"
 
-#: assets/src/admin/pages/Settings.js:581
+#: assets/src/admin/pages/Settings.js:633
 msgid "VideoOptimizer player (iframe, design from your VideoOptimizer account)"
 msgstr "VideoOptimizer-Player (iframe, Design aus Ihrem VideoOptimizer-Konto)"
 
-#: assets/src/admin/pages/Settings.js:588
+#: assets/src/admin/pages/Settings.js:640
 msgid "Native HTML5 player (part of the page)"
 msgstr "Nativer HTML5-Player (Teil der Seite)"
 
-#: assets/src/admin/pages/Settings.js:599
+#: assets/src/admin/pages/Settings.js:651
 msgid "Default presentation"
 msgstr "Standard-Darstellung"
 
-#: assets/src/admin/pages/Settings.js:604
+#: assets/src/admin/pages/Settings.js:656
 msgid "Poster, plays in place (fastest)"
 msgstr "Poster, spielt an Ort und Stelle (am schnellsten)"
 
-#: assets/src/admin/pages/Settings.js:628
+#: assets/src/admin/pages/Settings.js:680
 msgid "Add schema.org VideoObject data (SEO)"
 msgstr "schema.org-VideoObject-Daten ausgeben (SEO)"
 
-#: assets/src/admin/pages/Settings.js:632
+#: assets/src/admin/pages/Settings.js:684
 msgid "Helps search engines show your videos in results."
 msgstr "Hilft Suchmaschinen, Ihre Videos in den Ergebnissen anzuzeigen."
 
-#: assets/src/admin/pages/Settings.js:642
+#: assets/src/admin/pages/Settings.js:694
 msgid "Media library"
 msgstr "Mediathek"
 
-#: assets/src/admin/pages/Settings.js:647
+#: assets/src/admin/pages/Settings.js:699
 msgid "Show \"Send to VideoOptimizer\" in the media library"
 msgstr "„An VideoOptimizer senden“ in der Mediathek anzeigen"
 
-#: assets/src/admin/pages/Settings.js:654
+#: assets/src/admin/pages/Settings.js:706
 msgid "Deliver optimized media library videos via VideoOptimizer"
 msgstr "Optimierte Mediathek-Videos über VideoOptimizer ausliefern"
 
-#: assets/src/admin/pages/Settings.js:658
+#: assets/src/admin/pages/Settings.js:710
 msgid "Video blocks, [video] shortcodes and Elementor video widgets automatically use VideoOptimizer once the video is ready. Nothing changes in your content."
 msgstr "Video-Blöcke, [video]-Shortcodes und Elementor-Video-Widgets nutzen automatisch VideoOptimizer, sobald das Video fertig ist. An Ihren Inhalten ändert sich nichts."
 
-#: assets/src/admin/pages/Settings.js:665
+#: assets/src/admin/pages/Settings.js:717
 msgid "Send new video uploads automatically"
 msgstr "Neue Video-Uploads automatisch senden"
 
-#: assets/src/admin/pages/Settings.js:669
+#: assets/src/admin/pages/Settings.js:721
 msgid "On public sites the transfer runs on the server; otherwise it runs in the background of your browser while WP-Admin is open."
 msgstr "Auf öffentlichen Websites läuft die Übertragung auf dem Server, sonst im Hintergrund Ihres Browsers, solange WP-Admin geöffnet ist."
 
-#: assets/src/admin/pages/Settings.js:677
+#: assets/src/admin/pages/Settings.js:729
 msgid "Transfer method"
 msgstr "Übertragungsmethode"
 
-#: assets/src/admin/pages/Settings.js:682
+#: assets/src/admin/pages/Settings.js:734
 msgid "Automatic (server for public sites, otherwise browser)"
 msgstr "Automatisch (Server bei öffentlichen Websites, sonst Browser)"
 
-#: assets/src/admin/pages/Settings.js:689
+#: assets/src/admin/pages/Settings.js:741
 msgid "Always upload from the browser"
 msgstr "Immer aus dem Browser hochladen"
 
-#: assets/src/admin/pages/Settings.js:696
+#: assets/src/admin/pages/Settings.js:748
 msgid "Choose \"browser\" if your site is protected (password, maintenance mode, IP allowlist)."
 msgstr "Wählen Sie „Browser“, wenn Ihre Website geschützt ist (Passwort, Wartungsmodus, IP-Freigabeliste)."
 
-#: assets/src/admin/pages/Settings.js:704
+#: assets/src/admin/pages/Settings.js:756
 msgid "When a linked media library video is deleted"
 msgstr "Wenn ein verknüpftes Mediathek-Video gelöscht wird"
 
-#: assets/src/admin/pages/Settings.js:712
+#: assets/src/admin/pages/Settings.js:764
 msgid "Ask whether to delete it in VideoOptimizer too"
 msgstr "Nachfragen, ob es auch in VideoOptimizer gelöscht werden soll"
 
-#: assets/src/admin/pages/Settings.js:719
+#: assets/src/admin/pages/Settings.js:771
 msgid "Keep the video in VideoOptimizer"
 msgstr "Video in VideoOptimizer behalten"
 
-#: assets/src/admin/pages/Settings.js:726
+#: assets/src/admin/pages/Settings.js:778
 msgid "Delete it in VideoOptimizer too (only if unused)"
 msgstr "Auch in VideoOptimizer löschen (nur wenn nicht verwendet)"
 
-#: assets/src/admin/pages/Settings.js:733
+#: assets/src/admin/pages/Settings.js:785
 msgid "Videos that are still used in pages, products or other media files are never deleted without asking."
 msgstr "Videos, die noch in Seiten, Produkten oder anderen Mediendateien verwendet werden, werden nie ohne Rückfrage gelöscht."
 
-#: assets/src/admin/pages/Settings.js:749
+#: assets/src/admin/pages/Settings.js:801
 msgid "Product videos in the product gallery"
 msgstr "Produktvideos in der Produktgalerie"
 
-#: assets/src/admin/pages/Settings.js:758
+#: assets/src/admin/pages/Settings.js:810
 msgid "Position in the gallery"
 msgstr "Position in der Galerie"
 
-#: assets/src/admin/pages/Settings.js:766
+#: assets/src/admin/pages/Settings.js:818
 msgid "After the product images"
 msgstr "Nach den Produktbildern"
 
-#: assets/src/admin/pages/Settings.js:773
+#: assets/src/admin/pages/Settings.js:825
 msgid "Right after the main image"
 msgstr "Direkt nach dem Hauptbild"
 
-#: assets/src/admin/pages/Settings.js:784
+#: assets/src/admin/pages/Settings.js:836
 msgid "\"Video\" product tab"
 msgstr "Produkt-Tab „Video“"
 
-#: assets/src/admin/pages/Settings.js:790
+#: assets/src/admin/pages/Settings.js:842
 msgid "Tab title"
 msgstr "Tab-Titel"
 
-#: assets/src/admin/pages/Settings.js:798
+#: assets/src/admin/pages/Settings.js:850
 msgid "Hover preview in shop and category grids"
 msgstr "Hover-Vorschau in Shop- und Kategorieansichten"
 
-#: assets/src/admin/pages/Settings.js:802
+#: assets/src/admin/pages/Settings.js:854
 msgid "Only on devices with a mouse; respects \"reduce motion\"."
 msgstr "Nur auf Geräten mit Maus; berücksichtigt „Bewegung reduzieren“."
 
-#: assets/src/admin/pages/Settings.js:825
+#: assets/src/admin/pages/Settings.js:877
 msgid "Save settings"
 msgstr "Einstellungen speichern"
 
-#: assets/src/admin/pages/VideoDetail.js:50
+#: assets/src/admin/pages/VideoDetail.js:54
 msgid "Poster updated."
 msgstr "Poster aktualisiert."
 
-#: assets/src/admin/pages/VideoDetail.js:63
+#: assets/src/admin/pages/VideoDetail.js:67
 msgid "Frames are available once the video has been processed."
 msgstr "Standbilder stehen zur Verfügung, sobald das Video verarbeitet wurde."
 
@@ -1035,100 +1025,100 @@ msgstr "Shortcode (Lightbox, nativer Player)"
 msgid "Video ID (blocks, Elementor, WooCommerce)"
 msgstr "Video-ID (Blöcke, Elementor, WooCommerce)"
 
-#: assets/src/admin/pages/VideoDetail.js:325
-#: assets/src/admin/pages/VideoDetail.js:379
+#: assets/src/admin/pages/VideoDetail.js:341
+#: assets/src/admin/pages/VideoDetail.js:398
 msgid "All videos"
 msgstr "Alle Videos"
 
-#: assets/src/admin/pages/VideoDetail.js:344
+#: assets/src/admin/pages/VideoDetail.js:360
 msgid "Saved."
 msgstr "Gespeichert."
 
-#: assets/src/admin/pages/VideoDetail.js:354
+#: assets/src/admin/pages/VideoDetail.js:373
 msgid "Title saved."
 msgstr "Titel gespeichert."
 
-#: assets/src/admin/pages/VideoDetail.js:364
+#: assets/src/admin/pages/VideoDetail.js:383
 msgid "Video deleted."
 msgstr "Video gelöscht."
 
-#: assets/src/admin/pages/VideoDetail.js:409
+#: assets/src/admin/pages/VideoDetail.js:429
 msgid "VideoOptimizer is encoding this video. This page updates automatically."
 msgstr "VideoOptimizer encodiert dieses Video. Diese Seite aktualisiert sich automatisch."
 
-#: assets/src/admin/pages/VideoDetail.js:425
+#: assets/src/admin/pages/VideoDetail.js:445
 msgid "Poster"
 msgstr "Poster"
 
-#: assets/src/admin/pages/VideoDetail.js:429
+#: assets/src/admin/pages/VideoDetail.js:449
 msgid "Pick one of the frames or upload your own image. The change is live everywhere within seconds."
 msgstr "Wählen Sie eines der Standbilder oder laden Sie ein eigenes Bild hoch. Die Änderung ist innerhalb von Sekunden überall live."
 
-#: assets/src/admin/pages/VideoDetail.js:435
+#: assets/src/admin/pages/VideoDetail.js:472
 msgid "Custom poster"
 msgstr "Eigenes Poster"
 
-#: assets/src/admin/pages/VideoDetail.js:444
+#: assets/src/admin/pages/VideoDetail.js:484
 msgid "Embed"
 msgstr "Einbinden"
 
-#: assets/src/admin/pages/VideoDetail.js:462
+#: assets/src/admin/pages/VideoDetail.js:505
 msgid "Title"
 msgstr "Titel"
 
-#: assets/src/admin/pages/VideoDetail.js:478
+#: assets/src/admin/pages/VideoDetail.js:521
 msgid "Status"
 msgstr "Status"
 
-#: assets/src/admin/pages/VideoDetail.js:485
+#: assets/src/admin/pages/VideoDetail.js:528
 msgid "Duration"
 msgstr "Dauer"
 
-#: assets/src/admin/pages/VideoDetail.js:498
+#: assets/src/admin/pages/VideoDetail.js:541
 msgid "Resolution"
 msgstr "Auflösung"
 
-#: assets/src/admin/pages/VideoDetail.js:509
+#: assets/src/admin/pages/VideoDetail.js:552
 msgid "Renditions"
 msgstr "Varianten"
 
-#: assets/src/admin/pages/VideoDetail.js:527
+#: assets/src/admin/pages/VideoDetail.js:570
 msgid "Views"
 msgstr "Aufrufe"
 
-#: assets/src/admin/pages/VideoDetail.js:535
+#: assets/src/admin/pages/VideoDetail.js:578
 msgid "Size"
 msgstr "Größe"
 
-#: assets/src/admin/pages/VideoDetail.js:554
+#: assets/src/admin/pages/VideoDetail.js:607
 msgid "Player defaults"
 msgstr "Player-Standardwerte"
 
-#: assets/src/admin/pages/VideoDetail.js:559
+#: assets/src/admin/pages/VideoDetail.js:612
 msgid "Used by the VideoOptimizer player unless a block overrides them."
 msgstr "Werden vom VideoOptimizer-Player verwendet, sofern ein Block sie nicht überschreibt."
 
-#: assets/src/admin/pages/VideoDetail.js:583
+#: assets/src/admin/pages/VideoDetail.js:636
 msgid "Start muted"
 msgstr "Stumm starten"
 
-#: assets/src/admin/pages/VideoDetail.js:590
+#: assets/src/admin/pages/VideoDetail.js:643
 msgid "Preload"
 msgstr "Vorladen"
 
-#: assets/src/admin/pages/VideoDetail.js:606
+#: assets/src/admin/pages/VideoDetail.js:659
 msgid "Delete video"
 msgstr "Video löschen"
 
-#: assets/src/admin/pages/VideoDetail.js:616
+#: assets/src/admin/pages/VideoDetail.js:669
 msgid "Delete this video?"
 msgstr "Dieses Video löschen?"
 
-#: assets/src/admin/pages/VideoDetail.js:617
+#: assets/src/admin/pages/VideoDetail.js:670
 msgid "Delete permanently"
 msgstr "Endgültig löschen"
 
-#: assets/src/admin/pages/VideoDetail.js:626
+#: assets/src/admin/pages/VideoDetail.js:679
 msgid "The video is removed from VideoOptimizer and the CDN. Pages that embed it will no longer show it. Media library files are not touched."
 msgstr "Das Video wird aus VideoOptimizer und dem CDN entfernt. Seiten, die es einbinden, zeigen es nicht mehr an. Dateien in der Mediathek bleiben unberührt."
 
@@ -1186,7 +1176,7 @@ msgid "Background video"
 msgstr "Hintergrundvideo"
 
 #: assets/src/blocks/background-hero/index.js:122
-#: assets/src/blocks/shared/editor.js:206
+#: assets/src/blocks/shared/editor.js:200
 #: assets/src/blocks/video-list/index.js:109
 msgid "Above the fold"
 msgstr "Im sichtbaren Bereich"
@@ -1219,33 +1209,29 @@ msgstr "Button"
 msgid "Switch video side"
 msgstr "Videoseite wechseln"
 
-#: assets/src/blocks/shared/editor.js:99
-msgid "The VideoOptimizer player uses the design configured in your VideoOptimizer account. The native player is part of your page and styled by the browser."
-msgstr "Der VideoOptimizer-Player nutzt das Design aus Ihrem VideoOptimizer-Konto. Der native Player ist Teil Ihrer Seite und wird vom Browser gestaltet."
-
-#: assets/src/blocks/shared/editor.js:134
+#: assets/src/blocks/shared/editor.js:128
 msgid "\"Poster\" loads no video data until visitors click play — the fastest option."
 msgstr "„Poster“ lädt keine Videodaten, bis Besucher auf Play klicken – die schnellste Option."
 
-#: assets/src/blocks/shared/editor.js:147
+#: assets/src/blocks/shared/editor.js:141
 msgid "Only for \"Player directly\": starts muted once the video is visible. Browsers never autoplay with sound."
 msgstr "Nur bei „Player direkt“: startet stumm, sobald das Video sichtbar ist. Browser spielen nie automatisch mit Ton ab."
 
-#: assets/src/blocks/shared/editor.js:207
+#: assets/src/blocks/shared/editor.js:201
 msgid "Loads the poster with high priority and the player immediately. Use only for the first visible video of a page."
 msgstr "Lädt das Poster mit hoher Priorität und den Player sofort. Nur für das erste sichtbare Video einer Seite verwenden."
 
-#: assets/src/blocks/shared/editor.js:407
+#: assets/src/blocks/shared/editor.js:401
 #: assets/src/components/VideoBrowser.js:78
 msgid "VideoOptimizer is not connected yet."
 msgstr "VideoOptimizer ist noch nicht verbunden."
 
-#: assets/src/blocks/shared/editor.js:413
+#: assets/src/blocks/shared/editor.js:407
 #: assets/src/components/VideoBrowser.js:83
 msgid "Enter your API token"
 msgstr "API-Token eingeben"
 
-#: assets/src/blocks/shared/editor.js:416
+#: assets/src/blocks/shared/editor.js:410
 msgid "Please ask an administrator to connect it."
 msgstr "Bitte bitten Sie einen Administrator, es zu verbinden."
 
@@ -1257,42 +1243,42 @@ msgstr "VideoOptimizer Spotlight"
 msgid "A centered headline with a large video. Headline and caption are edited in the sidebar."
 msgstr "Eine zentrierte Überschrift mit großem Video. Überschrift und Bildunterschrift bearbeiten Sie in der Seitenleiste."
 
-#: assets/src/blocks/video-grid/index.js:83
+#: assets/src/blocks/video-grid/index.js:84
 #: assets/src/woo/index.js:69
 msgid "Move up"
 msgstr "Nach oben"
 
-#: assets/src/blocks/video-grid/index.js:93
+#: assets/src/blocks/video-grid/index.js:94
 #: assets/src/woo/index.js:76
 msgid "Move down"
 msgstr "Nach unten"
 
 #: assets/src/admin/pages/SubtitleLanguages.js:110
-#: assets/src/admin/pages/VideoTagsMetadata.js:191
-#: assets/src/blocks/video-grid/index.js:104
+#: assets/src/admin/pages/VideoTagsMetadata.js:198
+#: assets/src/blocks/video-grid/index.js:105
 #: assets/src/components/VideoSelectControl.js:96
 msgid "Remove"
 msgstr "Entfernen"
 
-#: assets/src/blocks/video-grid/index.js:123
-#: assets/src/blocks/video-grid/index.js:186
+#: assets/src/blocks/video-grid/index.js:124
+#: assets/src/blocks/video-grid/index.js:188
 msgid "Add video"
 msgstr "Video hinzufügen"
 
-#: assets/src/blocks/video-grid/index.js:128
+#: assets/src/blocks/video-grid/index.js:129
 #: assets/src/blocks/video-list/index.js:76
 msgid "Text & layout"
 msgstr "Text & Layout"
 
-#: assets/src/blocks/video-grid/index.js:173
+#: assets/src/blocks/video-grid/index.js:174
 msgid "VideoOptimizer Video Grid"
 msgstr "VideoOptimizer Video-Raster"
 
-#: assets/src/blocks/video-grid/index.js:176
+#: assets/src/blocks/video-grid/index.js:178
 msgid "Add a few videos — visitors open them in a lightbox."
 msgstr "Fügen Sie einige Videos hinzu – Besucher öffnen sie in einer Lightbox."
 
-#: assets/src/blocks/video-grid/index.js:194
+#: assets/src/blocks/video-grid/index.js:196
 msgid "Add a video to the grid"
 msgstr "Video zum Raster hinzufügen"
 
@@ -1372,14 +1358,14 @@ msgid "Uploaded – processing…"
 msgstr "Hochgeladen – wird verarbeitet …"
 
 #: src/Editor/Elementor/Widget.php:186
-#: assets/src/blocks/shared/editor.js:318
+#: assets/src/blocks/shared/editor.js:312
 #: assets/src/blocks/video-detail/index.js:57
 #: assets/src/components/VideoBrowser.js:359
 msgid "Library"
 msgstr "Bibliothek"
 
 #: src/Editor/Elementor/Widget.php:189
-#: assets/src/blocks/shared/editor.js:324
+#: assets/src/blocks/shared/editor.js:318
 #: assets/src/components/VideoBrowser.js:368
 msgid "All libraries"
 msgstr "Alle Bibliotheken"
@@ -1417,7 +1403,7 @@ msgid "No videos yet. Upload your first video or drop a file here."
 msgstr "Noch keine Videos. Laden Sie Ihr erstes Video hoch oder ziehen Sie eine Datei hierher."
 
 #. translators: 1: shown videos, 2: total videos
-#: assets/src/components/VideoBrowser.js:553
+#: assets/src/components/VideoBrowser.js:552
 #, js-format
 msgid "%1$d of %2$d videos"
 msgstr "%1$d von %2$d Videos"
@@ -1435,75 +1421,75 @@ msgid "Choose video"
 msgstr "Video auswählen"
 
 #. translators: %s: media file title
-#: assets/src/media/DeleteOffers.js:59
+#: assets/src/media/DeleteOffers.js:105
 #, js-format
 msgid "\"%s\" was deleted from the media library. The optimized copy still exists in VideoOptimizer."
 msgstr "„%s“ wurde aus der Mediathek gelöscht. Die optimierte Kopie existiert noch in VideoOptimizer."
 
 #. translators: %d: number of places
-#: assets/src/media/DeleteOffers.js:71
+#: assets/src/media/DeleteOffers.js:117
 #, js-format
 msgid "The video is still used in %d place — deleting it removes it there too:"
 msgid_plural "The video is still used in %d places — deleting it removes it there too:"
 msgstr[0] "Das Video wird noch an %d Stelle verwendet – beim Löschen verschwindet es auch dort:"
 msgstr[1] "Das Video wird noch an %d Stellen verwendet – beim Löschen verschwindet es auch dort:"
 
-#: assets/src/media/DeleteOffers.js:109
+#: assets/src/media/DeleteOffers.js:153
 msgid "Delete in VideoOptimizer too"
 msgstr "Auch in VideoOptimizer löschen"
 
-#: assets/src/media/DeleteOffers.js:120
+#: assets/src/media/DeleteOffers.js:164
 msgid "Keep in VideoOptimizer"
 msgstr "In VideoOptimizer behalten"
 
-#: assets/src/media/index.js:20
+#: assets/src/media/index.js:21
 msgid "Starting transfer…"
 msgstr "Übertragung wird gestartet …"
 
-#: assets/src/media/index.js:21
+#: assets/src/media/index.js:22
 msgid "Reading file…"
 msgstr "Datei wird gelesen …"
 
-#: assets/src/media/index.js:22
+#: assets/src/media/index.js:23
 msgid "Uploading to VideoOptimizer…"
 msgstr "Wird zu VideoOptimizer hochgeladen …"
 
-#: assets/src/media/index.js:23
+#: assets/src/media/index.js:24
 msgid "Finishing…"
 msgstr "Wird abgeschlossen …"
 
-#: assets/src/media/index.js:50
+#: assets/src/media/index.js:51
 msgid "Connect VideoOptimizer to deliver this video adaptively."
 msgstr "Verbinden Sie VideoOptimizer, um dieses Video adaptiv auszuliefern."
 
-#: assets/src/media/index.js:110
+#: assets/src/media/index.js:111
 msgid "Delivered via VideoOptimizer wherever this video is used (video block, [video] shortcode, Elementor)."
 msgstr "Wird überall, wo dieses Video verwendet wird, über VideoOptimizer ausgeliefert (Video-Block, [video]-Shortcode, Elementor)."
 
-#: assets/src/media/index.js:118
+#: assets/src/media/index.js:119
 msgid "VideoOptimizer is encoding the video. Until it is ready, the original file is used."
 msgstr "VideoOptimizer encodiert das Video. Bis es fertig ist, wird die Originaldatei verwendet."
 
-#: assets/src/media/index.js:136
+#: assets/src/media/index.js:137
 msgid "Send again"
 msgstr "Erneut senden"
 
-#: assets/src/media/index.js:153
+#: assets/src/media/index.js:154
 msgid "Poster & details"
 msgstr "Poster & Details"
 
-#: assets/src/media/index.js:163
+#: assets/src/media/index.js:164
 msgid "Unlink"
 msgstr "Verknüpfung lösen"
 
 #. translators: 1: file name, 2: percent, 3: remaining videos
-#: assets/src/media/index.js:272
+#: assets/src/media/index.js:273
 #, js-format
 msgid "VideoOptimizer: uploading %1$s (%2$d%%) — %3$d more in queue. Please keep this page open."
 msgstr "VideoOptimizer: %1$s wird hochgeladen (%2$d %%) – %3$d weitere in der Warteschlange. Bitte lassen Sie diese Seite geöffnet."
 
 #. translators: %s: error
-#: assets/src/media/index.js:286
+#: assets/src/media/index.js:287
 #, js-format
 msgid "VideoOptimizer: transfer failed — %s"
 msgstr "VideoOptimizer: Übertragung fehlgeschlagen – %s"
@@ -1728,7 +1714,7 @@ msgid "Quality (higher bitrate)"
 msgstr "Qualität (höhere Bitrate)"
 
 #: assets/src/admin/pages/Libraries.js:201
-#: assets/src/admin/pages/Libraries.js:389
+#: assets/src/admin/pages/Libraries.js:390
 msgid "Encoding quality"
 msgstr "Encoding-Qualität"
 
@@ -1773,13 +1759,7 @@ msgstr "Add-on nicht freigeschaltet"
 msgid "Canceled"
 msgstr "Abgebrochen"
 
-#. translators: 1: shown videos, 2: loaded videos
-#: assets/src/components/VideoBrowser.js:544
-#, js-format
-msgid "%1$d of %2$d loaded videos"
-msgstr "%1$d von %2$d geladenen Videos"
-
-#: assets/src/components/VideoBrowser.js:568
+#: assets/src/components/VideoBrowser.js:567
 msgid "Load more"
 msgstr "Mehr laden"
 
@@ -1809,68 +1789,68 @@ msgstr "Ein Video kann höchstens 10 Metadaten-Schlüssel haben."
 msgid "Filter by at most 5 metadata keys."
 msgstr "Filtern Sie nach höchstens 5 Metadaten-Schlüsseln."
 
-#: assets/src/admin/pages/VideoTagsMetadata.js:51
+#: assets/src/admin/pages/VideoTagsMetadata.js:57
 msgid "Tags saved."
 msgstr "Tags gespeichert."
 
 #: src/Editor/Elementor/Widget.php:196
-#: assets/src/admin/pages/VideoTagsMetadata.js:60
 #: assets/src/admin/pages/VideoTagsMetadata.js:66
+#: assets/src/admin/pages/VideoTagsMetadata.js:72
 #: assets/src/blocks/video-list/index.js:42
 msgid "Tags"
 msgstr "Tags"
 
 #. translators: 1: max tags, 2: max characters
-#: assets/src/admin/pages/VideoTagsMetadata.js:77
+#: assets/src/admin/pages/VideoTagsMetadata.js:83
 #, js-format
 msgid "Up to %1$d tags of %2$d characters, shared by all libraries. Use them to find videos in the list."
 msgstr "Bis zu %1$d Tags mit je %2$d Zeichen, gemeinsam für alle Bibliotheken. Damit finden Sie Videos in der Liste."
 
-#: assets/src/admin/pages/VideoTagsMetadata.js:91
+#: assets/src/admin/pages/VideoTagsMetadata.js:97
 msgid "Save tags"
 msgstr "Tags speichern"
 
-#: assets/src/admin/pages/VideoTagsMetadata.js:120
+#: assets/src/admin/pages/VideoTagsMetadata.js:127
 msgid "Enter a key."
 msgstr "Geben Sie einen Schlüssel ein."
 
-#: assets/src/admin/pages/VideoTagsMetadata.js:124
+#: assets/src/admin/pages/VideoTagsMetadata.js:131
 msgid "1–40 characters: a–z, 0–9, _ . - (lower case)."
 msgstr "1–40 Zeichen: a–z, 0–9, _ . - (Kleinbuchstaben)."
 
-#: assets/src/admin/pages/VideoTagsMetadata.js:130
+#: assets/src/admin/pages/VideoTagsMetadata.js:137
 msgid "Duplicate key."
 msgstr "Schlüssel doppelt vergeben."
 
-#: assets/src/admin/pages/VideoTagsMetadata.js:135
+#: assets/src/admin/pages/VideoTagsMetadata.js:142
 msgid "At most 64 characters."
 msgstr "Höchstens 64 Zeichen."
 
-#: assets/src/admin/pages/VideoTagsMetadata.js:146
+#: assets/src/admin/pages/VideoTagsMetadata.js:153
 msgid "Metadata saved."
 msgstr "Metadaten gespeichert."
 
-#: assets/src/admin/pages/VideoTagsMetadata.js:155
+#: assets/src/admin/pages/VideoTagsMetadata.js:162
 msgid "Metadata"
 msgstr "Metadaten"
 
-#: assets/src/admin/pages/VideoTagsMetadata.js:159
+#: assets/src/admin/pages/VideoTagsMetadata.js:166
 msgid "Your own key/value data on the video, for example the ID of a CMS entry. Plugins and integrations can find videos by it."
 msgstr "Eigene Schlüssel-Wert-Daten am Video, zum Beispiel die ID eines CMS-Eintrags. Plugins und Integrationen können Videos darüber finden."
 
-#: assets/src/admin/pages/VideoTagsMetadata.js:169
+#: assets/src/admin/pages/VideoTagsMetadata.js:176
 msgid "Key"
 msgstr "Schlüssel"
 
-#: assets/src/admin/pages/VideoTagsMetadata.js:177
+#: assets/src/admin/pages/VideoTagsMetadata.js:184
 msgid "Value"
 msgstr "Wert"
 
-#: assets/src/admin/pages/VideoTagsMetadata.js:206
+#: assets/src/admin/pages/VideoTagsMetadata.js:213
 msgid "Add field"
 msgstr "Feld hinzufügen"
 
-#: assets/src/admin/pages/VideoTagsMetadata.js:214
+#: assets/src/admin/pages/VideoTagsMetadata.js:221
 msgid "Save metadata"
 msgstr "Metadaten speichern"
 
@@ -1924,7 +1904,8 @@ msgid "Subtitles can only be uploaded in these languages. The label is what view
 msgstr "Untertitel können nur in diesen Sprachen hochgeladen werden. Die Bezeichnung sehen Zuschauer im Player-Menü."
 
 #. translators: %d: number of videos
-#: assets/src/admin/pages/Settings.js:339
+#: assets/src/admin/pages/Libraries.js:504
+#: assets/src/admin/pages/Settings.js:385
 #: assets/src/admin/pages/SubtitleLanguages.js:95
 #, js-format
 msgid "%d video"
@@ -2110,7 +2091,7 @@ msgstr[1] "Gesparte Bandbreite, letzte %d Tage"
 msgid "Finishing upload…"
 msgstr "Upload wird abgeschlossen…"
 
-#: assets/src/admin/pages/Libraries.js:406
+#: assets/src/admin/pages/Libraries.js:407
 msgid "Creating…"
 msgstr "Wird angelegt…"
 
@@ -2135,7 +2116,7 @@ msgstr "Videoliste"
 msgid "Video detail"
 msgstr "Videodetail"
 
-#: assets/src/blocks/shared/editor.js:334
+#: assets/src/blocks/shared/editor.js:328
 msgid "Lists the videos of this library that are ready to play."
 msgstr "Listet die abspielbereiten Videos dieser Bibliothek auf."
 
@@ -2155,7 +2136,7 @@ msgid "Detail page"
 msgstr "Detailseite"
 
 #: src/Editor/Elementor/Widget.php:219
-#: assets/src/blocks/shared/editor.js:371
+#: assets/src/blocks/shared/editor.js:365
 msgid "None (open in a lightbox)"
 msgstr "Keine (in einer Lightbox öffnen)"
 
@@ -2165,33 +2146,33 @@ msgstr "Die Seite mit einem „Videodetail“-Element; eine Karte öffnet sie mi
 
 #: src/Editor/Elementor/Widget.php:260
 #: src/Editor/Elementor/Widget.php:267
+#: assets/src/blocks/shared/editor.js:223
 #: assets/src/blocks/shared/editor.js:229
-#: assets/src/blocks/shared/editor.js:235
 msgid "Format"
 msgstr "Format"
 
 #: src/Editor/Elementor/Widget.php:271
-#: assets/src/blocks/shared/editor.js:240
+#: assets/src/blocks/shared/editor.js:234
 msgid "Original (video ratio)"
 msgstr "Original (Seitenverhältnis des Videos)"
 
 #: src/Editor/Elementor/Widget.php:278
-#: assets/src/blocks/shared/editor.js:249
+#: assets/src/blocks/shared/editor.js:243
 msgid "Shows the same video in another ratio; the video fills the area and is cropped."
 msgstr "Zeigt dasselbe Video in einem anderen Seitenverhältnis; das Video füllt die Fläche und wird zugeschnitten."
 
 #: src/Editor/Elementor/Widget.php:283
-#: assets/src/blocks/shared/editor.js:259
+#: assets/src/blocks/shared/editor.js:253
 msgid "Focal point, horizontal (%)"
 msgstr "Bildmittelpunkt, horizontal (%)"
 
 #: src/Editor/Elementor/Widget.php:284
-#: assets/src/blocks/shared/editor.js:273
+#: assets/src/blocks/shared/editor.js:267
 msgid "Focal point, vertical (%)"
 msgstr "Bildmittelpunkt, vertikal (%)"
 
 #: src/Editor/Elementor/Widget.php:296
-#: assets/src/blocks/shared/editor.js:283
+#: assets/src/blocks/shared/editor.js:277
 msgid "Which part stays visible when the video is cropped. Not supported by the VideoOptimizer player (iframe): it always crops from the centre."
 msgstr "Welcher Teil beim Zuschnitt sichtbar bleibt. Der VideoOptimizer-Player (iframe) unterstützt das nicht: Er schneidet immer von der Mitte aus zu."
 
@@ -2222,22 +2203,22 @@ msgid "Optional, one per line in the order of the scenes. Without a title a scen
 msgstr "Optional, einer pro Zeile in der Reihenfolge der Szenen. Ohne Titel heißt eine Szene „Szene 1“, „Szene 2“ …"
 
 #: src/Editor/Elementor/Widget.php:389
-#: assets/src/blocks/shared/editor.js:179
+#: assets/src/blocks/shared/editor.js:173
 msgid "Play while scrolling"
 msgstr "Beim Scrollen abspielen"
 
 #: src/Editor/Elementor/Widget.php:390
-#: assets/src/blocks/shared/editor.js:180
+#: assets/src/blocks/shared/editor.js:174
 msgid "Only for \"Player directly\": starts muted when the video is half visible and pauses when it leaves. Not for visitors who prefer reduced motion or save data."
 msgstr "Nur für „Player direkt“: startet stumm, sobald das Video zur Hälfte sichtbar ist, und pausiert, wenn es den Bildschirm verlässt. Nicht für Besucher, die reduzierte Bewegung oder Datensparen eingestellt haben."
 
 #: src/Editor/Elementor/Widget.php:399
-#: assets/src/blocks/shared/editor.js:193
+#: assets/src/blocks/shared/editor.js:187
 msgid "Floating mini player"
 msgstr "Mitlaufender Mini-Player"
 
 #: src/Editor/Elementor/Widget.php:400
-#: assets/src/blocks/shared/editor.js:194
+#: assets/src/blocks/shared/editor.js:188
 msgid "Only for \"Player directly\": once started, the video keeps playing as a small player in the bottom right when it scrolls out of view (screens from 600 px). Visitors can close it."
 msgstr "Nur für „Player direkt“: Nach dem Start läuft das Video als kleiner Player unten rechts weiter, wenn es aus dem Bild scrollt (ab 600 px Breite). Besucher können ihn schließen."
 
@@ -2415,70 +2396,134 @@ msgstr "Der Index wird gerade neu aufgebaut. Bitte versuchen Sie es in einer Min
 msgid "The index could not be built. The previous one is kept."
 msgstr "Der Index konnte nicht aufgebaut werden. Der bisherige bleibt erhalten."
 
-#: assets/src/admin/pages/Settings.js:329
+#: assets/src/admin/pages/Settings.js:375
 msgid "Not built yet. It is built in the background by WP-Cron, or use \"Rebuild now\"."
 msgstr "Noch nicht aufgebaut. WP-Cron baut ihn im Hintergrund auf, oder nutzen Sie „Jetzt neu aufbauen“."
 
-#: assets/src/admin/pages/Settings.js:344
+#: assets/src/admin/pages/Settings.js:390
 msgid "complete"
 msgstr "vollständig"
 
-#: assets/src/admin/pages/Settings.js:345
+#: assets/src/admin/pages/Settings.js:391
 msgid "incomplete: unknown videos are checked one by one"
 msgstr "unvollständig: unbekannte Videos werden einzeln geprüft"
 
-#: assets/src/admin/pages/Settings.js:389
+#: assets/src/admin/pages/Settings.js:435
 msgid "Index rebuilt."
 msgstr "Index neu aufgebaut."
 
-#: assets/src/admin/pages/Settings.js:412
+#: assets/src/admin/pages/Settings.js:458
 msgid "Video detail pages"
 msgstr "Video-Detailseiten"
 
-#: assets/src/admin/pages/Settings.js:416
+#: assets/src/admin/pages/Settings.js:462
 msgid "A video named in the URL is checked against an index of all videos of your organization, so detail pages need no API call per video. The index is refreshed by WP-Cron (or \"wp videooptimizer index\") and by webhooks."
 msgstr "Ein in der URL genanntes Video wird gegen einen Index aller Videos Ihrer Organisation geprüft, sodass Detailseiten keinen API-Aufruf pro Video brauchen. Den Index aktualisieren WP-Cron (oder „wp videooptimizer index“) und Webhooks."
 
-#: assets/src/admin/pages/Settings.js:436
+#: assets/src/admin/pages/Settings.js:482
 msgid "Rebuild now"
 msgstr "Jetzt neu aufbauen"
 
-#: assets/src/admin/pages/Settings.js:441
+#: assets/src/admin/pages/Settings.js:487
 msgid "Index refresh interval (minutes)"
 msgstr "Aktualisierungsintervall des Index (Minuten)"
 
-#: assets/src/admin/pages/Settings.js:451
+#: assets/src/admin/pages/Settings.js:495
 msgid "Video lookups per minute, whole site"
 msgstr "Video-Abfragen pro Minute, ganze Website"
 
-#: assets/src/admin/pages/Settings.js:464
+#: assets/src/admin/pages/Settings.js:506
 msgid "Video lookups per minute, per visitor"
 msgstr "Video-Abfragen pro Minute, pro Besucher"
 
 #. translators: 1: number of videos (e.g. "73 videos"), 2: date/time, 3: "complete" or "incomplete"
-#: assets/src/admin/pages/Settings.js:336
+#: assets/src/admin/pages/Settings.js:382
 #, js-format
 msgid "%1$s, built %2$s (%3$s)."
 msgstr "%1$s, aufgebaut %2$s (%3$s)."
 
-#: assets/src/admin/pages/Settings.js:372
+#: assets/src/admin/pages/Settings.js:418
 msgid "The index is missing or out of date (WP-Cron may not be running). Detail pages fall back to one API call per unknown video."
 msgstr "Der Index fehlt oder ist veraltet (vielleicht läuft WP-Cron nicht). Detailseiten fragen dann die API pro unbekanntem Video einzeln ab."
 
-#: assets/src/admin/pages/Settings.js:444
+#: assets/src/admin/pages/Settings.js:488
 msgid "5 to 1440, default 15. A new video without a webhook can answer \"not found\" for up to this long."
 msgstr "5 bis 1440, Standard 15. Ein neues Video ohne Webhook kann bis zu so lange „nicht gefunden“ ergeben."
 
-#: assets/src/admin/pages/Settings.js:457
+#: assets/src/admin/pages/Settings.js:499
 msgid "Also limits list pages with a cursor in the URL. For video detail pages only used while the index is missing or incomplete. 1 to 1000, default 30."
 msgstr "Begrenzt auch Listenseiten mit Cursor in der URL. Für Video-Detailseiten nur wirksam, solange der Index fehlt oder unvollständig ist. 1 bis 1000, Standard 30."
 
-#: assets/src/admin/pages/Settings.js:470
+#: assets/src/admin/pages/Settings.js:510
 msgid "Also limits list pages with a cursor in the URL. For video detail pages only used while the index is missing or incomplete. 1 to 1000, default 10."
 msgstr "Begrenzt auch Listenseiten mit Cursor in der URL. Für Video-Detailseiten nur wirksam, solange der Index fehlt oder unvollständig ist. 1 bis 1000, Standard 10."
 
 #. translators: %s: reason reported by the API or the plugin
-#: assets/src/admin/pages/Settings.js:360
+#: assets/src/admin/pages/Settings.js:406
 #, js-format
 msgid "The last index build failed: %s Detail pages fall back to one API call per unknown video."
 msgstr "Der letzte Aufbau des Index ist fehlgeschlagen: %s Detailseiten fragen dann die API pro unbekanntem Video einzeln ab."
+
+#. translators: %d: number of videos
+#: assets/src/admin/pages/Libraries.js:605
+#, js-format
+msgid "The %d video of this library is deleted permanently and disappears from every page that embeds it."
+msgid_plural "All %d videos of this library are deleted permanently and disappear from every page that embeds them."
+msgstr[0] "Das %d Video dieser Bibliothek wird endgültig gelöscht und verschwindet von allen Seiten, die es einbinden."
+msgstr[1] "Alle %d Videos dieser Bibliothek werden endgültig gelöscht und verschwinden von allen Seiten, die sie einbinden."
+
+#: assets/src/admin/pages/Settings.js:26
+msgid "Index refresh interval"
+msgstr "Aktualisierungsintervall des Index"
+
+#: assets/src/admin/pages/Settings.js:30
+msgid "Lookups per minute, whole site"
+msgstr "Abfragen pro Minute, ganze Website"
+
+#: assets/src/admin/pages/Settings.js:34
+msgid "Lookups per minute, per visitor"
+msgstr "Abfragen pro Minute, pro Besucher"
+
+#: assets/src/admin/pages/Settings.js:59
+msgid "Connection failed"
+msgstr "Verbindung fehlgeschlagen"
+
+#: assets/src/admin/pages/Settings.js:65
+msgid "Token saved"
+msgstr "Token gespeichert"
+
+#. translators: %s: list of setting names that were adjusted
+#: assets/src/admin/pages/Settings.js:564
+#, js-format
+msgid "Settings saved. Adjusted to the allowed range: %s."
+msgstr "Einstellungen gespeichert. An den erlaubten Bereich angepasst: %s."
+
+#: assets/src/admin/pages/VideoDetail.js:461
+msgid "Current poster"
+msgstr "Aktuelles Poster"
+
+#. translators: %d: shown videos
+#: assets/src/components/VideoBrowser.js:544
+#, js-format
+msgid "%d videos shown, more available"
+msgstr "%d Videos angezeigt, weitere verfügbar"
+
+#. translators: %s: media file title
+#: assets/src/media/DeleteOffers.js:52
+#, js-format
+msgid "\"%s\" was deleted in VideoOptimizer."
+msgstr "„%s“ wurde auch in VideoOptimizer gelöscht."
+
+#. translators: %s: media file title
+#: assets/src/media/DeleteOffers.js:60
+#, js-format
+msgid "\"%s\" was kept in VideoOptimizer."
+msgstr "„%s“ wurde in VideoOptimizer behalten."
+
+#: assets/src/blocks/shared/editor.js:82
+msgid "VideoOptimizer (iframe)"
+msgstr "VideoOptimizer (iframe)"
+
+#: assets/src/blocks/shared/editor.js:93
+msgid "Default uses the plugin settings. The VideoOptimizer player is an iframe with the design configured in your VideoOptimizer account; the native player is part of your page and styled by the browser."
+msgstr "„Standard“ nutzt die Plugin-Einstellungen. Der VideoOptimizer-Player ist ein iframe mit dem Design aus Ihrem VideoOptimizer-Konto; der native Player ist Teil Ihrer Seite und wird vom Browser gestaltet."
