@@ -4,7 +4,7 @@ Tags: video, hls, woocommerce, product video, cdn
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.3.1
+Stable tag: 2.4.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -84,6 +84,11 @@ Videos embedded with VideoOptimizer blocks are no longer shown; media library vi
 5. Settings.
 
 == Changelog ==
+
+= 2.4.0 =
+* Block editor: spotlight and grid texts are edited inline, focal point with the WordPress focal point picker, options shown only where they apply.
+* German translation uses the informal address like WordPress core.
+* Playwright end-to-end tests for admin, editor and frontend.
 
 = 2.3.1 =
 * Admin: the connection badge follows a real connection test, errors stay visible, the video detail keeps unsaved input and marks the current poster, plural forms and page titles.

@@ -2,7 +2,7 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [2.4.0] - 2026-11-29
 
 ### Upgrade
 - The spotlight and video grid blocks edit their texts inline in the editor; the Text panel of the inspector is gone (the stored attributes are unchanged) ([#40](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/40)).
