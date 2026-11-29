@@ -193,6 +193,7 @@
 }
 
 .vo-detail__title {
+	margin: 0;
 	display: flex;
 	gap: 8px;
 	align-items: flex-end;
@@ -473,5 +474,22 @@
 
 	.components-notice {
 		margin: 0 0 8px;
+	}
+}
+
+.vo-poster-preview {
+	max-width: 320px;
+	margin: 0 0 16px;
+
+	img {
+		display: block;
+		width: 100%;
+		border-radius: 4px;
+	}
+
+	figcaption {
+		margin-top: 4px;
+		color: #50575e;
+		font-size: 12px;
 	}
 }

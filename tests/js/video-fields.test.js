@@ -5,8 +5,10 @@ import {
 	MAX_METADATA_KEYS,
 	isValidMetadataKey,
 	metadataPatch,
+	mergeVideo,
 	metadataRows,
 	normalizeTags,
+	selectedFrameIndex,
 } from '../../assets/src/components/video-fields';
 import apiFetch from '@wordpress/api-fetch';
 import { api } from '../../assets/src/components/api';
@@ -98,6 +100,55 @@ describe( 'tags and filters in the api client', () => {
 		await api.tags();
 		expect( apiFetch ).toHaveBeenCalledWith( {
 			path: '/videooptimizer/v1/tags',
+		} );
+	} );
+} );
+
+describe( 'selectedFrameIndex', () => {
+	const poster = ( source ) => ( { source, custom_status: 'none' } );
+
+	it( 'reads the frame from thumbnail_url (thumb_NN is zero-based)', () => {
+		expect(
+			selectedFrameIndex( {
+				thumbnail_url: 'https://cdn.example/thumbnails/x/thumb_02.jpg',
+				poster: poster( 'thumbnail' ),
+			} )
+		).toBe( 2 );
+		expect(
+			selectedFrameIndex( {
+				thumbnail_url: 'https://cdn.example/thumb_00.jpg',
+			} )
+		).toBe( 0 );
+	} );
+
+	it( 'is null for a custom poster or an unknown url', () => {
+		expect(
+			selectedFrameIndex( {
+				thumbnail_url: 'https://cdn.example/thumb_03.jpg',
+				poster: poster( 'custom' ),
+			} )
+		).toBeNull();
+		expect( selectedFrameIndex( { thumbnail_url: 'x.jpg' } ) ).toBeNull();
+		expect( selectedFrameIndex( null ) ).toBeNull();
+	} );
+} );
+
+describe( 'mergeVideo', () => {
+	it( 'keeps fields the response lacks', () => {
+		const merged = mergeVideo(
+			{ uuid: 'a', title: 'Old', renditions: [ 1 ] },
+			{ uuid: 'a', title: 'New' }
+		);
+		expect( merged ).toEqual( {
+			uuid: 'a',
+			title: 'New',
+			renditions: [ 1 ],
+		} );
+	} );
+
+	it( 'takes the update for another video', () => {
+		expect( mergeVideo( { uuid: 'a', x: 1 }, { uuid: 'b' } ) ).toEqual( {
+			uuid: 'b',
 		} );
 	} );
 } );

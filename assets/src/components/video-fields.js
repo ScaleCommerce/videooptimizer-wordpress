@@ -82,3 +82,35 @@ export function metadataPatch( original, rows ) {
 
 	return Object.keys( patch ).length ? patch : null;
 }
+
+/**
+ * Index of the frame that is the current poster, or null when a custom poster is active or it cannot be told.
+ *
+ * The API names the chosen frame in `thumbnail_url` (`…/thumb_02.jpg` for index 2); the frame list
+ * serves the same frames from other URLs, so frames are compared by index.
+ *
+ * @param {Object} video Video.
+ * @return {number|null} Zero-based frame index.
+ */
+export function selectedFrameIndex( video ) {
+	if ( ! video || ( video.poster && video.poster.source === 'custom' ) ) {
+		return null;
+	}
+	const match = /thumb_(\d+)\.[a-z]+(?:\?.*)?$/i.exec(
+		video.thumbnail_url || ''
+	);
+	return match ? parseInt( match[ 1 ], 10 ) : null;
+}
+
+/**
+ * Overlays an API response on the video that is shown (PATCH responses are not complete).
+ *
+ * @param {Object|null} current Video shown so far.
+ * @param {Object}      update  Response of the API.
+ * @return {Object} Merged video.
+ */
+export function mergeVideo( current, update ) {
+	return current && current.uuid === update.uuid
+		? { ...current, ...update }
+		: update;
+}

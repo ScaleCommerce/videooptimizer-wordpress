@@ -20,6 +20,8 @@ import {
 	posterPreview,
 	videoTitle,
 } from '../../components/api';
+import { mergeVideo, selectedFrameIndex } from '../../components/video-fields';
+import { setPageTitle } from '../page-title';
 import { pollVideo, uploadCustomPoster } from '../../components/uploader';
 import {
 	ConfirmModal,
@@ -41,6 +43,8 @@ function Frames( { video, onChanged } ) {
 	useEffect( () => {
 		api.thumbnails( video.uuid ).then( setFrames, () => setFrames( [] ) );
 	}, [ video.uuid ] );
+
+	const current = selectedFrameIndex( video );
 
 	const pick = ( index ) => {
 		setBusy( index );
@@ -75,13 +79,9 @@ function Frames( { video, onChanged } ) {
 					key={ frame.index }
 					className={
 						'vo-frames__item' +
-						( video.poster &&
-						video.poster.source !== 'custom' &&
-						busy === null &&
-						frame.url === video.thumbnail_url
-							? ' is-selected'
-							: '' )
+						( current === frame.index ? ' is-selected' : '' )
 					}
+					aria-pressed={ current === frame.index }
 					onClick={ () => pick( frame.index ) }
 					disabled={ busy !== null }
 					aria-label={ sprintf(
@@ -292,6 +292,7 @@ export default function VideoDetail( { uuid } ) {
 	const [ saving, setSaving ] = useState( false );
 	const [ confirmDelete, setConfirmDelete ] = useState( false );
 	const [ deleting, setDeleting ] = useState( false );
+	const [ posterRev, setPosterRev ] = useState( 0 );
 	const notify = useNotify();
 	const [ savingOption, runOption ] = useGuardedAction();
 
@@ -301,6 +302,18 @@ export default function VideoDetail( { uuid } ) {
 			setVideo( v );
 			setTitle( videoTitle( v ) );
 		}, setError );
+
+	// A new poster is shown in the player too: reload the player and the preview.
+	const posterChanged = () => {
+		setPosterRev( ( rev ) => rev + 1 );
+		return load();
+	};
+
+	useEffect( () => {
+		if ( video ) {
+			setPageTitle( videoTitle( video ) );
+		}
+	}, [ video && video.title ] ); // eslint-disable-line react-hooks/exhaustive-deps
 
 	useEffect( () => {
 		load();
@@ -312,7 +325,10 @@ export default function VideoDetail( { uuid } ) {
 			return undefined;
 		}
 		const signal = { aborted: false };
-		pollVideo( uuid, { signal, onTick: setVideo } ).catch( () => {} );
+		pollVideo( uuid, {
+			signal,
+			onTick: ( v ) => setVideo( ( prev ) => mergeVideo( prev, v ) ),
+		} ).catch( () => {} );
 		return () => {
 			signal.aborted = true;
 		};
@@ -340,17 +356,20 @@ export default function VideoDetail( { uuid } ) {
 			api
 				.updateVideo( uuid, { option: { [ key ]: value } } )
 				.then( ( v ) => {
-					setVideo( v );
+					setVideo( ( prev ) => mergeVideo( prev, v ) );
 					notify( __( 'Saved.', 'videooptimizer' ) );
 				} )
 				.catch( ( e ) => notify( e.message, 'error' ) )
 		);
 
-	const saveTitle = () => {
+	const saveTitle = ( event ) => {
+		if ( event ) {
+			event.preventDefault();
+		}
 		setSaving( true );
 		api.updateVideo( uuid, { title } )
 			.then( ( v ) => {
-				setVideo( v );
+				setVideo( ( prev ) => mergeVideo( prev, v ) );
 				notify( __( 'Title saved.', 'videooptimizer' ) );
 			} )
 			.catch( ( e ) => notify( e.message, 'error' ) )
@@ -383,6 +402,7 @@ export default function VideoDetail( { uuid } ) {
 					<div className="vo-detail__player">
 						{ video.status === 'ready' ? (
 							<iframe
+								key={ posterRev }
 								src={
 									video.embed_url ||
 									`${
@@ -431,9 +451,29 @@ export default function VideoDetail( { uuid } ) {
 									'videooptimizer'
 								) }
 							</p>
-							<Frames video={ video } onChanged={ load } />
+							{ posterPreview( video ) ? (
+								<figure className="vo-poster-preview">
+									<img
+										src={ posterPreview( video ) }
+										alt=""
+									/>
+									<figcaption>
+										{ __(
+											'Current poster',
+											'videooptimizer'
+										) }
+									</figcaption>
+								</figure>
+							) : null }
+							<Frames
+								video={ video }
+								onChanged={ posterChanged }
+							/>
 							<h3>{ __( 'Custom poster', 'videooptimizer' ) }</h3>
-							<CustomPoster video={ video } onChanged={ load } />
+							<CustomPoster
+								video={ video }
+								onChanged={ posterChanged }
+							/>
 						</CardBody>
 					</Card>
 
@@ -455,7 +495,10 @@ export default function VideoDetail( { uuid } ) {
 							<h2>{ __( 'Details', 'videooptimizer' ) }</h2>
 						</CardHeader>
 						<CardBody>
-							<div className="vo-detail__title">
+							<form
+								className="vo-detail__title"
+								onSubmit={ saveTitle }
+							>
 								<TextControl
 									__nextHasNoMarginBottom
 									__next40pxDefaultSize
@@ -465,7 +508,7 @@ export default function VideoDetail( { uuid } ) {
 								/>
 								<Button
 									variant="secondary"
-									onClick={ saveTitle }
+									type="submit"
 									isBusy={ saving }
 									disabled={
 										saving || title === videoTitle( video )
@@ -473,7 +516,7 @@ export default function VideoDetail( { uuid } ) {
 								>
 									{ __( 'Save', 'videooptimizer' ) }
 								</Button>
-							</div>
+							</form>
 							<dl className="vo-detail__facts">
 								<dt>{ __( 'Status', 'videooptimizer' ) }</dt>
 								<dd>
@@ -545,8 +588,18 @@ export default function VideoDetail( { uuid } ) {
 						</CardBody>
 					</Card>
 
-					<TagsCard video={ video } onSaved={ setVideo } />
-					<MetadataCard video={ video } onSaved={ setVideo } />
+					<TagsCard
+						video={ video }
+						onSaved={ ( v ) =>
+							setVideo( ( prev ) => mergeVideo( prev, v ) )
+						}
+					/>
+					<MetadataCard
+						video={ video }
+						onSaved={ ( v ) =>
+							setVideo( ( prev ) => mergeVideo( prev, v ) )
+						}
+					/>
 
 					<Card>
 						<CardHeader>

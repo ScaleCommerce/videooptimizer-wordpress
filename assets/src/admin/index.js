@@ -15,6 +15,7 @@ import LibrariesPage from './pages/Libraries';
 import SettingsPage from './pages/Settings';
 import SendPage from './pages/Send';
 import { NoticesContext } from './notices';
+import { setPageTitle } from './page-title';
 import '../components/components.scss';
 import './admin.scss';
 
@@ -59,6 +60,14 @@ function App() {
 	const errorCount = notices.filter( ( n ) => n.status === 'error' ).length;
 
 	useEffect( () => syncSubmenu( route ), [ route ] );
+	useEffect( () => {
+		const labels = {
+			libraries: __( 'Libraries', 'videooptimizer' ),
+			settings: __( 'Settings', 'videooptimizer' ),
+			send: __( 'Send to VideoOptimizer', 'videooptimizer' ),
+		};
+		setPageTitle( labels[ route ] || __( 'Videos', 'videooptimizer' ) );
+	}, [ route, param ] );
 
 	// Errors from another screen do not belong to this one.
 	useEffect( () => {
@@ -122,9 +131,14 @@ function App() {
 			/>
 		);
 	} else if ( route === 'library' ) {
-		page = <VideosPage library={ decodeURIComponent( param ) } />;
+		page = (
+			<VideosPage
+				key={ 'library-' + param }
+				library={ decodeURIComponent( param ) }
+			/>
+		);
 	} else {
-		page = <VideosPage />;
+		page = <VideosPage key="videos" />;
 	}
 
 	return (
