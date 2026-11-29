@@ -397,6 +397,11 @@ class Renderer {
 			$failure = null === $this->lists ? null : $this->lists->failure();
 			if ( null !== $failure ) {
 				PageCache::report_failure( $failure );
+				if ( null !== $cursor && TemporaryResponse::is_temporary( $failure ) ) {
+					// A follow-up page that cannot be loaded right now: 503, not noindex. A permanent
+					// failure (deleted library, rejected request) is not a reason to ask crawlers to retry.
+					TemporaryResponse::send();
+				}
 			}
 
 			return $this->list_notice( null !== $failure ? __( 'The videos are temporarily unavailable.', 'videooptimizer' ) : '' );
@@ -420,7 +425,8 @@ class Renderer {
 		$html .= '' !== $a['headline'] ? '<h2 class="vo-heading">' . esc_html( $a['headline'] ) . '</h2>' : '';
 		$html .= '' !== $a['intro'] ? '<p class="vo-grid__intro">' . esc_html( $a['intro'] ) . '</p>' : '';
 		$html .= '' !== $cards ? '<ul class="vo-list__items" role="list" style="--vo-grid-columns:' . (int) $a['columns'] . '">' . $cards . '</ul>' : '';
-		$html .= $this->pagination( $param, $cursor, $page['next'] );
+		// A cursor the API rejected was dropped (first page shown): no "First page" link on page 1.
+		$html .= $this->pagination( $param, $this->lists->cursor_dropped() ? null : $cursor, $page['next'] );
 
 		return $html . '</div></section>';
 	}

@@ -93,6 +93,10 @@ final class VideoListDetailTest extends TestCase {
 	 */
 	private array $repo_forgotten = array();
 
+	private VideoLists $lists_double;
+
+	private Assets $assets_double;
+
 	private DetailPage $detail;
 
 	private Ownership $ownership;
@@ -174,6 +178,8 @@ final class VideoListDetailTest extends TestCase {
 		);
 		$lists->method( 'failure' )->willReturnCallback( fn () => $this->list_failure );
 		$assets = $this->createMock( Assets::class );
+		$this->lists_double  = $lists;
+		$this->assets_double = $assets;
 
 		Functions\when( 'get_post_status' )->alias( static fn ( $id ) => 77 === $id ? 'publish' : false );
 		Functions\when( 'get_permalink' )->alias( static fn ( $id ) => 77 === $id ? 'https://shop.example/video/' : 'https://shop.example/videos/' );
@@ -717,25 +723,186 @@ final class VideoListDetailTest extends TestCase {
 		$this->assertSame( '', DetailPage::library_of( $make( '<!-- wp:videooptimizer/video-detail /-->' ) ) );
 	}
 
-	public function test_temporary_detail_pages_are_not_indexed(): void {
+	public function test_temporary_detail_pages_are_never_marked_noindex(): void {
 		$this->detail_post();
 		$_GET['vo_video'] = self::A;
-		$this->assertSame( array( 'max-image-preview' => 'large' ), $this->detail->core_robots( array( 'max-image-preview' => 'large' ) ), 'a shown video stays indexable' );
 
 		// Outage: temporary.
 		$this->transients       = array();
 		$this->owned[ self::A ] = new ApiException( 'down', 503 );
 		$this->detail           = new DetailPage( $this->repo, new Ownership( $this->ownershipClient() ) );
-		$this->assertTrue( $this->detail->core_robots( array() )['noindex'] );
-		$this->assertSame( 'noindex', $this->detail->seo_robots( array( 'index' => 'index', 'follow' => 'follow' ) )['index'] );
-		$this->assertSame( 'follow', $this->detail->seo_robots( array( 'index' => 'index', 'follow' => 'follow' ) )['follow'] );
+		$this->assertTrue( $this->detail->is_temporary() );
 
 		// Not ready yet: temporary too.
 		$this->owned[ self::A ]  = self::LIB;
 		$this->embeds[ self::A ] = Embed::normalize( self::A, array( 'title' => 'Processing' ) );
 		$this->transients        = array();
 		$this->detail            = new DetailPage( $this->repo, new Ownership( $this->ownershipClient() ) );
-		$this->assertTrue( $this->detail->core_robots( array() )['noindex'] );
+		$this->assertTrue( $this->detail->is_temporary() );
+	}
+
+	public function test_no_robots_filters_are_registered(): void {
+		$added = array();
+		Functions\when( 'add_filter' )->alias(
+			static function ( $hook ) use ( &$added ) {
+				$added[] = $hook;
+			}
+		);
+		Functions\when( 'add_action' )->alias(
+			static function ( $hook ) use ( &$added ) {
+				$added[] = $hook;
+			}
+		);
+		$this->detail->register_hooks();
+
+		foreach ( array( 'wp_robots', 'wpseo_robots_array', 'rank_math/frontend/robots' ) as $hook ) {
+			$this->assertNotContains( $hook, $added, $hook );
+		}
+		$this->assertContains( 'template_redirect', $added );
+	}
+
+	/**
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_a_temporary_detail_page_answers_503(): void {
+		$this->detail_post( '[videooptimizer layout="video-detail"]' );
+		$sent = array();
+		Functions\when( 'status_header' )->alias(
+			static function ( $code ) use ( &$sent ) {
+				$sent[] = $code;
+			}
+		);
+		Functions\when( 'nocache_headers' )->justReturn( null );
+		$_GET['vo_video']       = self::A;
+		$this->owned[ self::A ] = new ApiException( 'down', 503 );
+
+		$this->detail->maybe_unavailable();
+		$this->assertSame( array( 503 ), $sent );
+		$this->assertTrue( PageCache::is_degraded() );
+	}
+
+	public function test_found_and_not_found_videos_do_not_answer_503(): void {
+		$this->detail_post( '[videooptimizer layout="video-detail"]' );
+		$sent = array();
+		Functions\when( 'status_header' )->alias(
+			static function ( $code ) use ( &$sent ) {
+				$sent[] = $code;
+			}
+		);
+		$_GET['vo_video'] = self::A;
+		$this->detail->maybe_unavailable();
+		$unknown          = self::B;
+		unset( $this->owned[ $unknown ] );
+		$_GET['vo_video'] = $unknown;
+		$this->detail->maybe_unavailable();
+		$_GET = array();
+		$this->detail->maybe_unavailable();
+		$this->assertSame( array(), $sent );
+	}
+
+	/**
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_a_list_follow_up_page_that_fails_temporarily_answers_503(): void {
+		$sent = array();
+		Functions\when( 'status_header' )->alias(
+			static function ( $code ) use ( &$sent ) {
+				$sent[] = $code;
+			}
+		);
+		Functions\when( 'nocache_headers' )->justReturn( null );
+		$this->page         = null;
+		$this->list_failure = 429;
+
+		$this->renderer->render( 'video-list', array() );
+		$this->assertSame( array(), $sent, 'the first page (no cursor) is not a follow-up page' );
+
+		$_GET['vo_cursor'] = 'CURSOR2';
+		$this->renderer     = new Renderer( $this->repo, new Settings( new TokenCipher( 'k' ) ), $this->assets_double, $this->lists_double, $this->detail );
+		$this->renderer->render( 'video-list', array() );
+		$this->assertSame( array( 503 ), $sent );
+	}
+
+	/**
+	 * @return array<string, array{int, bool}>
+	 */
+	public static function list_failures(): array {
+		return array(
+			'unreachable'  => array( 0, true ),
+			'rate limit'   => array( 429, true ),
+			'server error' => array( 503, true ),
+			'deleted'      => array( 404, false ),
+			'rejected'     => array( 400, false ),
+			'forbidden'    => array( 403, false ),
+		);
+	}
+
+	/**
+	 * @dataProvider list_failures
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_only_temporary_list_failures_answer_503_on_follow_up_pages( int $status, bool $temporary ): void {
+		$sent = array();
+		Functions\when( 'status_header' )->alias(
+			static function ( $code ) use ( &$sent ) {
+				$sent[] = $code;
+			}
+		);
+		Functions\when( 'nocache_headers' )->justReturn( null );
+		$this->page         = null;
+		$this->list_failure = $status;
+		$_GET['vo_cursor']  = 'CURSOR2';
+
+		$this->renderer->render( 'video-list', array() );
+		$this->assertSame( $temporary ? array( 503 ) : array(), $sent );
+	}
+
+	public function test_a_404_follow_up_page_stays_cacheable(): void {
+		$this->page         = null;
+		$this->list_failure = 404;
+		$_GET['vo_cursor']  = 'CURSOR2';
+
+		$this->renderer->render( 'video-list', array() );
+		$this->assertFalse( PageCache::is_degraded() );
+	}
+
+	/**
+	 * @runInSeparateProcess
+	 * @preserveGlobalState disabled
+	 */
+	public function test_no_503_is_sent_outside_page_requests(): void {
+		$sent = array();
+		Functions\when( 'status_header' )->alias(
+			static function ( $code ) use ( &$sent ) {
+				$sent[] = $code;
+			}
+		);
+		Functions\when( 'nocache_headers' )->justReturn( null );
+		foreach ( array( 'is_admin', 'wp_doing_ajax', 'is_feed', 'is_embed', 'is_preview' ) as $function ) {
+			Functions\when( $function )->justReturn( true );
+			\ScaleCommerce\VideoOptimizer\Render\TemporaryResponse::send();
+			Functions\when( $function )->justReturn( false );
+		}
+		$this->assertSame( array(), $sent );
+
+		\ScaleCommerce\VideoOptimizer\Render\TemporaryResponse::send();
+		$this->assertSame( array( 503 ), $sent, 'a normal page request still answers 503' );
+	}
+
+	public function test_a_rejected_cursor_shows_the_first_page_without_a_first_page_link(): void {
+		$_GET['vo_cursor'] = 'REJECTED';
+		$lists             = $this->createMock( VideoLists::class );
+		$lists->method( 'page' )->willReturn( $this->page );
+		$lists->method( 'cursor_dropped' )->willReturn( true );
+		$renderer = new Renderer( $this->repo, new Settings( new TokenCipher( 'k' ) ), $this->assets_double, $lists, $this->detail );
+
+		$html = $renderer->render( 'video-list', array() );
+
+		$this->assertStringNotContainsString( 'rel="first"', $html );
+		$this->assertStringContainsString( 'rel="next"', $html );
 	}
 
 	public function test_seo_plugin_filters_get_the_video_values(): void {
@@ -750,7 +917,7 @@ final class VideoListDetailTest extends TestCase {
 		Functions\when( 'add_action' )->justReturn( true );
 		$this->detail->register_hooks();
 
-		foreach ( array( 'wpseo_title', 'wpseo_metadesc', 'wpseo_canonical', 'wpseo_opengraph_title', 'wpseo_opengraph_desc', 'wpseo_opengraph_url', 'rank_math/frontend/title', 'rank_math/frontend/description', 'rank_math/frontend/canonical', 'rank_math/opengraph/facebook/og_title', 'rank_math/opengraph/facebook/og_description', 'rank_math/opengraph/facebook/og_url', 'wp_robots', 'wpseo_robots_array', 'rank_math/frontend/robots' ) as $hook ) {
+		foreach ( array( 'wpseo_title', 'wpseo_metadesc', 'wpseo_canonical', 'wpseo_opengraph_title', 'wpseo_opengraph_desc', 'wpseo_opengraph_url', 'rank_math/frontend/title', 'rank_math/frontend/description', 'rank_math/frontend/canonical', 'rank_math/opengraph/facebook/og_title', 'rank_math/opengraph/facebook/og_description', 'rank_math/opengraph/facebook/og_url') as $hook ) {
 			$this->assertContains( $hook, $added, $hook );
 		}
 		$this->assertSame( 'Demo Film', $this->detail->seo_title( 'Plugin title' ) );

@@ -14,7 +14,8 @@ defined( 'ABSPATH' ) || exit;
  * resolves that request (the video must belong to the organization and, if the element has one,
  * to its library, see Ownership) and makes the page behave like a page of its own: an invalid,
  * foreign or unknown uuid answers 404 (theme 404 template, never cached) without the title of any
- * video anywhere, and for an existing video the document title, meta description and canonical URL
+ * video anywhere, a temporary state (outage, rate limit, not ready) answers 503 with Retry-After and
+ * no noindex, and for an existing video the document title, meta description and canonical URL
  * come from the video. With Yoast SEO or Rank Math the values go through their filters (and no
  * second meta description is printed).
  */
@@ -59,6 +60,7 @@ class DetailPage {
 	 */
 	public function register_hooks(): void {
 		add_action( 'template_redirect', array( $this, 'maybe_not_found' ), 1 );
+		add_action( 'template_redirect', array( $this, 'maybe_unavailable' ), 1 );
 		add_filter( 'document_title_parts', array( $this, 'title' ) );
 		add_filter( 'get_canonical_url', array( $this, 'canonical' ), 10, 2 );
 		add_action( 'wp_head', array( $this, 'description' ), 1 );
@@ -76,10 +78,6 @@ class DetailPage {
 		add_filter( 'rank_math/opengraph/facebook/og_description', array( $this, 'seo_description' ) );
 		add_filter( 'rank_math/frontend/canonical', array( $this, 'seo_canonical' ) );
 
-		// Temporary pages ("temporarily unavailable", not ready yet) must not be indexed.
-		add_filter( 'wp_robots', array( $this, 'core_robots' ) );
-		add_filter( 'wpseo_robots_array', array( $this, 'seo_robots' ) );
-		add_filter( 'rank_math/frontend/robots', array( $this, 'seo_robots' ) );
 		add_filter( 'rank_math/opengraph/facebook/og_url', array( $this, 'seo_canonical' ) );
 	}
 
@@ -289,38 +287,20 @@ class DetailPage {
 	/**
 	 * Whether the page shows a temporary state of its video (unavailable, rate limited, not ready).
 	 */
-	private function temporary(): bool {
+	public function is_temporary(): bool {
 		$request = $this->requested();
 
 		return null !== $request && Ownership::UNAVAILABLE === $request['state'];
 	}
 
 	/**
-	 * Core robots meta: noindex for temporary pages.
-	 *
-	 * @param array<string, mixed> $robots Directives.
-	 * @return array<string, mixed>
+	 * A temporary state answers 503 with Retry-After (never noindex: the page is fine, the video is
+	 * only not available right now).
 	 */
-	public function core_robots( array $robots ): array {
-		if ( $this->temporary() ) {
-			$robots['noindex'] = true;
+	public function maybe_unavailable(): void {
+		if ( $this->is_temporary() ) {
+			TemporaryResponse::send();
 		}
-
-		return $robots;
-	}
-
-	/**
-	 * Yoast SEO / Rank Math robots array: noindex for temporary pages.
-	 *
-	 * @param mixed $robots Directives.
-	 * @return mixed
-	 */
-	public function seo_robots( $robots ) {
-		if ( is_array( $robots ) && $this->temporary() ) {
-			$robots['index'] = 'noindex';
-		}
-
-		return $robots;
 	}
 
 	/**

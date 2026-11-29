@@ -23,6 +23,7 @@ use ScaleCommerce\VideoOptimizer\Render\DetailPage;
 use ScaleCommerce\VideoOptimizer\Render\EmbedRepository;
 use ScaleCommerce\VideoOptimizer\Render\Ownership;
 use ScaleCommerce\VideoOptimizer\Render\Renderer;
+use ScaleCommerce\VideoOptimizer\Render\TemporaryResponse;
 use ScaleCommerce\VideoOptimizer\Render\VideoLists;
 use ScaleCommerce\VideoOptimizer\Rest\AdminController;
 use ScaleCommerce\VideoOptimizer\Rest\WebhookController;
@@ -160,6 +161,7 @@ final class Plugin {
 		$plugin->lists->register_hooks();
 		$plugin->ownership->register_hooks();
 		$plugin->detail->register_hooks();
+		TemporaryResponse::register_hooks();
 		( new Blocks( $plugin->renderer ) )->register_hooks();
 		( new Shortcode( $plugin->renderer ) )->register_hooks();
 		( new AdminController( $plugin->settings, $plugin->client, $plugin->embeds, $plugin->attachments, $plugin->delete_offers ) )->register_hooks();
