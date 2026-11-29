@@ -60,7 +60,7 @@ class DetailPage {
 	 */
 	public function register_hooks(): void {
 		add_action( 'template_redirect', array( $this, 'maybe_not_found' ), 1 );
-		add_action( 'template_redirect', array( $this, 'maybe_unavailable' ), 1 );
+		add_action( 'template_redirect', array( $this, 'maybe_unavailable' ), 11 );
 		add_filter( 'document_title_parts', array( $this, 'title' ) );
 		add_filter( 'get_canonical_url', array( $this, 'canonical' ), 10, 2 );
 		add_action( 'wp_head', array( $this, 'description' ), 1 );
