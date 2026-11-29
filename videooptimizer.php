@@ -4,7 +4,7 @@
  * Plugin URI:        https://videooptimizer.eu
  * Description:       Fast, adaptive video from the VideoOptimizer CDN for WordPress and WooCommerce — Gutenberg blocks, shortcode, Elementor widget, media library integration and product videos.
  * Version:           2.4.0
- * Requires at least: 6.5
+ * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            ScaleCommerce GmbH
  * Author URI:        https://scale.sc

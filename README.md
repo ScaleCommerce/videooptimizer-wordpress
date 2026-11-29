@@ -4,7 +4,7 @@
 
 **Fast, adaptive video from a European CDN — blocks, shortcode, Elementor widget, media library integration and WooCommerce product videos.**
 
-![WordPress 6.5+](https://img.shields.io/badge/WordPress-6.5%2B-3858e9)
+![WordPress 6.6+](https://img.shields.io/badge/WordPress-6.6%2B-3858e9)
 ![WooCommerce 8+](https://img.shields.io/badge/WooCommerce-8%2B-7f54b3)
 ![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777bb4)
 ![License MIT](https://img.shields.io/badge/license-MIT-green)
@@ -46,7 +46,7 @@ Sister projects: [videooptimizer-shopware](https://github.com/ScaleCommerce/vide
 2. In WP-Admin, go to **Plugins → Add New → Upload Plugin**, upload the ZIP and activate it.
 3. Continue with **VideoOptimizer → Settings** (see below).
 
-Requirements: PHP 8.1+ with sodium, WordPress 6.5+. WooCommerce 8.0+ and Elementor are optional.
+Requirements: PHP 8.1+ with sodium, WordPress 6.6+. WooCommerce 8.0+ and Elementor are optional.
 
 ## Using the plugin
 
