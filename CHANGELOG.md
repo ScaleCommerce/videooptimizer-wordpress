@@ -2,6 +2,17 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [2.4.1] - 2026-11-29
+
+### Upgrade
+- Requires WordPress 6.6 (was 6.5): on 6.5 the blocks, the admin page and the editor integrations never loaded, and WordPress now refuses to activate the plugin there; update WordPress first ([#42](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/42)).
+
+### Added
+- CI runs the E2E suite on the minimum supported WordPress version (6.6) as well as on the latest ([#42](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/42)).
+
+### Fixed
+- Blocks, the settings/library page and the WooCommerce, Elementor and media library scripts did not load on WordPress 6.5 (script dependency `react-jsx-runtime` only exists from 6.6) ([#42](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/42)).
+
 ## [2.4.0] - 2026-11-29
 
 ### Upgrade
