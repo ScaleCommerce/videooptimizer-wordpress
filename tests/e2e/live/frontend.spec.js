@@ -53,7 +53,9 @@ test( 'lightbox opens, traps focus and closes with Escape', async ( {
 	const box = page.locator( '.vo-lightbox' );
 	await expect( box ).toHaveAttribute( 'open', '' );
 	// A native modal dialog: the browser makes the rest of the page inert.
-	expect( await box.evaluate( ( el ) => el.matches( ':modal' ) ) ).toBe( true );
+	expect( await box.evaluate( ( el ) => el.matches( ':modal' ) ) ).toBe(
+		true
+	);
 	await expect( box.locator( 'iframe' ) ).toBeAttached();
 	await expect( box.locator( '.vo-lightbox__close' ) ).toBeFocused();
 	await page.keyboard.press( 'Escape' );

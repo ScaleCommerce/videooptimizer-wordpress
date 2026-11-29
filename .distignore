@@ -27,3 +27,5 @@ CLAUDE.md
 README.md
 CHANGELOG.md
 languages/js-map.json
+/artifacts
+/.wp-env.json
