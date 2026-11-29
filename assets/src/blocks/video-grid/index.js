@@ -4,6 +4,7 @@ import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import {
 	Button,
 	PanelBody,
+	Placeholder,
 	RangeControl,
 	TextControl,
 	TextareaControl,
@@ -167,17 +168,18 @@ function Edit( { attributes, setAttributes } ) {
 			{ items.length ? (
 				<Preview block={ metadata.name } attributes={ attributes } />
 			) : (
-				<div className="components-placeholder vo-block-placeholder">
-					<div className="components-placeholder__label">
-						{ videoIcon }{ ' ' }
-						{ __( 'VideoOptimizer Video Grid', 'videooptimizer' ) }
-					</div>
-					<div className="components-placeholder__instructions">
-						{ __(
-							'Add a few videos — visitors open them in a lightbox.',
-							'videooptimizer'
-						) }
-					</div>
+				<Placeholder
+					className="vo-block-placeholder"
+					icon={ videoIcon }
+					label={ __(
+						'VideoOptimizer Video Grid',
+						'videooptimizer'
+					) }
+					instructions={ __(
+						'Add a few videos — visitors open them in a lightbox.',
+						'videooptimizer'
+					) }
+				>
 					{ status && status.configured ? (
 						<Button
 							variant="primary"
@@ -186,7 +188,7 @@ function Edit( { attributes, setAttributes } ) {
 							{ __( 'Add video', 'videooptimizer' ) }
 						</Button>
 					) : null }
-				</div>
+				</Placeholder>
 			) }
 
 			{ adding ? (

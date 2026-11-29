@@ -17,8 +17,55 @@ import SubtitleLanguages from './SubtitleLanguages';
 import { resetLibraries } from '../../components/VideoBrowser';
 import { copyToClipboard } from '../../components/ui';
 import { useNotify } from '../notices';
+import { NUMBER_LIMITS, clampSettings } from '../settings-clamp';
 
 const config = window.videooptimizerAdmin || {};
+
+function settingLabel( key ) {
+	return {
+		ownership_index_interval: __(
+			'Index refresh interval',
+			'videooptimizer'
+		),
+		lookup_budget_site: __(
+			'Lookups per minute, whole site',
+			'videooptimizer'
+		),
+		lookup_budget_client: __(
+			'Lookups per minute, per visitor',
+			'videooptimizer'
+		),
+	}[ key ];
+}
+
+function connectionBadge( settings, result ) {
+	if ( ! settings.token_configured ) {
+		return (
+			<span className="vo-badge vo-badge--failed">
+				{ __( 'Not connected', 'videooptimizer' ) }
+			</span>
+		);
+	}
+	if ( result && result.ok ) {
+		return (
+			<span className="vo-badge vo-badge--ready">
+				{ __( 'Connected', 'videooptimizer' ) }
+			</span>
+		);
+	}
+	if ( result ) {
+		return (
+			<span className="vo-badge vo-badge--failed">
+				{ __( 'Connection failed', 'videooptimizer' ) }
+			</span>
+		);
+	}
+	return (
+		<span className="vo-badge vo-badge--pending">
+			{ __( 'Token saved', 'videooptimizer' ) }
+		</span>
+	);
+}
 
 function Connection( { settings, onChange } ) {
 	const [ token, setToken ] = useState( '' );
@@ -35,6 +82,13 @@ function Connection( { settings, onChange } ) {
 			},
 			( e ) => setResult( { ok: false, message: e.message } )
 		);
+
+	// Check the stored token once when the page opens, so the badge reflects the API and not just "a token is saved".
+	useEffect( () => {
+		if ( settings.token_configured ) {
+			test();
+		}
+	}, [] ); // eslint-disable-line react-hooks/exhaustive-deps
 
 	const save = () => {
 		setBusy( true );
@@ -77,15 +131,7 @@ function Connection( { settings, onChange } ) {
 					</Notice>
 				) : null }
 				<p>
-					{ settings.token_configured ? (
-						<span className="vo-badge vo-badge--ready">
-							{ __( 'Connected', 'videooptimizer' ) }
-						</span>
-					) : (
-						<span className="vo-badge vo-badge--failed">
-							{ __( 'Not connected', 'videooptimizer' ) }
-						</span>
-					) }{ ' ' }
+					{ connectionBadge( settings, result ) }{ ' ' }
 					{ locked
 						? __(
 								'The token is defined in wp-config.php (VIDEOOPTIMIZER_API_TOKEN).',
@@ -392,13 +438,13 @@ function IndexSettings( { settings, value, set, onChange } ) {
 			.finally( () => setBusy( false ) );
 	};
 
-	const number = ( key, label, min, max, help ) => (
+	const number = ( key, label, help ) => (
 		<TextControl
 			__nextHasNoMarginBottom
 			__next40pxDefaultSize
 			type="number"
-			min={ min }
-			max={ max }
+			min={ NUMBER_LIMITS[ key ][ 0 ] }
+			max={ NUMBER_LIMITS[ key ][ 1 ] }
 			label={ label }
 			value={ String( value( key ) ) }
 			onChange={ set( key ) }
@@ -439,8 +485,6 @@ function IndexSettings( { settings, value, set, onChange } ) {
 				{ number(
 					'ownership_index_interval',
 					__( 'Index refresh interval (minutes)', 'videooptimizer' ),
-					5,
-					1440,
 					__(
 						'5 to 1440, default 15. A new video without a webhook can answer "not found" for up to this long.',
 						'videooptimizer'
@@ -452,8 +496,6 @@ function IndexSettings( { settings, value, set, onChange } ) {
 						'Video lookups per minute, whole site',
 						'videooptimizer'
 					),
-					1,
-					1000,
 					__(
 						'Also limits list pages with a cursor in the URL. For video detail pages only used while the index is missing or incomplete. 1 to 1000, default 30.',
 						'videooptimizer'
@@ -465,8 +507,6 @@ function IndexSettings( { settings, value, set, onChange } ) {
 						'Video lookups per minute, per visitor',
 						'videooptimizer'
 					),
-					1,
-					1000,
 					__(
 						'Also limits list pages with a cursor in the URL. For video detail pages only used while the index is missing or incomplete. 1 to 1000, default 10.',
 						'videooptimizer'
@@ -511,12 +551,24 @@ export default function SettingsPage() {
 	const dirty = Object.keys( draft ).length > 0;
 
 	const save = () => {
+		const { values, adjusted } = clampSettings( draft );
 		setSaving( true );
-		api.saveSettings( draft )
+		api.saveSettings( values )
 			.then( ( s ) => {
 				setSettings( s );
 				setDraft( {} );
-				notify( __( 'Settings saved.', 'videooptimizer' ) );
+				notify(
+					adjusted.length
+						? sprintf(
+								/* translators: %s: list of setting names that were adjusted */
+								__(
+									'Settings saved. Adjusted to the allowed range: %s.',
+									'videooptimizer'
+								),
+								adjusted.map( settingLabel ).join( ', ' )
+						  )
+						: __( 'Settings saved.', 'videooptimizer' )
+				);
 			} )
 			.catch( ( e ) => notify( e.message, 'error' ) )
 			.finally( () => setSaving( false ) );

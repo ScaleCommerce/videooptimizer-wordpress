@@ -35,10 +35,7 @@ export function usePluginStatus() {
 
 const TRI = [
 	{
-		label: __(
-			'Default (VideoOptimizer player settings)',
-			'videooptimizer'
-		),
+		label: __( 'Default', 'videooptimizer' ),
 		value: '',
 	},
 	{ label: __( 'On', 'videooptimizer' ), value: '1' },
@@ -78,15 +75,12 @@ export function PlayerPanel( {
 				onChange={ ( value ) => setAttributes( { player: value } ) }
 				options={ [
 					{
-						label: __(
-							'Default (plugin settings)',
-							'videooptimizer'
-						),
+						label: __( 'Default', 'videooptimizer' ),
 						value: '',
 					},
 					{
 						label: __(
-							'VideoOptimizer player (iframe)',
+							'VideoOptimizer (iframe)',
 							'videooptimizer'
 						),
 						value: 'hosted',
@@ -97,7 +91,7 @@ export function PlayerPanel( {
 					},
 				] }
 				help={ __(
-					'The VideoOptimizer player uses the design configured in your VideoOptimizer account. The native player is part of your page and styled by the browser.',
+					'Default uses the plugin settings. The VideoOptimizer player is an iframe with the design configured in your VideoOptimizer account; the native player is part of your page and styled by the browser.',
 					'videooptimizer'
 				) }
 			/>

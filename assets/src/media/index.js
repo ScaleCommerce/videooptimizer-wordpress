@@ -11,6 +11,7 @@ import { api } from '../components/api';
 import { createSignal } from '../components/uploader';
 import { ProgressBar, StatusBadge } from '../components/ui';
 import DeleteOffers from './DeleteOffers';
+import { shouldRefreshOffers } from './offers';
 import '../components/components.scss';
 import './media.scss';
 
@@ -325,11 +326,17 @@ function watchNewUploads() {
 /* ---------------------------------------------------------------- Delete offers */
 
 let refreshOffers = () => {};
+let refreshTimer = 0;
 
 function mountDeleteOffers() {
 	const root = document.getElementById( 'videooptimizer-delete-offers' );
 	if ( ! root ) {
 		return;
+	}
+	// Like core notices: below the page header, not above the heading.
+	const headerEnd = document.querySelector( '.wp-header-end' );
+	if ( headerEnd && headerEnd.parentNode ) {
+		headerEnd.after( root );
 	}
 	createRoot( root ).render(
 		<DeleteOffers
@@ -347,9 +354,10 @@ function mountDeleteOffers() {
 			: null;
 	if ( all ) {
 		all.on( 'destroy', ( model ) => {
-			const state = model.get( 'videooptimizer' );
-			if ( state && state.uuid ) {
-				window.setTimeout( () => refreshOffers(), 300 );
+			if ( shouldRefreshOffers( model ) ) {
+				// Several deletes in a row: one refresh after the last one.
+				window.clearTimeout( refreshTimer );
+				refreshTimer = window.setTimeout( () => refreshOffers(), 400 );
 			}
 		} );
 	}

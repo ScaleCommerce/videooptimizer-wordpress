@@ -94,4 +94,14 @@ final class AdminFeaturesTest extends IntegrationTestCase {
 		$this->login_as( 'subscriber' );
 		$this->assertSame( 403, $this->rest( 'GET', '/savings' )->get_status() );
 	}
+
+	public function test_admin_page_prints_the_heading_and_header_end_before_the_app_root(): void {
+		$this->login_as( 'editor' );
+		ob_start();
+		( new \ScaleCommerce\VideoOptimizer\Admin\AdminPage( \ScaleCommerce\VideoOptimizer\Plugin::instance()->settings ) )->render();
+		$html = (string) ob_get_clean();
+
+		$this->assertMatchesRegularExpression( '/<h1 class="wp-heading-inline">.*VideoOptimizer<\/h1><hr class="wp-header-end"><div id="videooptimizer-admin">/', $html );
+		$this->assertStringNotContainsString( '<main', $html );
+	}
 }

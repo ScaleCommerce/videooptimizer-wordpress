@@ -732,6 +732,22 @@ function initWooGallery( root ) {
 			slides.forEach( ( slide ) => io.observe( slide ) );
 		}
 
+		// The video slide is as tall as the image slides, so the gallery height does not jump.
+		const syncHeight = () => {
+			const image = gallery.querySelector(
+				'.woocommerce-product-gallery__wrapper > .woocommerce-product-gallery__image:not(.videooptimizer-gallery__slide)'
+			);
+			const height = image ? image.getBoundingClientRect().height : 0;
+			slides.forEach( ( slide ) => {
+				slide.style.minHeight = height
+					? Math.round( height ) + 'px'
+					: '';
+			} );
+		};
+		syncHeight();
+		window.addEventListener( 'resize', syncHeight );
+		window.addEventListener( 'load', syncHeight );
+
 		// Mark the thumbnails of video slides once FlexSlider has built them.
 		const markThumbs = () => {
 			const thumbs = gallery.querySelectorAll(
@@ -740,6 +756,7 @@ function initWooGallery( root ) {
 			if ( ! thumbs.length ) {
 				return false;
 			}
+			syncHeight();
 			const all = gallery.querySelectorAll(
 				'.woocommerce-product-gallery__wrapper > .woocommerce-product-gallery__image'
 			);

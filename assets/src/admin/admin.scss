@@ -12,7 +12,7 @@
 	border-bottom: 1px solid #dcdcde;
 }
 
-.vo-admin__title {
+.videooptimizer-wrap .wp-heading-inline {
 	display: flex;
 	gap: 8px;
 	align-items: center;
@@ -67,8 +67,16 @@
 .vo-admin__snackbars {
 	position: fixed;
 	bottom: 24px;
-	left: 184px;
+	right: 24px;
 	z-index: 100000;
+	max-width: calc(100vw - 32px);
+
+	@media (max-width: 782px) {
+		// Narrow screens: full width with a gutter, above the sticky Save bar.
+		right: 16px;
+		bottom: 72px;
+		left: 16px;
+	}
 }
 
 .vo-admin__main {
@@ -147,6 +155,21 @@
 
 	@media (max-width: 1100px) {
 		grid-template-columns: 1fr;
+
+		// Player and details first, then the rest, instead of the whole side column at the bottom.
+		.vo-detail__main,
+		.vo-detail__side {
+			display: contents;
+		}
+
+		.vo-detail__player {
+			order: -2;
+			margin-bottom: 0;
+		}
+
+		.vo-detail__card--details {
+			order: -1;
+		}
 	}
 }
 
@@ -193,6 +216,7 @@
 }
 
 .vo-detail__title {
+	margin: 0;
 	display: flex;
 	gap: 8px;
 	align-items: flex-end;
@@ -463,6 +487,32 @@
 	&__note {
 		margin-top: 2px;
 		color: #757575;
+		font-size: 12px;
+	}
+}
+
+.vo-admin__errors {
+	max-width: 960px;
+	margin-bottom: 16px;
+
+	.components-notice {
+		margin: 0 0 8px;
+	}
+}
+
+.vo-poster-preview {
+	max-width: 320px;
+	margin: 0 0 16px;
+
+	img {
+		display: block;
+		width: 100%;
+		border-radius: 4px;
+	}
+
+	figcaption {
+		margin-top: 4px;
+		color: #50575e;
 		font-size: 12px;
 	}
 }

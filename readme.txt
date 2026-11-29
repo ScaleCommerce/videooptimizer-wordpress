@@ -4,7 +4,7 @@ Tags: video, hls, woocommerce, product video, cdn
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -84,6 +84,10 @@ Videos embedded with VideoOptimizer blocks are no longer shown; media library vi
 5. Settings.
 
 == Changelog ==
+
+= 2.3.1 =
+* Admin: the connection badge follows a real connection test, errors stay visible, the video detail keeps unsaved input and marks the current poster, plural forms and page titles.
+* Media library delete offer appears right away; WooCommerce gallery video thumbnail is square and the gallery no longer jumps.
 
 = 2.3.0 =
 * Video detail pages are verified from an index of your videos (refreshed by WP-Cron every 15 minutes and by webhooks) instead of one API lookup per video, so high-traffic sites and crawlers no longer run into the lookup limit.

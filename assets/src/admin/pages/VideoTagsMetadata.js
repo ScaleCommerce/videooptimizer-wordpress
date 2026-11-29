@@ -32,7 +32,13 @@ export function TagsCard( { video, onSaved } ) {
 	const [ saving, setSaving ] = useState( false );
 	const notify = useNotify();
 
-	useEffect( () => setTags( video.tags || [] ), [ video.tags ] );
+	// Reset the editor only for another video or changed stored tags, not for every new response object.
+	const storedKey = stored.join( '\n' );
+	useEffect(
+		() => setTags( video.tags || [] ),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[ video.uuid, storedKey ]
+	);
 	useEffect( () => {
 		api.tags().then(
 			( list ) => setSuggestions( list.map( ( t ) => t.name ) ),
@@ -102,7 +108,8 @@ export function MetadataCard( { video, onSaved } ) {
 
 	useEffect(
 		() => setRows( metadataRows( video.metadata ) ),
-		[ video.metadata ]
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[ video.uuid, JSON.stringify( video.metadata || {} ) ]
 	);
 
 	const setRow = ( index, patch ) =>

@@ -74,7 +74,8 @@ class AdminPage {
 	 * App root.
 	 */
 	public function render(): void {
-		echo '<div class="wrap videooptimizer-wrap"><div id="videooptimizer-admin"><p>' . esc_html__( 'Loading…', 'videooptimizer' ) . '</p></div></div>';
+		// The heading and `wp-header-end` come first so core relocates other plugins' notices below them.
+		echo '<div class="wrap videooptimizer-wrap"><h1 class="wp-heading-inline"><span class="dashicons dashicons-video-alt3" aria-hidden="true"></span> VideoOptimizer</h1><hr class="wp-header-end"><div id="videooptimizer-admin"><p>' . esc_html__( 'Loading…', 'videooptimizer' ) . '</p></div></div>';
 	}
 
 	/**

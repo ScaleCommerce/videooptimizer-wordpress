@@ -540,13 +540,12 @@ export default function VideoBrowser( {
 						<p className="vo-count">
 							{ hasMore
 								? sprintf(
-										/* translators: 1: shown videos, 2: loaded videos */
+										/* translators: %d: shown videos */
 										__(
-											'%1$d of %2$d loaded videos',
+											'%d videos shown, more available',
 											'videooptimizer'
 										),
-										filtered.length,
-										videos.length
+										filtered.length
 								  )
 								: sprintf(
 										/* translators: 1: shown videos, 2: total videos */

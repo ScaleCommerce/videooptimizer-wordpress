@@ -363,6 +363,7 @@ function LibraryModal( { library, onClose, onSaved } ) {
 					: __( 'New library', 'videooptimizer' )
 			}
 			onRequestClose={ onClose }
+			focusOnMount="firstContentElement"
 		>
 			{ error ? (
 				<Notice status="error" isDismissible={ false }>
@@ -499,8 +500,11 @@ export default function LibrariesPage() {
 						<div className="vo-library__stats">
 							<span>
 								{ sprintf(
-									/* translators: %d: number of videos */ __(
+									/* translators: %d: number of videos */
+									_n(
+										'%d video',
 										'%d videos',
+										library.video_count || 0,
 										'videooptimizer'
 									),
 									library.video_count || 0
@@ -598,8 +602,10 @@ export default function LibrariesPage() {
 					<p>
 						{ sprintf(
 							/* translators: %d: number of videos */
-							__(
+							_n(
+								'The %d video of this library is deleted permanently and disappears from every page that embeds it.',
 								'All %d videos of this library are deleted permanently and disappear from every page that embeds them.',
+								deleting.video_count || 0,
 								'videooptimizer'
 							),
 							deleting.video_count || 0
