@@ -9,6 +9,17 @@ import { api } from './api';
 const MAX_PART_RETRIES = 3;
 
 /**
+ * A 4xx answer (expired presigned URL, forbidden) cannot succeed on a retry; 408 and 429 can.
+ *
+ * @param {Error} error Error of putBlob().
+ * @return {boolean} Whether retrying is pointless.
+ */
+function isPermanent( error ) {
+	const status = error.status || 0;
+	return status >= 400 && status < 500 && status !== 408 && status !== 429;
+}
+
+/**
  * PUTs one blob with upload progress (fetch() has no upload progress events).
  *
  * @param {string}   url        Presigned URL.
@@ -35,15 +46,15 @@ function putBlob( url, blob, onProgress, signal, type ) {
 			if ( xhr.status >= 200 && xhr.status < 300 ) {
 				resolve( xhr.getResponseHeader( 'ETag' ) || '' );
 			} else {
-				reject(
-					new Error(
-						sprintf(
-							/* translators: %d: HTTP status code */
-							__( 'Upload failed (HTTP %d).', 'videooptimizer' ),
-							xhr.status
-						)
+				const error = new Error(
+					sprintf(
+						/* translators: %d: HTTP status code */
+						__( 'Upload failed (HTTP %d).', 'videooptimizer' ),
+						xhr.status
 					)
 				);
+				error.status = xhr.status;
+				reject( error );
 			}
 		};
 		xhr.onerror = () =>
@@ -127,7 +138,11 @@ export async function uploadVideo( file, options ) {
 				);
 				break;
 			} catch ( error ) {
-				if ( signal.aborted || attempt >= MAX_PART_RETRIES ) {
+				if (
+					signal.aborted ||
+					attempt >= MAX_PART_RETRIES ||
+					isPermanent( error )
+				) {
 					throw error;
 				}
 				loaded[ i ] = 0;

@@ -11,6 +11,7 @@ All notable changes to this package. Format: [Keep a Changelog](https://keepacha
 - The accessible name of chapter scene buttons changed from "Start · 0:05" to "0:05 Start" (the translation string `%1$s · %2$s` is gone) ([#33](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/33)).
 
 ### Fixed
+- Browser uploads no longer retry a part that storage answers with a 4xx other than 408/429 (e.g. an expired URL); the error names the HTTP status ([#34](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/34)).
 - Chapter scene buttons are named "0:05 Start" (time first, like the visible text) instead of "Start · 0:05" ([#33](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/33)).
 - Native `<video>` elements (direct, and the player shown after a facade or lightbox click) have an `aria-label` with the video title (fallback "Video") ([#32](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/32)).
 - A directly shown native video without controls (autoplay with the theme's `controls: false`, play while scrolling, `controls="0"`) gets a visible, keyboard-reachable pause/play button (`.vo-bg-hero__toggle.vo-native__toggle`), also with `interactive: false` ([#31](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/31)).
