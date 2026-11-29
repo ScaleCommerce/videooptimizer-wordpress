@@ -109,7 +109,12 @@ export function ConfirmModal( {
 	busy = false,
 } ) {
 	return (
-		<Modal title={ title } onRequestClose={ onCancel } size="small">
+		<Modal
+			title={ title }
+			onRequestClose={ onCancel }
+			size="small"
+			focusOnMount="firstContentElement"
+		>
 			<div className="vo-confirm">{ children }</div>
 			<div className="vo-modal-actions">
 				<Button

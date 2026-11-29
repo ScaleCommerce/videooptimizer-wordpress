@@ -244,8 +244,8 @@ class WooCommerce {
 			$uuid,
 			array(
 				'presentation' => 'facade',
-				/* translators: %s: product name */
-				'label'        => sprintf( __( 'Video: %s', 'videooptimizer' ), $product->get_name() ),
+				// The facade button reads "Play video: <label>".
+				'label'        => $product->get_name(),
 				'sizes'        => '(min-width: 768px) 50vw, 100vw',
 			)
 		);

@@ -490,7 +490,7 @@ export default function VideoDetail( { uuid } ) {
 				</div>
 
 				<div className="vo-detail__side">
-					<Card>
+					<Card className="vo-detail__card--details">
 						<CardHeader>
 							<h2>{ __( 'Details', 'videooptimizer' ) }</h2>
 						</CardHeader>

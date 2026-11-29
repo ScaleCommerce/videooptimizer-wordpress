@@ -726,9 +726,22 @@ html.vo-lightbox-open {
 
 /* ------------------------------------------------------------------ WooCommerce */
 
+.videooptimizer-gallery__slide {
+	display: flex;
+	align-items: center;
+	background: #000;
+}
+
 .videooptimizer-gallery__slide .vo-frame {
+	width: 100%;
 	border-radius: 0;
 	box-shadow: none;
+}
+
+/* The poster is 16:9; the video thumbnail is as square as the image thumbnails. */
+.flex-control-thumbs li.videooptimizer-thumb img {
+	aspect-ratio: 1;
+	object-fit: cover;
 }
 
 .videooptimizer-gallery__lightbox {

@@ -363,6 +363,7 @@ function LibraryModal( { library, onClose, onSaved } ) {
 					: __( 'New library', 'videooptimizer' )
 			}
 			onRequestClose={ onClose }
+			focusOnMount="firstContentElement"
 		>
 			{ error ? (
 				<Notice status="error" isDismissible={ false }>

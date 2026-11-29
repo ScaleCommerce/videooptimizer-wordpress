@@ -144,13 +144,6 @@ function App() {
 	return (
 		<NoticesContext.Provider value={ notify }>
 			<header className="vo-admin__header">
-				<h1 className="vo-admin__title">
-					<span
-						className="dashicons dashicons-video-alt3"
-						aria-hidden="true"
-					/>
-					VideoOptimizer
-				</h1>
 				<nav
 					className="vo-admin__tabs"
 					aria-label={ __(
@@ -206,7 +199,7 @@ function App() {
 						) ) }
 				</div>
 			) : null }
-			<main className="vo-admin__main">{ page }</main>
+			<div className="vo-admin__main">{ page }</div>
 			<SnackbarList
 				className="vo-admin__snackbars"
 				notices={ notices

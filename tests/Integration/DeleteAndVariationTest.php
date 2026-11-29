@@ -141,6 +141,7 @@ final class DeleteAndVariationTest extends IntegrationTestCase {
 		$html = (string) ob_get_clean();
 		unset( $GLOBALS['product'] );
 		$this->assertStringContainsString( 'data-vo-uuid="' . self::UUID . '"', $html );
+		$this->assertStringContainsString( 'aria-label="Play video: Variable"', $html, 'the facade label is not prefixed twice' );
 
 		// Clearing the field removes the video.
 		$_POST['videooptimizer_variation'] = array( 0 => '' );
