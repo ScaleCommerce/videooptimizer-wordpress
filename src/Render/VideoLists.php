@@ -42,6 +42,13 @@ class VideoLists {
 	private ?int $failure = null;
 
 	/**
+	 * Whether the last lookup dropped a cursor the API rejected and showed the first page instead.
+	 *
+	 * @var bool
+	 */
+	private bool $cursor_dropped = false;
+
+	/**
 	 * Ownership cache seeded from list results (null: not seeded).
 	 *
 	 * @var Ownership|null
@@ -90,6 +97,13 @@ class VideoLists {
 	}
 
 	/**
+	 * Whether the last page() call fell back to the first page because the API rejected the cursor.
+	 */
+	public function cursor_dropped(): bool {
+		return $this->cursor_dropped;
+	}
+
+	/**
 	 * One page of ready videos.
 	 *
 	 * @param string      $library_id Library uuid ('' = every library of the token).
@@ -99,9 +113,10 @@ class VideoLists {
 	 * @return array{items: array<int, array<string, mixed>>, next: ?string}|null Null when the list could not be loaded.
 	 */
 	public function page( string $library_id, string $tags, ?string $cursor, int $limit ): ?array {
-		$this->failure = null;
-		$tag_list      = array_values( array_filter( array_map( 'trim', explode( ',', $tags ) ), static fn ( string $tag ): bool => '' !== $tag ) );
-		$key           = 'videooptimizer_list_' . md5( (string) wp_json_encode( array( (int) get_option( self::GENERATION_KEY, 0 ), strtolower( $library_id ), $tag_list, $cursor, $limit ) ) );
+		$this->failure        = null;
+		$this->cursor_dropped = false;
+		$tag_list             = array_values( array_filter( array_map( 'trim', explode( ',', $tags ) ), static fn ( string $tag ): bool => '' !== $tag ) );
+		$key                  = 'videooptimizer_list_' . md5( (string) wp_json_encode( array( (int) get_option( self::GENERATION_KEY, 0 ), strtolower( $library_id ), $tag_list, $cursor, $limit ) ) );
 
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
@@ -140,6 +155,13 @@ class VideoLists {
 			try {
 				$page = $this->client->list_videos_page( '' !== $library_id ? $library_id : null, $from, $missing, array( 'tags' => $tag_list ) );
 			} catch ( ApiException $e ) {
+				if ( 400 === $e->status() && null !== $cursor && $from === $cursor ) {
+					// A cursor that passed the format check but the API rejects: same as an invalid one.
+					$first                = $this->page( $library_id, $tags, null, $limit );
+					$this->cursor_dropped = true;
+
+					return $first;
+				}
 				if ( array() !== $items ) {
 					break; // Show what was found; the failed part is retried with the next request.
 				}

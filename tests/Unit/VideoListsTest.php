@@ -257,6 +257,24 @@ final class VideoListsTest extends TestCase {
 		$this->assertSame( array(), $this->calls, 'over budget: no API call' );
 	}
 
+	public function test_an_upstream_400_for_a_cursor_is_handled_like_an_invalid_cursor(): void {
+		$this->pages = array(
+			'bad-cursor' => new ApiException( 'invalid cursor', 400 ),
+			''           => array( 'items' => $this->items( array( 'ready' ), 0 ), 'next_cursor' => null ),
+		);
+		$lists = $this->lists();
+		$page  = $lists->page( '', '', 'bad-cursor', 12 );
+
+		$this->assertNotNull( $page, 'falls back to the first page' );
+		$this->assertNull( $lists->failure(), 'no temporary state, no 503' );
+		$this->assertCount( 1, $page['items'] );
+		$this->assertArrayNotHasKey( EmbedRepository::DOWN_KEY, $this->transients );
+		$this->assertTrue( $lists->cursor_dropped(), 'the caller must not treat the page as a follow-up page' );
+
+		$lists->page( '', '', null, 12 );
+		$this->assertFalse( $lists->cursor_dropped() );
+	}
+
 	public function test_listed_videos_seed_the_ownership_cache(): void {
 		$this->result['items'][0]['library_id'] = self::LIB;
 		$this->result['next_cursor']            = null;

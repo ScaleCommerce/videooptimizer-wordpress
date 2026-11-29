@@ -397,6 +397,11 @@ class Renderer {
 			$failure = null === $this->lists ? null : $this->lists->failure();
 			if ( null !== $failure ) {
 				PageCache::report_failure( $failure );
+				if ( null !== $cursor && TemporaryResponse::is_temporary( $failure ) ) {
+					// A follow-up page that cannot be loaded right now: 503, not noindex. A permanent
+					// failure (deleted library, rejected request) is not a reason to ask crawlers to retry.
+					TemporaryResponse::send();
+				}
 			}
 
 			return $this->list_notice( null !== $failure ? __( 'The videos are temporarily unavailable.', 'videooptimizer' ) : '' );
@@ -420,7 +425,8 @@ class Renderer {
 		$html .= '' !== $a['headline'] ? '<h2 class="vo-heading">' . esc_html( $a['headline'] ) . '</h2>' : '';
 		$html .= '' !== $a['intro'] ? '<p class="vo-grid__intro">' . esc_html( $a['intro'] ) . '</p>' : '';
 		$html .= '' !== $cards ? '<ul class="vo-list__items" role="list" style="--vo-grid-columns:' . (int) $a['columns'] . '">' . $cards . '</ul>' : '';
-		$html .= $this->pagination( $param, $cursor, $page['next'] );
+		// A cursor the API rejected was dropped (first page shown): no "First page" link on page 1.
+		$html .= $this->pagination( $param, $this->lists->cursor_dropped() ? null : $cursor, $page['next'] );
 
 		return $html . '</div></section>';
 	}
@@ -565,12 +571,38 @@ class Renderer {
 		$args = array();
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only, values are sanitized.
 		foreach ( $_GET as $key => $value ) {
-			if ( is_string( $key ) && DetailPage::PARAM !== $key && is_string( $value ) ) {
+			if ( is_string( $key ) && DetailPage::PARAM !== $key && is_string( $value ) && ! self::is_ignored_arg( $key ) ) {
 				$args[ sanitize_key( $key ) ] = sanitize_text_field( wp_unslash( $value ) );
 			}
 		}
 
 		return array() === $args ? $base : add_query_arg( $args, $base );
+	}
+
+	/**
+	 * Whether a query argument is campaign/click tracking that page caches leave out of their cache
+	 * key. It must not end up in paging links: the first visitor's value would be served to everybody.
+	 *
+	 * @param string $key Argument name.
+	 */
+	private static function is_ignored_arg( string $key ): bool {
+		$key = strtolower( $key );
+		if ( str_starts_with( $key, 'utm_' ) ) {
+			return true;
+		}
+
+		/**
+		 * Filters the query arguments (besides `utm_*`) that paging links do not take over from the
+		 * current request: tracking parameters that page caches ignore in their cache key.
+		 *
+		 * @param string[] $names Lower-case argument names.
+		 */
+		$names = apply_filters(
+			'videooptimizer_ignored_query_args',
+			array( 'gclid', 'gbraid', 'wbraid', 'dclid', 'fbclid', 'msclkid', '_gl', 'srsltid', 'mc_cid', 'mc_eid', '_ga', '_ke', 'yclid' )
+		);
+
+		return in_array( $key, array_map( 'strtolower', (array) $names ), true );
 	}
 
 	/**
@@ -601,12 +633,8 @@ class Renderer {
 					'type'         => 'button',
 					'class'        => 'vo-scene',
 					'data-vo-seek' => (string) $start,
-					'aria-label'   => sprintf(
-						/* translators: 1: scene name or number, 2: start time */
-						__( '%1$s · %2$s', 'videooptimizer' ),
-						$name,
-						$clock
-					),
+					// The visible text is the time, then the title: the name starts with it (WCAG 2.5.3).
+					'aria-label'   => $clock . ' ' . $name,
 				)
 			) . '><img' . self::attrs(
 				array(
@@ -697,7 +725,7 @@ class Renderer {
 
 		if ( ! $click ) {
 			if ( 'native' === $player ) {
-				$inner = $this->native_video( $embed, $a, $priority, ! $priority );
+				$inner = $this->native_video( $embed, $a, $priority, ! $priority, $label );
 			} elseif ( $scroll ) {
 				// Play while scrolling: the script injects the player once it is half visible
 				// (muted autoplay) or, for visitors who must not get motion, as a plain player.
@@ -734,7 +762,7 @@ class Renderer {
 				self::play_icon()
 			);
 			if ( 'native' === $player ) {
-				$inner .= '<div class="vo-native-holder" hidden>' . $this->native_video( $embed, $a, false, false ) . '</div>';
+				$inner .= '<div class="vo-native-holder" hidden>' . $this->native_video( $embed, $a, false, false, $label ) . '</div>';
 			}
 		}
 
@@ -799,8 +827,9 @@ class Renderer {
 	 * @param array<string, mixed> $a        Attributes.
 	 * @param bool                 $eager    Above the fold: preload + autoplay when requested.
 	 * @param bool                 $autoload Play once scrolled into view (direct, non-priority).
+	 * @param string               $label    Accessible name (the video title).
 	 */
-	private function native_video( array $embed, array $a, bool $eager, bool $autoload ): string {
+	private function native_video( array $embed, array $a, bool $eager, bool $autoload, string $label ): string {
 		$theme    = $embed['theme'];
 		$autoplay = self::resolve( $a['autoplay'], ! empty( $theme['autoplay'] ) );
 		$muted    = self::resolve( $a['muted'], ! empty( $theme['mutedStart'] ) );
@@ -839,6 +868,7 @@ class Renderer {
 
 		$attrs = array(
 			'class'                   => 'vo-native' . ( $static ? ' vo-native--static' : '' ),
+			'aria-label'              => $label,
 			'playsinline'             => true,
 			// Deferred players never preload: they fetch nothing until played.
 			'preload'                 => $eager ? $preload : 'none',
@@ -888,7 +918,11 @@ class Renderer {
 			$attrs['crossorigin'] = 'anonymous';
 		}
 
-		return '<video' . self::attrs( $attrs ) . '>' . $sources . $tracks . '</video>';
+		// Without native controls the visitor needs a visible, keyboard-reachable way to pause and
+		// start (WCAG 2.2.2, 2.1.1); it also stays usable when the theme makes the video static.
+		$toggle = $direct && ! $controls ? $this->hero_toggle( true ) : '';
+
+		return '<video' . self::attrs( $attrs ) . '>' . $sources . $tracks . '</video>' . $toggle;
 	}
 
 	/**
@@ -922,21 +956,26 @@ class Renderer {
 	}
 
 	/**
-	 * Pause/play button for the looping background video (WCAG 2.2.2). Hidden until the frontend
-	 * script runs, because without it the video does not play at all.
+	 * Pause/play button (WCAG 2.2.2): for the looping background video and for a native player
+	 * without controls. Hidden until the frontend script runs, because without it the video does
+	 * not play at all (background) or cannot be controlled.
+	 *
+	 * @param bool $native Button of a native player (not of the hero background).
 	 */
-	private function hero_toggle(): string {
-		$pause = __( 'Pause background video', 'videooptimizer' );
+	private function hero_toggle( bool $native = false ): string {
+		$pause = $native ? __( 'Pause video', 'videooptimizer' ) : __( 'Pause background video', 'videooptimizer' );
+		$play  = $native ? __( 'Play video', 'videooptimizer' ) : __( 'Play background video', 'videooptimizer' );
 
 		return '<button' . self::attrs(
 			array(
-				'type'                => 'button',
-				'class'               => 'vo-bg-hero__toggle',
-				'data-vo-hero-toggle' => true,
-				'data-label-pause'    => $pause,
-				'data-label-play'     => __( 'Play background video', 'videooptimizer' ),
-				'aria-label'          => $pause,
-				'hidden'              => true,
+				'type'                  => 'button',
+				'class'                 => 'vo-bg-hero__toggle' . ( $native ? ' vo-native__toggle' : '' ),
+				'data-vo-hero-toggle'   => $native ? null : true,
+				'data-vo-native-toggle' => $native ? true : null,
+				'data-label-pause'      => $pause,
+				'data-label-play'       => $play,
+				'aria-label'            => $pause,
+				'hidden'                => true,
 			)
 		) . '>'
 			. '<svg class="vo-bg-hero__toggle-pause" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>'

@@ -145,10 +145,10 @@ msgstr "Aus"
 #: src/Editor/Elementor/Widget.php:115
 #: src/Editor/Elementor/Widget.php:129
 #: src/Editor/Elementor/Widget.php:139
-#: src/Render/Renderer.php:436
-#: src/Render/Renderer.php:536
-#: src/Render/Renderer.php:667
-#: src/Render/Renderer.php:1028
+#: src/Render/Renderer.php:440
+#: src/Render/Renderer.php:540
+#: src/Render/Renderer.php:694
+#: src/Render/Renderer.php:1066
 #: src/Woo/WooCommerce.php:330
 #: assets/src/admin/pages/Settings.js:638
 #: assets/src/blocks/media-split/index.js:119
@@ -437,22 +437,23 @@ msgid "Close video"
 msgstr "Video schließen"
 
 #: src/Render/Assets.php:57
+#: src/Render/Renderer.php:966
 msgid "Play video"
 msgstr "Video abspielen"
 
 #. translators: %s: video title
-#: src/Render/Renderer.php:466
-#: src/Render/Renderer.php:732
+#: src/Render/Renderer.php:470
+#: src/Render/Renderer.php:759
 #, php-format
 msgid "Play video: %s"
 msgstr "Video abspielen: %s"
 
-#: src/Render/Renderer.php:1071
+#: src/Render/Renderer.php:1109
 msgid "No video selected yet."
 msgstr "Noch kein Video ausgewählt."
 
 #. translators: %s: video uuid
-#: src/Render/Renderer.php:1073
+#: src/Render/Renderer.php:1111
 #, php-format
 msgid "The video %s could not be loaded (deleted, or VideoOptimizer is unreachable). Only editors see this notice."
 msgstr "Das Video %s konnte nicht geladen werden (gelöscht oder VideoOptimizer nicht erreichbar). Dieser Hinweis ist nur für Redakteure sichtbar."
@@ -2111,11 +2112,11 @@ msgstr "Upload wird abgeschlossen…"
 msgid "Creating…"
 msgstr "Wird angelegt…"
 
-#: src/Render/Renderer.php:929
+#: src/Render/Renderer.php:965
 msgid "Pause background video"
 msgstr "Hintergrundvideo pausieren"
 
-#: src/Render/Renderer.php:937
+#: src/Render/Renderer.php:966
 msgid "Play background video"
 msgstr "Hintergrundvideo abspielen"
 
@@ -2193,7 +2194,7 @@ msgid "Which part stays visible when the video is cropped. Not supported by the 
 msgstr "Welcher Teil beim Zuschnitt sichtbar bleibt. Der VideoOptimizer-Player (iframe) unterstützt das nicht: Er schneidet immer von der Mitte aus zu."
 
 #: src/Editor/Elementor/Widget.php:305
-#: src/Render/Renderer.php:626
+#: src/Render/Renderer.php:653
 #: assets/src/blocks/video-chapters/index.js:61
 msgid "Scenes"
 msgstr "Szenen"
@@ -2242,45 +2243,39 @@ msgstr "Nur für „Player direkt“: Nach dem Start läuft das Video als kleine
 msgid "Close mini player"
 msgstr "Mini-Player schließen"
 
-#: src/Render/Renderer.php:402
+#: src/Render/Renderer.php:406
 msgid "The videos are temporarily unavailable."
 msgstr "Die Videos sind vorübergehend nicht verfügbar."
 
-#: src/Render/Renderer.php:416
+#: src/Render/Renderer.php:420
 msgid "There are no videos yet."
 msgstr "Es gibt noch keine Videos."
 
-#: src/Render/Renderer.php:481
+#: src/Render/Renderer.php:485
 msgid "Video pages"
 msgstr "Videoseiten"
 
-#: src/Render/Renderer.php:483
+#: src/Render/Renderer.php:487
 msgid "First page"
 msgstr "Erste Seite"
 
-#: src/Render/Renderer.php:486
+#: src/Render/Renderer.php:490
 msgid "Next page"
 msgstr "Nächste Seite"
 
-#: src/Render/Renderer.php:505
+#: src/Render/Renderer.php:509
 msgid "The video list could not be loaded. Check the API token and the library. Only editors see this notice."
 msgstr "Die Videoliste konnte nicht geladen werden. Prüfen Sie API-Token und Bibliothek. Nur Redakteure sehen diesen Hinweis."
 
-#: src/Render/Renderer.php:524
+#: src/Render/Renderer.php:528
 msgid "This video could not be found."
 msgstr "Dieses Video wurde nicht gefunden."
 
 #. translators: %d: scene number
-#: src/Render/Renderer.php:596
+#: src/Render/Renderer.php:626
 #, php-format
 msgid "Scene %d"
 msgstr "Szene %d"
-
-#. translators: 1: scene name or number, 2: start time
-#: src/Render/Renderer.php:606
-#, php-format
-msgid "%1$s · %2$s"
-msgstr "%1$s · %2$s"
 
 #: src/Rest/AdminController.php:464
 msgid "The \"force\" option must be true or false."
@@ -2397,11 +2392,15 @@ msgstr "Archiv"
 msgid "Lists the videos of this library that are ready to play. For a video detail element: only videos of this library can be shown."
 msgstr "Listet die abspielbereiten Videos dieser Bibliothek auf. Bei einem Videodetail-Element: Nur Videos dieser Bibliothek können angezeigt werden."
 
-#: src/Render/Renderer.php:521
-#: src/Render/Renderer.php:533
+#: src/Render/Renderer.php:525
+#: src/Render/Renderer.php:537
 msgid "This video is temporarily unavailable."
 msgstr "Dieses Video ist vorübergehend nicht verfügbar."
 
 #: assets/src/blocks/video-detail/index.js:59
 msgid "Optional: only videos of this library can be shown, also when the URL names another video."
 msgstr "Optional: Nur Videos dieser Bibliothek können angezeigt werden, auch wenn die URL ein anderes Video nennt."
+
+#: src/Render/Renderer.php:965
+msgid "Pause video"
+msgstr "Video pausieren"

@@ -171,6 +171,42 @@ describe( 'uploadVideo', () => {
 		expect( progress[ progress.length - 1 ] ).toBe( 1 );
 	} );
 
+	it.each( [ 400, 403, 404 ] )(
+		'does not retry a part that answers HTTP %d and says why',
+		async ( status ) => {
+			const puts = fakeXhr( () => status );
+			apiFetch.mockImplementation( () => Promise.resolve( init ) );
+
+			await expect(
+				uploadVideo(
+					new window.File( [ 'abcd' ], 'a.mp4', {
+						type: 'video/mp4',
+					} ),
+					{ libraryId: 'lib' }
+				)
+			).rejects.toThrow( 'HTTP ' + status );
+			expect( puts ).toHaveLength( 1 );
+		}
+	);
+
+	it.each( [ 408, 429, 503 ] )(
+		'still retries a part that answers HTTP %d',
+		async ( status ) => {
+			const puts = fakeXhr( ( i ) => ( i === 0 ? status : 200 ) );
+			apiFetch.mockImplementation( ( { path } ) =>
+				Promise.resolve(
+					path.endsWith( '/upload/initiate' ) ? init : { uuid: UUID }
+				)
+			);
+
+			await uploadVideo(
+				new window.File( [ 'abcd' ], 'a.mp4', { type: 'video/mp4' } ),
+				{ libraryId: 'lib' }
+			);
+			expect( puts ).toHaveLength( 3 );
+		}
+	);
+
 	it( 'does not complete when canceled after the last part', async () => {
 		fakeXhr();
 		apiFetch.mockImplementation( () => Promise.resolve( init ) );

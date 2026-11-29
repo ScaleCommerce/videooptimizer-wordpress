@@ -190,7 +190,7 @@ final class RendererTest extends TestCase {
 		$this->assertStringContainsString( 'data-vo-seek="8"', $html );
 		$this->assertStringContainsString( 'data-vo-seek="49"', $html );
 		$this->assertStringContainsString( 'data-vo-seek="81"', $html );
-		$this->assertStringContainsString( 'aria-label="Scene 2 · 00:49"', $html );
+		$this->assertStringContainsString( 'aria-label="00:49 Scene 2"', $html );
 		$this->assertStringContainsString( 'src="https://api.videooptimizer.eu/api/v1/videos/' . self::UUID . '/thumbnails/5"', $html );
 		$this->assertStringContainsString( 'width="320" height="180" alt="" loading="lazy" decoding="async"', $html );
 		$this->assertStringContainsString( 'data-vo-embed-base="https://player.videooptimizer.eu/embed/' . self::UUID . '"', $html );
@@ -225,9 +225,9 @@ final class RendererTest extends TestCase {
 			)
 		);
 
-		$this->assertStringContainsString( 'aria-label="Intro · 00:08"', $html );
-		$this->assertStringContainsString( 'aria-label="The demo · 00:32"', $html );
-		$this->assertStringContainsString( 'aria-label="Scene 3 · 00:57"', $html );
+		$this->assertStringContainsString( 'aria-label="00:08 Intro"', $html );
+		$this->assertStringContainsString( 'aria-label="00:32 The demo"', $html );
+		$this->assertStringContainsString( 'aria-label="00:57 Scene 3"', $html );
 		$this->assertStringContainsString( '<span class="vo-scene__title">Intro</span>', $html );
 		$this->assertStringContainsString( 'data-vo-autoload="https://player.videooptimizer.eu/embed/' . self::UUID . '"', $html );
 	}
@@ -274,7 +274,7 @@ final class RendererTest extends TestCase {
 		);
 
 		$this->assertStringContainsString( 'data-vo-lightbox=', $html );
-		$this->assertStringContainsString( '<div class="vo-native-holder" hidden><video class="vo-native" playsinline preload="none" controls', $html );
+		$this->assertStringContainsString( '<div class="vo-native-holder" hidden><video class="vo-native" aria-label="Demo &lt;b&gt;Film&lt;/b&gt;" playsinline preload="none" controls', $html );
 		$this->assertStringContainsString( 'data-hls="https://cdn.example/hls/master.m3u8"', $html );
 		$this->assertStringContainsString( '<source src="https://cdn.example/720p.mp4" type="video/mp4">', $html );
 	}
@@ -364,6 +364,55 @@ final class RendererTest extends TestCase {
 		);
 
 		$this->assertStringContainsString( 'class="vo-native vo-native--static"', $html );
+	}
+
+	public function test_a_direct_native_video_without_controls_gets_a_visible_toggle(): void {
+		$auto = $this->native_with_theme(
+			array(
+				'controls' => false,
+				'autoplay' => true,
+			)
+		);
+		$this->assertStringContainsString( 'data-vo-native-toggle', $auto );
+		$this->assertStringContainsString( 'class="vo-bg-hero__toggle vo-native__toggle"', $auto );
+		$this->assertStringContainsString( 'data-label-pause="Pause video" data-label-play="Play video" aria-label="Pause video"', $auto );
+		$this->assertMatchesRegularExpression( '#</video><button type="button"[^>]*data-vo-native-toggle#', $auto, 'next to the video, inside the frame' );
+
+		$static = $this->native_with_theme(
+			array(
+				'interactive' => false,
+				'autoplay'    => true,
+			)
+		);
+		$this->assertStringContainsString( 'vo-native--static', $static );
+		$this->assertStringContainsString( 'data-vo-native-toggle', $static, 'a design element stays pausable' );
+
+		$off = $this->native_with_theme( array(), array( 'controls' => '0' ) );
+		$this->assertStringContainsString( 'data-vo-native-toggle', $off, 'a video without controls must be startable by keyboard' );
+	}
+
+	public function test_players_with_controls_or_behind_a_facade_have_no_toggle(): void {
+		$this->assertStringNotContainsString( 'data-vo-native-toggle', $this->native_with_theme( array() ) );
+		$this->assertStringNotContainsString(
+			'data-vo-native-toggle',
+			$this->native_with_theme( array(), array( 'presentation' => 'facade', 'controls' => '0' ) ),
+			'the player behind a facade is started by the visitor'
+		);
+	}
+
+	public function test_every_native_video_has_an_accessible_name(): void {
+		$direct = $this->native_with_theme( array() );
+		$this->assertStringContainsString( 'aria-label="Demo &lt;b&gt;Film&lt;/b&gt;"', $direct, 'the video title' );
+
+		$this->embed['title'] = '';
+		$this->assertStringContainsString( 'aria-label="Video"', $this->native_with_theme( array() ), 'fallback without a title' );
+		$this->embed['title'] = 'Demo <b>Film</b>';
+
+		$facade = $this->native_with_theme( array(), array( 'presentation' => 'facade' ) );
+		$this->assertMatchesRegularExpression( '#<div class="vo-native-holder" hidden><video[^>]* aria-label="[^"]+"#', $facade, 'the player shown after the click' );
+
+		$lightbox = $this->native_with_theme( array(), array( 'presentation' => 'lightbox' ) );
+		$this->assertMatchesRegularExpression( '#<div class="vo-native-holder" hidden><video[^>]* aria-label="[^"]+"#', $lightbox );
 	}
 
 	public function test_theme_interactive_false_without_autoplay_stays_usable(): void {

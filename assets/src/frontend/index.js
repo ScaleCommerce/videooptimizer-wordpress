@@ -229,6 +229,17 @@ function initNativePlayers( root ) {
 				video.paused ? play( video, false ) : video.pause()
 			);
 		}
+		// Visible, keyboard-reachable pause/play (controls are off). A click is the visitor's own
+		// action: play() is not marked as the plugin's (the mini player counts it as a start).
+		const frame = video.closest( '.vo-frame' );
+		wireToggle(
+			video,
+			frame && ! video.controls
+				? frame.querySelector( '[data-vo-native-toggle]' )
+				: null,
+			( target ) => play( target, false ),
+			true
+		);
 	} );
 
 	const eager = videos.filter(
@@ -239,6 +250,8 @@ function initNativePlayers( root ) {
 			video.removeAttribute( 'autoplay' );
 			clearExpected( video, 'play' );
 			video.pause();
+			// The toggle was wired before: it must not claim "playing" for a paused video.
+			video.voHeroShow?.( false );
 		}
 		attachHls( video );
 	} );
@@ -532,16 +545,18 @@ function initLightbox( root ) {
 /* ------------------------------------------------------------------ Background hero */
 
 /**
- * Pause/play button of a looping background video (WCAG 2.2.2). The button follows what the video
- * really does (play/pause events, so blocked autoplay shows "Play"); a pause by the visitor
- * sticks, scrolling the hero out of view and back does not undo it.
+ * Pause/play button (WCAG 2.2.2) of a looping background video or of a native player without
+ * controls. The button follows what the video really does (play/pause events, so blocked autoplay
+ * shows "Play"); a pause by the visitor sticks, scrolling the video out of view and back does not
+ * undo it.
  *
  * @param {HTMLVideoElement} video
- * @param {Function}         start Starts playback from scratch (first start, e.g. reduced motion).
+ * @param {Element|null}     button      The toggle button.
+ * @param {Function}         start       Starts playback from scratch (first start, e.g. reduced motion).
+ * @param {boolean}          alwaysStart Start through `start` on every "play" (native players: it
+ *                                       attaches the stream and leaves the play event to the visitor).
  */
-function wireHeroToggle( video, start ) {
-	const hero = video.closest( '.vo-bg-hero' );
-	const button = hero && hero.querySelector( '[data-vo-hero-toggle]' );
+function wireToggle( video, button, start, alwaysStart = false ) {
 	if ( ! button ) {
 		return;
 	}
@@ -554,11 +569,23 @@ function wireHeroToggle( video, start ) {
 		}
 		button.setAttribute( 'data-state', isPlaying ? 'playing' : 'paused' );
 	};
-	show( ! video.paused );
+	// An autoplay attribute means "playing" before the browser's play event arrives.
+	show( ! video.paused || ( video.autoplay && ! reducedMotion() ) );
 	button.hidden = false;
 	video.voHeroShow = show; // start() shows "Pause" as soon as playback is requested.
 	video.addEventListener( 'play', () => show( true ) );
 	video.addEventListener( 'pause', () => show( false ) );
+	// Blocked autoplay fires no event: once the video can play, a still paused one shows "Play".
+	video.addEventListener(
+		'canplay',
+		() =>
+			setTimeout( () => {
+				if ( video.paused ) {
+					show( false );
+				}
+			}, 500 ),
+		{ once: true }
+	);
 	button.addEventListener( 'click', () => {
 		if ( button.getAttribute( 'data-state' ) === 'playing' ) {
 			video.voUserPaused = true;
@@ -567,13 +594,22 @@ function wireHeroToggle( video, start ) {
 			return;
 		}
 		video.voUserPaused = false;
-		if ( video.currentSrc || video.voHls ) {
+		if ( ! alwaysStart && ( video.currentSrc || video.voHls ) ) {
 			video.play().catch( () => show( false ) );
 		} else {
 			start( video );
 		}
 		show( true );
 	} );
+}
+
+function wireHeroToggle( video, start ) {
+	const hero = video.closest( '.vo-bg-hero' );
+	wireToggle(
+		video,
+		hero && hero.querySelector( '[data-vo-hero-toggle]' ),
+		start
+	);
 }
 
 function initBackgrounds( root ) {

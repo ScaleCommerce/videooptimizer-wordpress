@@ -65,8 +65,8 @@ Requirements: PHP 8.1+ with sodium, WordPress 6.5+. WooCommerce 8.0+ and Element
 | Element | Block / shortcode `layout` | What it does |
 |---|---|---|
 | Video with chapters | `video-chapters` | The video shown directly plus 3–10 scene previews (the video's thumbnails). A click starts the video at that scene. Options: `scenes` (3–10, default 5), `scene_titles` (one per line, or separated by `\|` in a shortcode), `player`. |
-| Video list | `video-list` | Cards of the ready videos of a library (`library`), optionally filtered by `tag`, `per_page` per page (1–48), `columns`. Paged with "First page / Next page" links (`?vo_cursor=…`). A card opens the page set in `detail_page` (page id) with the video in the URL, or a lightbox without one. |
-| Video detail | `video-detail` | Shows the video named in `?vo_video=<uuid>` with its title, player and JSON-LD; the page title, a meta description and the canonical URL come from the video. A video named in the URL is shown only if it belongs to your organization (checked with the API token) and, with a `library` set on the element, to that library; anything else answers 404 without a title. With Yoast SEO or Rank Math the title, description and canonical go through their filters. Without the argument it shows the default video (`uuid`). Switch off the meta description with the `videooptimizer_detail_meta` filter. |
+| Video list | `video-list` | Cards of the ready videos of a library (`library`), optionally filtered by `tag`, `per_page` per page (1–48), `columns`. Paged with "First page / Next page" links (`?vo_cursor=…`; the links keep other query arguments such as WPML's `lang`, but not `utm_*`, `gclid`, `fbclid` and the other tracking parameters page caches ignore, see the filter `videooptimizer_ignored_query_args`). A card opens the page set in `detail_page` (page id) with the video in the URL, or a lightbox without one. |
+| Video detail | `video-detail` | Shows the video named in `?vo_video=<uuid>` with its title, player and JSON-LD; the page title, a meta description and the canonical URL come from the video. A video named in the URL is shown only if it belongs to your organization (checked with the API token) and, with a `library` set on the element, to that library; anything else answers 404 without a title. While the video cannot be checked or is not ready (API outage, rate limit, lookup limit, still processing) the page answers 503 with `Retry-After: 60`, shows "temporarily unavailable", has no video title and no `noindex`; the same holds on pages and posts with a video list whose `vo_cursor` cannot be loaded right now (a permanent failure such as a deleted library does not answer 503). With Yoast SEO or Rank Math the title, description and canonical go through their filters. Without the argument it shows the default video (`uuid`). Switch off the meta description with the `videooptimizer_detail_meta` filter. |
 
 Options for the video (and video + text) element:
 
@@ -107,6 +107,20 @@ The scene previews load `https://api.videooptimizer.eu/api/v1/videos/{uuid}/thum
 
 **Page caches**: when videos change, the published posts that contain their uuid (blocks, shortcodes, Elementor data, WooCommerce product and variation videos) are purged in WP Rocket, W3 Total Cache, LiteSpeed Cache, WP Super Cache, Speed Optimizer (SiteGround) and the Cloudflare plugin, once at the end of the request and in a single call. The whole site is purged for videos in template parts, reusable blocks or widgets, videos linked to a media library item (core/video, `[video]`, galleries and media widgets reference the attachment, not the uuid), videos on more than 100 pages, more than 20 changed videos at once, and when the API token changes. A whole-site purge runs at once, at most one per minute; others within that minute share one follow-up (WP-Cron; with `DISABLE_WP_CRON` run it from a system cron). LiteSpeed Cache queues purges made during cron or after output and sends them with the next response. Nothing is searched if no page cache is active; hook `videooptimizer_purge_video( $uuid, $post_ids, $all )` to purge a custom cache or CDN (`$uuid` is '' for a site-wide purge that concerns no single video, such as a token change; `$all` is true whenever the whole site is purged). Pages with a processing video or any API failure except "not found" (temporary errors, rate limit, token or permission problems) are sent to page caches as uncacheable (`DONOTCACHEPAGE`; LiteSpeed Cache gets a 60 s TTL instead); deleted videos stay cacheable.
 
+**Lookup limit**: a video uuid (`?vo_video=`) or list cursor (`?vo_cursor=`) from the URL that is not cached yet costs one API call. Such lookups share a pool of 30 a minute for the whole site, and one client may use at most 10 of them a minute; beyond that the visitor sees "temporarily unavailable" for their own request (a page or post answers with status 503) and the pool is untouched. The client is `REMOTE_ADDR` (IPv6: its /64 prefix). Behind a proxy or CDN `REMOTE_ADDR` is the proxy, so return the visitor's address from the filter `videooptimizer_client_ip` (only from a header your proxy sets and only for requests that really came from it), the filter expects one address (of a comma-separated list the first entry is used). Example that trusts the CDN header only for requests from the CDN's own addresses (replace the list with your proxy's addresses):
+
+```php
+add_filter( 'videooptimizer_client_ip', function ( $ip ) {
+	$proxies = array( '198.51.100.10', '198.51.100.11' ); // Your proxy / CDN addresses.
+	if ( in_array( $ip, $proxies, true ) && ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
+		return sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) );
+	}
+	return $ip;
+} );
+```
+
+A video verified as yours is remembered for 24 hours (a change in VideoOptimizer or a webhook drops it), "not found" for five minutes.
+
 **WP-CLI**:
 - `wp videooptimizer status`
 - `wp videooptimizer token set <token>` / `wp videooptimizer token delete`
@@ -126,6 +140,7 @@ The theme of the organization/library/video (VideoOptimizer app) is applied to t
 | `loopButton` | `loop` |
 | `preload` | `none` stays `none`; `auto` and `metadata` become `metadata` for above-the-fold videos (native players never buffer segments before playback); deferred videos never preload. Only a prioritised background hero buffers eagerly |
 | `interactive: false` | `pointer-events: none`, no controls (unless the block sets `controls` explicitly), only for videos that autoplay directly |
+| controls off (theme or `controls="0"`) on a directly shown video | a visible pause/play button (keyboard reachable, label switches "Pause video" / "Play video") in the bottom right corner of the video, also with `interactive: false` |
 | `fullscreenButton`, `playbackSpeed` | `controlslist="nofullscreen noplaybackrate"` |
 | `pictureInPicture` | `disablepictureinpicture` |
 | `accentColor` | `--vo-player-accent` (controls, focus ring) |

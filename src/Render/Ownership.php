@@ -16,9 +16,9 @@ defined( 'ABSPATH' ) || exit;
  * `GET /embed/{uuid}` is public and proves nothing: a visitor could put any organization's video
  * (and its title) on a page of this site by editing the URL. A uuid taken from the URL is therefore
  * verified once with the token (`GET /videos/{uuid}` answers 404 for foreign and unknown videos)
- * and, when the element has a library, must belong to it. Results are cached (found: one hour,
+ * and, when the element has a library, must belong to it. Results are cached (found: 24 hours,
  * not found: five minutes). Lookups driven by query strings never mark the API as down and are
- * limited site-wide (LookupLimit): beyond its budget they are answered "temporarily unavailable"
+ * limited per client and site-wide (LookupLimit): beyond its budget they are answered "temporarily unavailable"
  * (never cached, never a 404) without calling the API.
  */
 class Ownership {
@@ -26,7 +26,7 @@ class Ownership {
 	public const FOUND         = 'found';
 	public const NOT_FOUND     = 'not_found';
 	public const UNAVAILABLE   = 'unavailable';
-	public const TTL_FOUND     = HOUR_IN_SECONDS;
+	public const TTL_FOUND     = DAY_IN_SECONDS;
 	public const TTL_NOT_FOUND = 5 * MINUTE_IN_SECONDS;
 	public const TTL_ERROR     = MINUTE_IN_SECONDS;
 

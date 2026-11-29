@@ -720,3 +720,84 @@ describe( 'background hero pause button', () => {
 		);
 	} );
 } );
+
+describe( 'native player pause button', () => {
+	const player = ( video = '' ) => `<div class="vo-frame">
+		<video class="vo-native" playsinline muted data-vo-tap data-hls="${ HLS_MASTER }" src="${ MP4 }" ${ video }></video>
+		<button type="button" class="vo-bg-hero__toggle vo-native__toggle" data-vo-native-toggle data-label-pause="Pause video" data-label-play="Play video" aria-label="Pause video" hidden></button>
+	</div>`;
+	const toggle = () => document.querySelector( '[data-vo-native-toggle]' );
+	const setPaused = ( video, value ) =>
+		Object.defineProperty( video, 'paused', {
+			value,
+			configurable: true,
+		} );
+
+	it( 'shows the button once scripts run and follows the video', () => {
+		loadFrontend( player( 'autoplay' ) );
+		const video = document.querySelector( 'video' );
+
+		expect( toggle().hidden ).toBe( false );
+		expect( toggle().getAttribute( 'aria-label' ) ).toBe( 'Pause video' );
+
+		video.dispatchEvent( new Event( 'pause' ) );
+		expect( toggle().getAttribute( 'aria-label' ) ).toBe( 'Play video' );
+		expect( toggle().getAttribute( 'data-state' ) ).toBe( 'paused' );
+
+		video.dispatchEvent( new Event( 'play' ) );
+		expect( toggle().getAttribute( 'aria-label' ) ).toBe( 'Pause video' );
+	} );
+
+	it( 'pauses and plays by click, a visitor action that the plugin does not mark as its own', async () => {
+		window.MediaSource = function MediaSource() {};
+		loadFrontend( player( 'autoplay' ) );
+		const video = document.querySelector( 'video' );
+		await flush();
+		FakeHls.instances[ 0 ].emit( FakeHls.Events.MANIFEST_PARSED );
+		await flush();
+
+		setPaused( video, false );
+		video.dispatchEvent( new Event( 'play' ) );
+		toggle().click();
+		expect( video.pause ).toHaveBeenCalled();
+		expect( video.voUserPaused ).toBe( true );
+		expect( toggle().getAttribute( 'data-state' ) ).toBe( 'paused' );
+
+		setPaused( video, true );
+		toggle().click();
+		await flush();
+		expect( video.play ).toHaveBeenCalled();
+		expect( video.voUserPaused ).toBe( false );
+		expect( video.voExpected && video.voExpected.play ).toBeFalsy();
+		expect( toggle().getAttribute( 'data-state' ) ).toBe( 'playing' );
+	} );
+
+	it( 'shows "Play" for a paused video with prefers-reduced-motion', () => {
+		setMatchMedia( true );
+		loadFrontend( player( 'autoplay' ) );
+
+		expect( toggle().getAttribute( 'data-state' ) ).toBe( 'paused' );
+		expect( toggle().getAttribute( 'aria-label' ) ).toBe( 'Play video' );
+	} );
+
+	it( 'shows "Play" when autoplay is blocked and no event arrives', () => {
+		jest.useFakeTimers();
+		loadFrontend( player( 'autoplay' ) );
+		const video = document.querySelector( 'video' );
+		expect( toggle().getAttribute( 'data-state' ) ).toBe( 'playing' );
+
+		video.dispatchEvent( new Event( 'canplay' ) );
+		jest.advanceTimersByTime( 500 );
+
+		expect( toggle().getAttribute( 'data-state' ) ).toBe( 'paused' );
+		jest.useRealTimers();
+	} );
+
+	it( 'is a real button the keyboard can reach', () => {
+		loadFrontend( player( 'autoplay' ) );
+
+		expect( toggle().tagName ).toBe( 'BUTTON' );
+		expect( toggle().tabIndex ).toBe( 0 );
+		expect( toggle().hidden ).toBe( false );
+	} );
+} );

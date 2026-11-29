@@ -90,6 +90,13 @@ export function initScrollPlay(
 			// No motion on its own: a normal player the visitor starts.
 			video.controls = true;
 			video.removeAttribute( 'data-vo-tap' );
+			// The browser's controls replace the plugin's pause button.
+			const frame = video.closest( '.vo-frame' );
+			const toggle =
+				frame && frame.querySelector( '[data-vo-native-toggle]' );
+			if ( toggle ) {
+				toggle.remove();
+			}
 		}
 	} );
 	observe( videos, ( video, active ) => {
