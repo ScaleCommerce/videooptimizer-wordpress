@@ -107,6 +107,20 @@ The scene previews load `https://api.videooptimizer.eu/api/v1/videos/{uuid}/thum
 
 **Page caches**: when videos change, the published posts that contain their uuid (blocks, shortcodes, Elementor data, WooCommerce product and variation videos) are purged in WP Rocket, W3 Total Cache, LiteSpeed Cache, WP Super Cache, Speed Optimizer (SiteGround) and the Cloudflare plugin, once at the end of the request and in a single call. The whole site is purged for videos in template parts, reusable blocks or widgets, videos linked to a media library item (core/video, `[video]`, galleries and media widgets reference the attachment, not the uuid), videos on more than 100 pages, more than 20 changed videos at once, and when the API token changes. A whole-site purge runs at once, at most one per minute; others within that minute share one follow-up (WP-Cron; with `DISABLE_WP_CRON` run it from a system cron). LiteSpeed Cache queues purges made during cron or after output and sends them with the next response. Nothing is searched if no page cache is active; hook `videooptimizer_purge_video( $uuid, $post_ids, $all )` to purge a custom cache or CDN (`$uuid` is '' for a site-wide purge that concerns no single video, such as a token change; `$all` is true whenever the whole site is purged). Pages with a processing video or any API failure except "not found" (temporary errors, rate limit, token or permission problems) are sent to page caches as uncacheable (`DONOTCACHEPAGE`; LiteSpeed Cache gets a 60 s TTL instead); deleted videos stay cacheable.
 
+**Lookup limit**: a video uuid (`?vo_video=`) or list cursor (`?vo_cursor=`) from the URL that is not cached yet costs one API call. Such lookups share a pool of 30 a minute for the whole site, and one client may use at most 10 of them a minute; beyond that the visitor sees "temporarily unavailable" for their own request (a page or post answers with status 503) and the pool is untouched. The client is `REMOTE_ADDR` (IPv6: its /64 prefix). Behind a proxy or CDN `REMOTE_ADDR` is the proxy, so return the visitor's address from the filter `videooptimizer_client_ip` (only from a header your proxy sets and only for requests that really came from it), the filter expects one address (of a comma-separated list the first entry is used). Example that trusts the CDN header only for requests from the CDN's own addresses (replace the list with your proxy's addresses):
+
+```php
+add_filter( 'videooptimizer_client_ip', function ( $ip ) {
+	$proxies = array( '198.51.100.10', '198.51.100.11' ); // Your proxy / CDN addresses.
+	if ( in_array( $ip, $proxies, true ) && ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
+		return sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) );
+	}
+	return $ip;
+} );
+```
+
+A video verified as yours is remembered for 24 hours (a change in VideoOptimizer or a webhook drops it), "not found" for five minutes.
+
 **WP-CLI**:
 - `wp videooptimizer status`
 - `wp videooptimizer token set <token>` / `wp videooptimizer token delete`

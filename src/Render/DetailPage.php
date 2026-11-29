@@ -237,6 +237,12 @@ class DetailPage {
 			if ( null === $embed ) {
 				$failure = $this->embeds->failure( $uuid );
 				$state   = 404 === ( $failure['status'] ?? 0 ) ? Ownership::NOT_FOUND : Ownership::UNAVAILABLE;
+				if ( Ownership::NOT_FOUND === $state ) {
+					// Verified as ours, but gone now (deleted without a webhook): drop the 24 h verdict
+					// and the embed cache, answer "not found" instead of a temporary state.
+					$this->ownership->forget( $uuid );
+					$this->embeds->forget( $uuid, false );
+				}
 			} elseif ( ! $embed['playable'] ) {
 				// Not ready yet: temporary (neutral notice, page kept out of caches), not a 404.
 				$state = Ownership::UNAVAILABLE;

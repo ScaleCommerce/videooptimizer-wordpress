@@ -86,6 +86,13 @@ final class VideoListDetailTest extends TestCase {
 
 	private Renderer $renderer;
 
+	/**
+	 * Uuids whose embed cache was dropped.
+	 *
+	 * @var array<int, string>
+	 */
+	private array $repo_forgotten = array();
+
 	private DetailPage $detail;
 
 	private Ownership $ownership;
@@ -153,6 +160,9 @@ final class VideoListDetailTest extends TestCase {
 		$embeds = $this->createMock( EmbedRepository::class );
 		$embeds->method( 'get' )->willReturnCallback( fn ( string $uuid ) => $this->embeds[ $uuid ] ?? null );
 		$embeds->method( 'failure' )->willReturnCallback( fn () => $this->failure );
+		$embeds->method( 'forget' )->willReturnCallback( function ( string $uuid ) {
+			$this->repo_forgotten[] = $uuid;
+		} );
 		$embeds->method( 'cached' )->willReturnCallback( fn ( string $uuid ) => in_array( $uuid, $this->cached, true ) ? ( $this->embeds[ $uuid ] ?? null ) : null );
 		$lists = $this->createMock( VideoLists::class );
 		$lists->method( 'page' )->willReturnCallback(
@@ -411,6 +421,7 @@ final class VideoListDetailTest extends TestCase {
 		$this->renderer->render( 'video-detail', array() );
 		$this->assertSame( array( self::A ), $this->own_calls );
 		$this->assertSame( Ownership::TTL_FOUND, $this->transient_ttls[ 'videooptimizer_own__' . self::A ] );
+		$this->assertSame( DAY_IN_SECONDS, Ownership::TTL_FOUND );
 
 		unset( $this->owned[ self::B ] );
 		$this->ownership = new Ownership( $this->ownershipClient() );
@@ -469,8 +480,118 @@ final class VideoListDetailTest extends TestCase {
 			$uuid = sprintf( '00000000-0000-4000-8000-%012d', $i );
 			( new Ownership( $this->ownershipClient() ) )->check( $uuid );
 		}
-		$this->assertCount( LookupLimit::MAX_PER_MINUTE, $this->own_calls, 'only 30 new uuids a minute reach the API' );
+		$this->assertCount( LookupLimit::MAX_PER_CLIENT, $this->own_calls, 'one client gets only its own share of the pool' );
 		unset( $count );
+	}
+
+	public function test_one_client_cannot_use_up_the_pool_of_the_others(): void {
+		$_SERVER['REMOTE_ADDR'] = '203.0.113.7';
+		for ( $i = 0; $i < 25; $i++ ) {
+			( new Ownership( $this->ownershipClient() ) )->check( sprintf( '00000000-0000-4000-8000-%012d', $i ) );
+		}
+		$this->assertCount( LookupLimit::MAX_PER_CLIENT, $this->own_calls, 'the flooding client stops at its share' );
+		$this->assertSame( LookupLimit::MAX_PER_CLIENT, $this->transients[ LookupLimit::KEY ], 'and the pool lost only that share' );
+
+		$_SERVER['REMOTE_ADDR'] = '198.51.100.9';
+		$this->assertTrue( LookupLimit::reserve(), 'another client still gets lookups' );
+		unset( $_SERVER['REMOTE_ADDR'] );
+	}
+
+	public function test_the_pool_still_caps_all_clients_together(): void {
+		for ( $i = 0; $i < 4; $i++ ) {
+			$_SERVER['REMOTE_ADDR'] = '198.51.100.' . $i;
+			for ( $n = 0; $n < LookupLimit::MAX_PER_CLIENT; $n++ ) {
+				LookupLimit::reserve();
+			}
+		}
+		$this->assertSame( LookupLimit::MAX_PER_MINUTE, $this->transients[ LookupLimit::KEY ] );
+		$this->assertFalse( LookupLimit::reserve(), 'the 31st lookup of the minute is refused' );
+		unset( $_SERVER['REMOTE_ADDR'] );
+	}
+
+	public function test_the_client_is_the_ipv6_64_prefix_and_a_filter_can_name_it(): void {
+		$_SERVER['REMOTE_ADDR'] = '2001:db8:1:2:aaaa:bbbb:cccc:dddd';
+		$one                    = LookupLimit::client_key();
+		$_SERVER['REMOTE_ADDR'] = '2001:db8:1:2:1111:2222:3333:4444';
+		$this->assertSame( $one, LookupLimit::client_key(), 'one /64 is one client' );
+		$_SERVER['REMOTE_ADDR'] = '2001:db8:1:3::1';
+		$this->assertNotSame( $one, LookupLimit::client_key() );
+
+		$_SERVER['REMOTE_ADDR'] = '10.0.0.1'; // The proxy.
+		Functions\when( 'apply_filters' )->alias(
+			static fn ( $hook, $value ) => 'videooptimizer_client_ip' === $hook ? '203.0.113.50' : $value
+		);
+		$behind = LookupLimit::client_key();
+		$this->assertNotSame( LookupLimit::client_key(), '' );
+		$_SERVER['REMOTE_ADDR'] = '10.0.0.2';
+		$this->assertSame( $behind, LookupLimit::client_key(), 'the filtered address wins' );
+		unset( $_SERVER['REMOTE_ADDR'] );
+	}
+
+	public function test_a_comma_separated_address_list_counts_as_its_first_entry(): void {
+		$_SERVER['REMOTE_ADDR'] = '203.0.113.7';
+		$single                 = LookupLimit::client_key();
+		$_SERVER['REMOTE_ADDR'] = ' 203.0.113.7 , 10.0.0.1, 10.0.0.2';
+		$this->assertSame( $single, LookupLimit::client_key(), 'the first entry is the client' );
+		$_SERVER['REMOTE_ADDR'] = '198.51.100.9, 10.0.0.1';
+		$this->assertNotSame( $single, LookupLimit::client_key() );
+		unset( $_SERVER['REMOTE_ADDR'] );
+	}
+
+	public function test_ipv4_mapped_ipv6_is_the_ipv4_client(): void {
+		$_SERVER['REMOTE_ADDR'] = '203.0.113.7';
+		$plain                  = LookupLimit::client_key();
+		$_SERVER['REMOTE_ADDR'] = '::ffff:203.0.113.7';
+		$this->assertSame( $plain, LookupLimit::client_key() );
+		$_SERVER['REMOTE_ADDR'] = '::ffff:203.0.113.8';
+		$this->assertNotSame( $plain, LookupLimit::client_key(), 'not one bucket for all IPv4 visitors' );
+		unset( $_SERVER['REMOTE_ADDR'] );
+	}
+
+	public function test_counters_use_the_atomic_object_cache_when_there_is_one(): void {
+		$store = array();
+		Functions\when( 'wp_using_ext_object_cache' )->justReturn( true );
+		Functions\when( 'wp_cache_get' )->alias( static function ( $key ) use ( &$store ) {
+			return $store[ $key ] ?? false;
+		} );
+		Functions\when( 'wp_cache_add' )->alias( static function ( $key, $value ) use ( &$store ) {
+			$store[ $key ] ??= $value;
+			return true;
+		} );
+		Functions\when( 'wp_cache_incr' )->alias( static function ( $key, $by ) use ( &$store ) {
+			$store[ $key ] += $by;
+			return $store[ $key ];
+		} );
+		for ( $i = 0; $i < 12; $i++ ) {
+			LookupLimit::reserve();
+		}
+		$this->assertSame( LookupLimit::MAX_PER_CLIENT, $store[ LookupLimit::KEY ] );
+		$this->assertArrayNotHasKey( LookupLimit::KEY, $this->transients, 'no transient counters next to the object cache' );
+	}
+
+	public function test_a_video_deleted_outside_wordpress_is_not_found_and_drops_the_cached_verdict(): void {
+		$_GET['vo_video'] = self::A;
+		$this->renderer->render( 'video-detail', array() );
+		$this->assertArrayHasKey( 'videooptimizer_own__' . self::A, $this->transients, 'verified and cached for a day' );
+
+		// Deleted in VideoOptimizer: the embed answers 404 although the cached verdict says "found".
+		$this->embeds = array();
+		$this->failure = array( 'status' => 404, 'outage' => false );
+		$this->repo_forgotten = array();
+		PageCache::reset_degraded();
+		$detail = new DetailPage( $this->repo, $this->ownership );
+		$state  = $detail->resolve( '' );
+
+		$this->assertSame( Ownership::NOT_FOUND, $state['state'], 'not found, not temporary' );
+		$this->assertFalse( PageCache::is_degraded() );
+		$this->assertArrayNotHasKey( 'videooptimizer_own__' . self::A, $this->transients, 'the 24 h verdict is dropped' );
+		$this->assertSame( array( self::A ), $this->repo_forgotten, 'and the embed cache' );
+	}
+
+	public function test_positive_owner_verdicts_are_cached_for_a_day(): void {
+		$_GET['vo_video'] = self::A;
+		$this->renderer->render( 'video-detail', array() );
+		$this->assertSame( DAY_IN_SECONDS, $this->transient_ttls[ 'videooptimizer_own__' . self::A ] );
 	}
 
 	public function test_a_video_that_is_not_ready_yet_is_temporary_not_a_404(): void {

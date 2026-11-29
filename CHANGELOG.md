@@ -2,6 +2,14 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Upgrade
+- One client may use at most 10 of the 30 uncached video/cursor lookups a minute; the client is `REMOTE_ADDR`. Behind a proxy or CDN return the visitor's address from the new filter `videooptimizer_client_ip`, otherwise all visitors share one client's 10 lookups a minute ([#28](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/28)).
+
+### Fixed
+- One visitor can no longer use up the site-wide budget for uncached video lookups; videos verified as yours are remembered for 24 hours instead of one ([#28](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/28)).
+
 ## [2.2.1] - 2026-11-28
 
 ### Fixed
