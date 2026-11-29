@@ -2,6 +2,20 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Upgrade
+- The admin page prints the `VideoOptimizer` heading and `<hr class="wp-header-end">` from PHP before the app root; the app header no longer contains the `h1` and the content wrapper is a `div` instead of `main`. Custom CSS targeting `.vo-admin__title` or `main.vo-admin__main` needs to follow ([#39](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/39)).
+- The "also delete in VideoOptimizer?" offer in the media library is mounted below the page header and uses core notice markup (`div.notice.inline`) instead of `.components-notice` ([#38](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/38)).
+- The WooCommerce gallery video is labelled with the plain product name: the play button reads "Play video: <product>" (was "Play video: Video: <product>"), and the JSON-LD `VideoObject.name`, the iframe title and the native video `aria-label` change from "Video: <product>" to "<product>" ([#39](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/39)).
+- The built admin, media and block bundles changed; clear page and asset caches.
+
+### Fixed
+- Settings: the "Connected" badge follows a connection test run on load ("Token saved" until it ran, "Connection failed" if the API rejects the token); errors stay until dismissed, scroll into view and are cleared on navigation; out-of-range numbers are adjusted with a hint ([#36](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/36)).
+- Video detail: saving the title keeps the rendition row and unsaved tag/metadata input; the current poster is marked (`aria-pressed`) and previewed, the player reloads after poster changes (the player may still serve its cached poster for a few minutes); Enter saves the title; plurals use `_n()`; savings strip resets per library; document title per screen ([#37](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/37)).
+- Media library: the delete offer appears for videos sent and deleted in the same session and the result is confirmed ([#38](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/38)).
+- Page header: `wp-header-end`, no second `main` landmark, core `Placeholder` in the video grid block, snackbars no longer cover the Save button (also at narrow widths), the WooCommerce video thumbnail is square and the video slide as tall as the image slides, shorter block inspector option labels, modals focus the first field, detail layout order on narrow screens, "N videos shown, more available" ([#39](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/39)).
+
 ## [2.3.0] - 2026-11-29
 
 ### Upgrade
