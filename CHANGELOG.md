@@ -2,7 +2,7 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [2.4.2] - 2026-12-01
 
 ### Added
 - Opt-out for the pause/play button of background heroes and autoplaying native players without controls: setting "Show a pause/play button on autoplaying videos" (`playback_toggle`, default on) and the attribute `data-vo-no-toggle` on the video or any ancestor ([#43](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/43)).
