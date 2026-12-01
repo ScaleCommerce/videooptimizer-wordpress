@@ -2,7 +2,12 @@
  * Play while scrolling: a direct player starts muted once it is at least half visible and pauses
  * when it leaves. A pause by the visitor sticks; reduced motion and Save-Data never autoplay.
  */
-import { expectEvent, pauseBySystem } from './playback-fallback';
+import {
+	expectEvent,
+	isUserPaused,
+	pauseBySystem,
+	setUserPaused,
+} from './playback-fallback';
 import { sendCommand, watchHosted } from './hosted';
 
 const THRESHOLD = 0.5;
@@ -76,14 +81,12 @@ export function initScrollPlay(
 	);
 	videos.forEach( ( video ) => {
 		video.setAttribute( 'data-vo-sp', '' );
-		video.addEventListener( 'play', () => {
-			video.voUserPaused = false;
-		} );
+		video.addEventListener( 'play', () => setUserPaused( video, false ) );
 		video.addEventListener( 'pause', () => {
 			if ( video.voScrollPaused ) {
 				video.voScrollPaused = false;
 			} else if ( ! video.ended ) {
-				video.voUserPaused = true;
+				setUserPaused( video, true );
 			}
 		} );
 		if ( blocked() ) {
@@ -107,7 +110,7 @@ export function initScrollPlay(
 			return;
 		}
 		if ( active ) {
-			if ( video.paused && ! video.voUserPaused ) {
+			if ( video.paused && ! isUserPaused( video ) ) {
 				play( video );
 			}
 		} else if ( ! video.paused && ! miniTakesOver( video ) ) {

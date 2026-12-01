@@ -74,6 +74,14 @@ describe( 'play intent tracking', () => {
 		expect( wantsPlayback( video ) ).toBe( false );
 	} );
 
+	it( 'is ignored while the video carries data-vo-user-paused', () => {
+		const video = makeVideo();
+		video.autoplay = true;
+		video.voWantsPlay = true;
+		video.setAttribute( 'data-vo-user-paused', '' );
+		expect( wantsPlayback( video ) ).toBe( false );
+	} );
+
 	it( 'survives a pause made by the page', () => {
 		const video = makeVideo();
 		video.pause = jest.fn();

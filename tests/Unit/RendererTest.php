@@ -584,6 +584,76 @@ final class RendererTest extends TestCase {
 		$this->assertStringContainsString( '<button type="button" class="vo-bg-hero__toggle" data-vo-hero-toggle data-label-pause="Pause background video" data-label-play="Play background video" aria-label="Pause background video" hidden>', $html );
 	}
 
+	public function test_pause_button_is_on_by_default_without_an_opt_out_marker(): void {
+		$hero   = $this->renderer->render( 'background-hero', array( 'uuid' => self::UUID ) );
+		$native = $this->native_with_theme(
+			array(
+				'controls' => false,
+				'autoplay' => true,
+			)
+		);
+
+		$this->assertStringContainsString( 'data-vo-hero-toggle', $hero );
+		$this->assertStringContainsString( 'data-vo-native-toggle', $native );
+		$this->assertStringNotContainsString( 'data-vo-no-toggle', $hero );
+		$this->assertStringNotContainsString( 'data-vo-no-toggle', $native );
+	}
+
+	public function test_switching_the_pause_button_off_marks_the_videos_for_the_script(): void {
+		$this->options[ Settings::OPTION ] = array( 'playback_toggle' => false );
+
+		$hero = $this->renderer->render( 'background-hero', array( 'uuid' => self::UUID ) );
+		$this->assertMatchesRegularExpression( '#<video class="vo-bg-hero__video"[^>]* data-vo-no-toggle>#', $hero );
+
+		$native = $this->native_with_theme(
+			array(
+				'controls' => false,
+				'autoplay' => true,
+			)
+		);
+		$this->assertMatchesRegularExpression( '#<video class="vo-native"[^>]* data-vo-no-toggle[ >]#', $native );
+
+		$this->assertMatchesRegularExpression(
+			'#<video class="vo-native"[^>]* data-vo-no-toggle[ >]#',
+			$this->native_with_theme( array(), array( 'priority' => false ) ),
+			'autoplay once scrolled into view'
+		);
+		$this->assertMatchesRegularExpression(
+			'#<video class="vo-native"[^>]* data-vo-no-toggle[ >]#',
+			$this->native_with_theme( array( 'autoplay' => false ), array( 'scrollPlay' => true, 'controls' => '0' ) ),
+			'play while scrolling'
+		);
+
+		$this->assertStringNotContainsString(
+			'data-vo-no-toggle',
+			$this->native_with_theme( array( 'controls' => true ) ),
+			'a player with controls has no button to suppress'
+		);
+	}
+
+	public function test_switching_the_pause_button_off_keeps_it_for_a_video_that_does_not_play_by_itself(): void {
+		$this->options[ Settings::OPTION ] = array( 'playback_toggle' => false );
+
+		$html = $this->native_with_theme( array( 'autoplay' => false ), array( 'controls' => '0' ) );
+
+		$this->assertStringNotContainsString( 'autoplay', $html );
+		$this->assertStringContainsString( 'data-vo-native-toggle', $html );
+		$this->assertStringNotContainsString( 'data-vo-no-toggle', $html, 'the button is the only keyboard way to start it (WCAG 2.1.1)' );
+	}
+
+	public function test_the_pause_button_setting_defaults_to_on_and_is_saved_as_a_flag(): void {
+		$settings = new Settings( new TokenCipher( 'k' ) );
+		$this->assertTrue( $settings->flag( 'playback_toggle' ) );
+
+		$settings->update( array( 'playback_toggle' => 'false' ) );
+		$this->assertFalse( $settings->flag( 'playback_toggle' ) );
+		$this->assertStringContainsString( 'data-vo-no-toggle', $this->renderer->render( 'background-hero', array( 'uuid' => self::UUID ) ) );
+
+		$settings->update( array( 'playback_toggle' => true ) );
+		$this->assertTrue( $settings->flag( 'playback_toggle' ) );
+		$this->assertStringNotContainsString( 'data-vo-no-toggle', $this->renderer->render( 'background-hero', array( 'uuid' => self::UUID ) ) );
+	}
+
 	public function test_hero_without_a_video_has_no_pause_button(): void {
 		$this->embed = null;
 

@@ -2,14 +2,14 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: VideoOptimizer 2.3.1\n"
+"Project-Id-Version: VideoOptimizer 2.4.1\n"
 "Report-Msgid-Bugs-To: https://github.com/ScaleCommerce/videooptimizer-wordpress/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T12:22:09+00:00\n"
+"POT-Creation-Date: 2026-12-01T09:47:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: videooptimizer\n"
@@ -194,9 +194,9 @@ msgstr ""
 #: src/Render/Renderer.php:442
 #: src/Render/Renderer.php:542
 #: src/Render/Renderer.php:695
-#: src/Render/Renderer.php:1067
+#: src/Render/Renderer.php:1081
 #: src/Woo/WooCommerce.php:330
-#: assets/src/admin/pages/Settings.js:843
+#: assets/src/admin/pages/Settings.js:854
 #: assets/src/blocks/media-split/index.js:119
 #: assets/src/blocks/shared/editor.js:464
 msgid "Video"
@@ -628,7 +628,7 @@ msgid "Close video"
 msgstr ""
 
 #: src/Render/Assets.php:57
-#: src/Render/Renderer.php:967
+#: src/Render/Renderer.php:981
 msgid "Play video"
 msgstr ""
 
@@ -682,24 +682,24 @@ msgstr ""
 msgid "Scene %d"
 msgstr ""
 
-#: src/Render/Renderer.php:966
+#: src/Render/Renderer.php:980
 msgid "Pause video"
 msgstr ""
 
-#: src/Render/Renderer.php:966
+#: src/Render/Renderer.php:980
 msgid "Pause background video"
 msgstr ""
 
-#: src/Render/Renderer.php:967
+#: src/Render/Renderer.php:981
 msgid "Play background video"
 msgstr ""
 
-#: src/Render/Renderer.php:1110
+#: src/Render/Renderer.php:1124
 msgid "No video selected yet."
 msgstr ""
 
 #. translators: %s: video uuid
-#: src/Render/Renderer.php:1112
+#: src/Render/Renderer.php:1126
 #, php-format
 msgid "The video %s could not be loaded (deleted, or VideoOptimizer is unreachable). Only editors see this notice."
 msgstr ""
@@ -1343,99 +1343,107 @@ msgstr ""
 msgid "Helps search engines show your videos in results."
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:694
+#: assets/src/admin/pages/Settings.js:691
+msgid "Show a pause/play button on autoplaying videos"
+msgstr ""
+
+#: assets/src/admin/pages/Settings.js:695
+msgid "For background videos and native players without controls. When off, your theme must provide another way to pause moving content that plays longer than five seconds (WCAG 2.2.2)."
+msgstr ""
+
+#: assets/src/admin/pages/Settings.js:705
 msgid "Media library"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:699
+#: assets/src/admin/pages/Settings.js:710
 msgid "Show \"Send to VideoOptimizer\" in the media library"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:706
+#: assets/src/admin/pages/Settings.js:717
 msgid "Deliver optimized media library videos via VideoOptimizer"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:710
+#: assets/src/admin/pages/Settings.js:721
 msgid "Video blocks, [video] shortcodes and Elementor video widgets automatically use VideoOptimizer once the video is ready. Nothing changes in your content."
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:717
+#: assets/src/admin/pages/Settings.js:728
 msgid "Send new video uploads automatically"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:721
+#: assets/src/admin/pages/Settings.js:732
 msgid "On public sites the transfer runs on the server; otherwise it runs in the background of your browser while WP-Admin is open."
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:729
+#: assets/src/admin/pages/Settings.js:740
 msgid "Transfer method"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:734
+#: assets/src/admin/pages/Settings.js:745
 msgid "Automatic (server for public sites, otherwise browser)"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:741
+#: assets/src/admin/pages/Settings.js:752
 msgid "Always upload from the browser"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:748
+#: assets/src/admin/pages/Settings.js:759
 msgid "Choose \"browser\" if your site is protected (password, maintenance mode, IP allowlist)."
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:756
+#: assets/src/admin/pages/Settings.js:767
 msgid "When a linked media library video is deleted"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:764
+#: assets/src/admin/pages/Settings.js:775
 msgid "Ask whether to delete it in VideoOptimizer too"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:771
+#: assets/src/admin/pages/Settings.js:782
 msgid "Keep the video in VideoOptimizer"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:778
+#: assets/src/admin/pages/Settings.js:789
 msgid "Delete it in VideoOptimizer too (only if unused)"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:785
+#: assets/src/admin/pages/Settings.js:796
 msgid "Videos that are still used in pages, products or other media files are never deleted without asking."
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:801
+#: assets/src/admin/pages/Settings.js:812
 msgid "Product videos in the product gallery"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:810
+#: assets/src/admin/pages/Settings.js:821
 msgid "Position in the gallery"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:818
+#: assets/src/admin/pages/Settings.js:829
 msgid "After the product images"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:825
+#: assets/src/admin/pages/Settings.js:836
 msgid "Right after the main image"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:836
+#: assets/src/admin/pages/Settings.js:847
 msgid "\"Video\" product tab"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:842
+#: assets/src/admin/pages/Settings.js:853
 msgid "Tab title"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:850
+#: assets/src/admin/pages/Settings.js:861
 msgid "Hover preview in shop and category grids"
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:854
+#: assets/src/admin/pages/Settings.js:865
 msgid "Only on devices with a mouse; respects \"reduce motion\"."
 msgstr ""
 
-#: assets/src/admin/pages/Settings.js:881
+#: assets/src/admin/pages/Settings.js:892
 msgid "Save settings"
 msgstr ""
 

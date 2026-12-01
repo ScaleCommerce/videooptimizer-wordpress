@@ -1,6 +1,6 @@
 /**
  * Frontend with the fake API: facade playback, lightbox, chapters, mini player, list -> detail,
- * unknown uuid. Pages are created through the REST API.
+ * unknown uuid, hero pause button opt-out. Pages are created through the REST API.
  */
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
 const { UUID, control } = require( '../helpers' );
@@ -184,4 +184,35 @@ test( 'list links to the detail page; an unknown uuid is a 404', async ( {
 	);
 	expect( response.status() ).toBe( 404 );
 	await expect( page.locator( '.vo-detail' ) ).toHaveCount( 0 );
+} );
+
+test( 'the hero pause button can be switched off site-wide', async ( {
+	page,
+	requestUtils,
+} ) => {
+	const url = await pageWith(
+		requestUtils,
+		block( 'background-hero', { uuid: UUID.one, headline: 'Hero' } )
+	);
+	const toggle = page.locator( '.vo-bg-hero [data-vo-hero-toggle]' );
+
+	await page.goto( url );
+	await expect( toggle ).toBeVisible();
+
+	const save = ( enabled ) =>
+		requestUtils.rest( {
+			method: 'POST',
+			path: '/videooptimizer/v1/settings',
+			data: { playback_toggle: enabled },
+		} );
+	await save( false );
+	try {
+		await page.goto( url );
+		await expect(
+			page.locator( '.vo-bg-hero video[data-vo-no-toggle]' )
+		).toHaveCount( 1 );
+		await expect( toggle ).toBeHidden();
+	} finally {
+		await save( true );
+	}
 } );

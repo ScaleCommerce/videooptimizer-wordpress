@@ -719,6 +719,124 @@ describe( 'background hero pause button', () => {
 			'Pause background video'
 		);
 	} );
+
+	it( 'stays hidden with data-vo-no-toggle on the video, but the video still plays', () => {
+		loadFrontend( hero( 'data-vo-no-toggle' ) );
+		const video = document.querySelector( 'video' );
+
+		expect( toggle().hidden ).toBe( true );
+		expect( toggle().hasAttribute( 'data-state' ) ).toBe( false );
+		expect( video.play ).toHaveBeenCalled();
+	} );
+
+	describe( 'scrolling out of view and back', () => {
+		let visibility;
+		beforeEach( () => {
+			const observers = [];
+			window.IntersectionObserver = class {
+				constructor( callback ) {
+					this.callback = callback;
+					this.targets = [];
+					observers.push( this );
+				}
+				observe( el ) {
+					this.targets.push( el );
+				}
+				unobserve() {}
+			};
+			loadFrontend( hero( 'data-vo-no-toggle' ) );
+			// The last observer of the video pauses and resumes it by visibility (the first one
+			// starts it once).
+			const video = document.querySelector( 'video' );
+			visibility = observers
+				.filter( ( o ) => o.targets.includes( video ) )
+				.pop();
+		} );
+		const scroll = ( video, isIntersecting ) =>
+			visibility.callback( [ { isIntersecting, target: video } ] );
+		const playing = ( video, value ) => {
+			Object.defineProperty( video, 'paused', {
+				value: ! value,
+				configurable: true,
+			} );
+			video.dispatchEvent( new Event( value ? 'play' : 'pause' ) );
+		};
+
+		it( "keeps a pause from the theme's own control", () => {
+			const video = document.querySelector( 'video' );
+			Object.defineProperty( video, 'currentSrc', { value: MP4 } );
+			playing( video, true );
+
+			video.pause(); // The theme's control ...
+			playing( video, false ); // ... and the browser's event.
+			expect( video.hasAttribute( 'data-vo-user-paused' ) ).toBe( true );
+			scroll( video, false );
+			video.play.mockClear();
+			scroll( video, true );
+
+			expect( video.play ).not.toHaveBeenCalled();
+		} );
+
+		it( 'resumes after its own pause when the hero was out of view', () => {
+			const video = document.querySelector( 'video' );
+			Object.defineProperty( video, 'currentSrc', { value: MP4 } );
+			playing( video, true );
+
+			scroll( video, false );
+			expect( video.pause ).toHaveBeenCalled();
+			playing( video, false ); // The event of the plugin's own pause.
+			video.play.mockClear();
+			scroll( video, true );
+
+			expect( video.play ).toHaveBeenCalled();
+		} );
+
+		it( 'never resumes a video the theme marked with data-vo-user-paused', () => {
+			const video = document.querySelector( 'video' );
+			Object.defineProperty( video, 'currentSrc', { value: MP4 } );
+			playing( video, true );
+
+			scroll( video, false );
+			playing( video, false ); // The plugin's own pause ...
+			video.setAttribute( 'data-vo-user-paused', '' ); // ... then the theme's, without an event.
+			video.play.mockClear();
+			scroll( video, true );
+
+			expect( video.play ).not.toHaveBeenCalled();
+		} );
+
+		it( 'resumes again once the visitor played the video', () => {
+			const video = document.querySelector( 'video' );
+			Object.defineProperty( video, 'currentSrc', { value: MP4 } );
+			playing( video, true );
+			playing( video, false ); // Paused by the theme.
+			playing( video, true ); // Played again by the theme.
+			expect( video.hasAttribute( 'data-vo-user-paused' ) ).toBe( false );
+
+			scroll( video, false );
+			playing( video, false );
+			video.play.mockClear();
+			scroll( video, true );
+
+			expect( video.play ).toHaveBeenCalled();
+		} );
+	} );
+
+	it( 'does not start a hero the theme paused before the script ran', async () => {
+		loadFrontend( hero( 'data-vo-user-paused' ) );
+		await flush();
+		const video = document.querySelector( 'video' );
+
+		expect( video.play ).not.toHaveBeenCalled();
+		expect( video.getAttribute( 'src' ) ).toBeNull();
+		expect( toggle().getAttribute( 'data-state' ) ).toBe( 'paused' );
+	} );
+
+	it( 'stays hidden with data-vo-no-toggle on any ancestor', () => {
+		loadFrontend( `<div data-vo-no-toggle><main>${ hero() }</main></div>` );
+
+		expect( toggle().hidden ).toBe( true );
+	} );
 } );
 
 describe( 'native player pause button', () => {
@@ -799,5 +917,47 @@ describe( 'native player pause button', () => {
 		expect( toggle().tagName ).toBe( 'BUTTON' );
 		expect( toggle().tabIndex ).toBe( 0 );
 		expect( toggle().hidden ).toBe( false );
+	} );
+
+	it( 'does not autoplay a player the theme marked with data-vo-user-paused', async () => {
+		loadFrontend( player( 'autoplay data-vo-user-paused' ) );
+		await flush();
+		const video = document.querySelector( 'video' );
+
+		expect( video.hasAttribute( 'autoplay' ) ).toBe( false );
+		expect( video.play ).not.toHaveBeenCalled();
+		expect( toggle().getAttribute( 'data-state' ) ).toBe( 'paused' );
+
+		loadFrontend(
+			`<video class="vo-native" muted preload="none" data-vo-native-autoload data-vo-user-paused data-hls="${ HLS_MASTER }" src="${ MP4 }"></video>`
+		);
+		await flush();
+		expect( document.querySelector( 'video' ).play ).not.toHaveBeenCalled();
+	} );
+
+	it( 'removes data-vo-user-paused when the visitor plays with the button', () => {
+		loadFrontend( player( 'autoplay' ) );
+		const video = document.querySelector( 'video' );
+		video.dispatchEvent( new Event( 'play' ) );
+
+		toggle().click();
+		expect( video.hasAttribute( 'data-vo-user-paused' ) ).toBe( true );
+		toggle().click();
+		expect( video.hasAttribute( 'data-vo-user-paused' ) ).toBe( false );
+	} );
+
+	it( 'stays hidden with data-vo-no-toggle on the video or an ancestor', () => {
+		loadFrontend( player( 'autoplay data-vo-no-toggle' ) );
+		expect( toggle().hidden ).toBe( true );
+
+		loadFrontend(
+			`<section data-vo-no-toggle>${ player( 'autoplay' ) }</section>`
+		);
+		expect( toggle().hidden ).toBe( true );
+		// Only the button is opted out: tapping the video still pauses it.
+		const video = document.querySelector( 'video' );
+		setPaused( video, false );
+		video.click();
+		expect( video.pause ).toHaveBeenCalled();
 	} );
 } );

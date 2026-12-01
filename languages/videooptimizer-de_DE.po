@@ -150,9 +150,9 @@ msgstr "Aus"
 #: src/Render/Renderer.php:442
 #: src/Render/Renderer.php:542
 #: src/Render/Renderer.php:695
-#: src/Render/Renderer.php:1067
+#: src/Render/Renderer.php:1081
 #: src/Woo/WooCommerce.php:330
-#: assets/src/admin/pages/Settings.js:843
+#: assets/src/admin/pages/Settings.js:854
 #: assets/src/blocks/media-split/index.js:119
 #: assets/src/blocks/shared/editor.js:464
 msgid "Video"
@@ -445,7 +445,7 @@ msgid "Close video"
 msgstr "Video schließen"
 
 #: src/Render/Assets.php:57
-#: src/Render/Renderer.php:967
+#: src/Render/Renderer.php:981
 msgid "Play video"
 msgstr "Video abspielen"
 
@@ -456,12 +456,12 @@ msgstr "Video abspielen"
 msgid "Play video: %s"
 msgstr "Video abspielen: %s"
 
-#: src/Render/Renderer.php:1110
+#: src/Render/Renderer.php:1124
 msgid "No video selected yet."
 msgstr "Noch kein Video ausgewählt."
 
 #. translators: %s: video uuid
-#: src/Render/Renderer.php:1112
+#: src/Render/Renderer.php:1126
 #, php-format
 msgid "The video %s could not be loaded (deleted, or VideoOptimizer is unreachable). Only editors see this notice."
 msgstr "Das Video %s konnte nicht geladen werden (gelöscht oder VideoOptimizer nicht erreichbar). Dieser Hinweis ist nur für Redakteure sichtbar."
@@ -871,99 +871,99 @@ msgstr "schema.org-VideoObject-Daten ausgeben (SEO)"
 msgid "Helps search engines show your videos in results."
 msgstr "Hilft Suchmaschinen, deine Videos in den Ergebnissen anzuzeigen."
 
-#: assets/src/admin/pages/Settings.js:694
+#: assets/src/admin/pages/Settings.js:705
 msgid "Media library"
 msgstr "Mediathek"
 
-#: assets/src/admin/pages/Settings.js:699
+#: assets/src/admin/pages/Settings.js:710
 msgid "Show \"Send to VideoOptimizer\" in the media library"
 msgstr "„An VideoOptimizer senden“ in der Mediathek anzeigen"
 
-#: assets/src/admin/pages/Settings.js:706
+#: assets/src/admin/pages/Settings.js:717
 msgid "Deliver optimized media library videos via VideoOptimizer"
 msgstr "Optimierte Mediathek-Videos über VideoOptimizer ausliefern"
 
-#: assets/src/admin/pages/Settings.js:710
+#: assets/src/admin/pages/Settings.js:721
 msgid "Video blocks, [video] shortcodes and Elementor video widgets automatically use VideoOptimizer once the video is ready. Nothing changes in your content."
 msgstr "Video-Blöcke, [video]-Shortcodes und Elementor-Video-Widgets nutzen automatisch VideoOptimizer, sobald das Video fertig ist. An deinen Inhalten ändert sich nichts."
 
-#: assets/src/admin/pages/Settings.js:717
+#: assets/src/admin/pages/Settings.js:728
 msgid "Send new video uploads automatically"
 msgstr "Neue Video-Uploads automatisch senden"
 
-#: assets/src/admin/pages/Settings.js:721
+#: assets/src/admin/pages/Settings.js:732
 msgid "On public sites the transfer runs on the server; otherwise it runs in the background of your browser while WP-Admin is open."
 msgstr "Auf öffentlichen Websites läuft die Übertragung auf dem Server, sonst im Hintergrund deines Browsers, solange WP-Admin geöffnet ist."
 
-#: assets/src/admin/pages/Settings.js:729
+#: assets/src/admin/pages/Settings.js:740
 msgid "Transfer method"
 msgstr "Übertragungsmethode"
 
-#: assets/src/admin/pages/Settings.js:734
+#: assets/src/admin/pages/Settings.js:745
 msgid "Automatic (server for public sites, otherwise browser)"
 msgstr "Automatisch (Server bei öffentlichen Websites, sonst Browser)"
 
-#: assets/src/admin/pages/Settings.js:741
+#: assets/src/admin/pages/Settings.js:752
 msgid "Always upload from the browser"
 msgstr "Immer aus dem Browser hochladen"
 
-#: assets/src/admin/pages/Settings.js:748
+#: assets/src/admin/pages/Settings.js:759
 msgid "Choose \"browser\" if your site is protected (password, maintenance mode, IP allowlist)."
 msgstr "Wähle „Browser“, wenn deine Website geschützt ist (Passwort, Wartungsmodus, IP-Freigabeliste)."
 
-#: assets/src/admin/pages/Settings.js:756
+#: assets/src/admin/pages/Settings.js:767
 msgid "When a linked media library video is deleted"
 msgstr "Wenn ein verknüpftes Mediathek-Video gelöscht wird"
 
-#: assets/src/admin/pages/Settings.js:764
+#: assets/src/admin/pages/Settings.js:775
 msgid "Ask whether to delete it in VideoOptimizer too"
 msgstr "Nachfragen, ob es auch in VideoOptimizer gelöscht werden soll"
 
-#: assets/src/admin/pages/Settings.js:771
+#: assets/src/admin/pages/Settings.js:782
 msgid "Keep the video in VideoOptimizer"
 msgstr "Video in VideoOptimizer behalten"
 
-#: assets/src/admin/pages/Settings.js:778
+#: assets/src/admin/pages/Settings.js:789
 msgid "Delete it in VideoOptimizer too (only if unused)"
 msgstr "Auch in VideoOptimizer löschen (nur wenn nicht verwendet)"
 
-#: assets/src/admin/pages/Settings.js:785
+#: assets/src/admin/pages/Settings.js:796
 msgid "Videos that are still used in pages, products or other media files are never deleted without asking."
 msgstr "Videos, die noch in Seiten, Produkten oder anderen Mediendateien verwendet werden, werden nie ohne Rückfrage gelöscht."
 
-#: assets/src/admin/pages/Settings.js:801
+#: assets/src/admin/pages/Settings.js:812
 msgid "Product videos in the product gallery"
 msgstr "Produktvideos in der Produktgalerie"
 
-#: assets/src/admin/pages/Settings.js:810
+#: assets/src/admin/pages/Settings.js:821
 msgid "Position in the gallery"
 msgstr "Position in der Galerie"
 
-#: assets/src/admin/pages/Settings.js:818
+#: assets/src/admin/pages/Settings.js:829
 msgid "After the product images"
 msgstr "Nach den Produktbildern"
 
-#: assets/src/admin/pages/Settings.js:825
+#: assets/src/admin/pages/Settings.js:836
 msgid "Right after the main image"
 msgstr "Direkt nach dem Hauptbild"
 
-#: assets/src/admin/pages/Settings.js:836
+#: assets/src/admin/pages/Settings.js:847
 msgid "\"Video\" product tab"
 msgstr "Produkt-Tab „Video“"
 
-#: assets/src/admin/pages/Settings.js:842
+#: assets/src/admin/pages/Settings.js:853
 msgid "Tab title"
 msgstr "Tab-Titel"
 
-#: assets/src/admin/pages/Settings.js:850
+#: assets/src/admin/pages/Settings.js:861
 msgid "Hover preview in shop and category grids"
 msgstr "Hover-Vorschau in Shop- und Kategorieansichten"
 
-#: assets/src/admin/pages/Settings.js:854
+#: assets/src/admin/pages/Settings.js:865
 msgid "Only on devices with a mouse; respects \"reduce motion\"."
 msgstr "Nur auf Geräten mit Maus; berücksichtigt „Bewegung reduzieren“."
 
-#: assets/src/admin/pages/Settings.js:881
+#: assets/src/admin/pages/Settings.js:892
 msgid "Save settings"
 msgstr "Einstellungen speichern"
 
@@ -2095,11 +2095,11 @@ msgstr "Upload wird abgeschlossen…"
 msgid "Creating…"
 msgstr "Wird angelegt…"
 
-#: src/Render/Renderer.php:966
+#: src/Render/Renderer.php:980
 msgid "Pause background video"
 msgstr "Hintergrundvideo pausieren"
 
-#: src/Render/Renderer.php:967
+#: src/Render/Renderer.php:981
 msgid "Play background video"
 msgstr "Hintergrundvideo abspielen"
 
@@ -2384,7 +2384,7 @@ msgstr "Dieses Video ist vorübergehend nicht verfügbar."
 msgid "Optional: only videos of this library can be shown, also when the URL names another video."
 msgstr "Optional: Nur Videos dieser Bibliothek können angezeigt werden, auch wenn die URL ein anderes Video nennt."
 
-#: src/Render/Renderer.php:966
+#: src/Render/Renderer.php:980
 msgid "Pause video"
 msgstr "Video pausieren"
 
@@ -2539,3 +2539,11 @@ msgstr "Fokuspunkt"
 #: assets/src/blocks/spotlight/index.js:65
 msgid "A centered headline with a large video. Type the texts above and below the video directly."
 msgstr "Eine zentrierte Überschrift mit großem Video. Die Texte über und unter dem Video direkt eintippen."
+
+#: assets/src/admin/pages/Settings.js:691
+msgid "Show a pause/play button on autoplaying videos"
+msgstr "Pause-/Play-Button bei automatisch startenden Videos anzeigen"
+
+#: assets/src/admin/pages/Settings.js:695
+msgid "For background videos and native players without controls. When off, your theme must provide another way to pause moving content that plays longer than five seconds (WCAG 2.2.2)."
+msgstr "Für Hintergrundvideos und native Player ohne Bedienelemente. Ist das aus, muss dein Theme eine andere Möglichkeit bieten, bewegte Inhalte anzuhalten, die länger als fünf Sekunden laufen (WCAG 2.2.2)."

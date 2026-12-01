@@ -895,6 +895,14 @@ class Renderer {
 			// Without controls the video must still be startable by tapping it.
 			$attrs['data-vo-tap'] = true;
 		}
+		// Without native controls the visitor needs a visible, keyboard-reachable way to pause and
+		// start (WCAG 2.2.2, 2.1.1); it also stays usable when the theme makes the video static.
+		$has_toggle = $direct && ! $controls;
+		if ( $has_toggle && $autoplay ) {
+			// The site-wide opt-out only covers videos that play by themselves (autoplay, also while
+			// scrolling); for the others the button is the only keyboard way to start them.
+			$attrs['data-vo-no-toggle'] = $this->no_toggle();
+		}
 
 		$sources = '';
 		foreach ( $embed['files'] as $file ) {
@@ -918,9 +926,7 @@ class Renderer {
 			$attrs['crossorigin'] = 'anonymous';
 		}
 
-		// Without native controls the visitor needs a visible, keyboard-reachable way to pause and
-		// start (WCAG 2.2.2, 2.1.1); it also stays usable when the theme makes the video static.
-		$toggle = $direct && ! $controls ? $this->hero_toggle( true ) : '';
+		$toggle = $has_toggle ? $this->hero_toggle( true ) : '';
 
 		return '<video' . self::attrs( $attrs ) . '>' . $sources . $tracks . '</video>' . $toggle;
 	}
@@ -942,17 +948,27 @@ class Renderer {
 
 		return '<video' . self::attrs(
 			array(
-				'class'       => 'vo-bg-hero__video',
-				'muted'       => true,
-				'loop'        => true,
-				'playsinline' => true,
-				'aria-hidden' => 'true',
-				'preload'     => $priority ? 'auto' : 'metadata',
-				'poster'      => $embed['poster'],
-				'data-hls'    => $embed['hls'],
-				'data-mp4'    => $fallback,
+				'class'             => 'vo-bg-hero__video',
+				'muted'             => true,
+				'loop'              => true,
+				'playsinline'       => true,
+				'aria-hidden'       => 'true',
+				'preload'           => $priority ? 'auto' : 'metadata',
+				'poster'            => $embed['poster'],
+				'data-hls'          => $embed['hls'],
+				'data-mp4'          => $fallback,
+				'data-vo-no-toggle' => $this->no_toggle(),
 			)
 		) . '></video>';
+	}
+
+	/**
+	 * Whether the pause/play button is switched off site-wide. The frontend script skips every video
+	 * inside an element with `data-vo-no-toggle`, so the setting and a theme's own marker on the
+	 * video or any ancestor share one check. The button is still rendered and simply stays hidden.
+	 */
+	private function no_toggle(): bool {
+		return ! $this->settings->flag( 'playback_toggle' );
 	}
 
 	/**

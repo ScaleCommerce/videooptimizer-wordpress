@@ -7,6 +7,7 @@ import {
 	clearExpected,
 	expectEvent,
 	markPlayIntent,
+	setUserPaused,
 } from './playback-fallback';
 import { watchHosted } from './hosted';
 
@@ -72,7 +73,7 @@ export function initChapters( root, { attachHls, embedIframe } ) {
 
 			const seekNative = ( time ) => {
 				markPlayIntent( video );
-				video.voUserPaused = false;
+				setUserPaused( video, false );
 				attachHls( video, { startLoad: true } ).then( () => {
 					expectEvent( video, 'seeking' );
 					video.currentTime = time;
