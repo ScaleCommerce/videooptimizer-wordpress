@@ -73,6 +73,7 @@ final class Settings {
 			'woo_tab_title'            => '',
 			'woo_hover'                => true,
 			'schema'                   => true,
+			'playback_toggle'          => true,
 			'lookup_budget_site'       => 30,
 			'lookup_budget_client'     => 10,
 			'ownership_index_interval' => 15,
@@ -191,7 +192,7 @@ final class Settings {
 	public function update( array $input ): void {
 		$current = $this->all();
 
-		foreach ( array( 'media_integration', 'auto_send', 'replace_core_video', 'woo_gallery', 'woo_tab', 'woo_hover', 'schema' ) as $flag ) {
+		foreach ( array( 'media_integration', 'auto_send', 'replace_core_video', 'woo_gallery', 'woo_tab', 'woo_hover', 'schema', 'playback_toggle' ) as $flag ) {
 			if ( array_key_exists( $flag, $input ) ) {
 				$current[ $flag ] = (bool) filter_var( $input[ $flag ], FILTER_VALIDATE_BOOLEAN );
 			}

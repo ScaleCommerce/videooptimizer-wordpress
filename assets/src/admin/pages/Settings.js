@@ -686,6 +686,17 @@ export default function SettingsPage() {
 							'videooptimizer'
 						)
 					) }
+					{ toggle(
+						'playback_toggle',
+						__(
+							'Show a pause/play button on autoplaying videos',
+							'videooptimizer'
+						),
+						__(
+							'For background videos and native players without controls. When off, your theme must provide another way to pause moving content that plays longer than five seconds (WCAG 2.2.2).',
+							'videooptimizer'
+						)
+					) }
 				</CardBody>
 			</Card>
 

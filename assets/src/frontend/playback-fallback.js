@@ -14,6 +14,37 @@ export function markPlayIntent( video ) {
 }
 
 /**
+ * Marks a <video> paused by the visitor: a theme's own control sets it (also before the source is
+ * attached, when no pause event fires), the plugin sets it on every pause it did not cause itself.
+ * While it is present nothing starts the video automatically (autoplay, scroll or visibility
+ * resume, MP4 fallback); a play by the visitor removes it.
+ */
+export const USER_PAUSED = 'data-vo-user-paused';
+
+/**
+ * @param {HTMLVideoElement} video
+ * @return {boolean} Whether the visitor (or the theme's control) paused the video.
+ */
+export function isUserPaused( video ) {
+	return !! video.voUserPaused || video.hasAttribute( USER_PAUSED );
+}
+
+/**
+ * Records a pause (true) or play (false) by the visitor.
+ *
+ * @param {HTMLVideoElement} video
+ * @param {boolean}          paused
+ */
+export function setUserPaused( video, paused ) {
+	video.voUserPaused = paused;
+	if ( paused ) {
+		video.setAttribute( USER_PAUSED, '' );
+	} else {
+		video.removeAttribute( USER_PAUSED );
+	}
+}
+
+/**
  * Pauses a video on behalf of the page (e.g. a hero scrolled out of view): the visitor did not
  * ask for it, so the play intent stays.
  *
@@ -50,6 +81,9 @@ export function trackPlayIntent( video ) {
  * @return {boolean} Whether playback should continue after a fallback.
  */
 export function wantsPlayback( video ) {
+	if ( video.hasAttribute( USER_PAUSED ) ) {
+		return false;
+	}
 	return !! ( video.autoplay || video.voWantsPlay || ! video.paused );
 }
 

@@ -124,6 +124,35 @@ describe( 'play while scrolling (native)', () => {
 		expect( video.pause ).toHaveBeenCalledTimes( 2 );
 	} );
 
+	it( 'marks a visitor pause with data-vo-user-paused and never starts a video carrying it', async () => {
+		load( scrollVideo() );
+		const video = document.querySelector( 'video' );
+		intersect( video, 1 );
+		await flush();
+
+		video.pause(); // The visitor.
+		expect( video.hasAttribute( 'data-vo-user-paused' ) ).toBe( true );
+		video.play(); // The visitor again.
+		expect( video.hasAttribute( 'data-vo-user-paused' ) ).toBe( false );
+
+		// A theme's own control pauses without a pause event (e.g. before it ever played).
+		video.setAttribute( 'data-vo-user-paused', '' );
+		video.play.mockClear();
+		intersect( video, 0.1 );
+		intersect( video, 1 );
+		await flush();
+		expect( video.play ).not.toHaveBeenCalled();
+	} );
+
+	it( 'does not start a video the theme marked as paused before it was visible', async () => {
+		load( scrollVideo( 'data-vo-user-paused' ) );
+		const video = document.querySelector( 'video' );
+		intersect( video, 1 );
+		await flush();
+
+		expect( video.play ).not.toHaveBeenCalled();
+	} );
+
 	it( 'resumes after its own pause when it scrolls back', async () => {
 		load( scrollVideo() );
 		const video = document.querySelector( 'video' );

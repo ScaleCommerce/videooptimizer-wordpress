@@ -2,6 +2,15 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Opt-out for the pause/play button of background heroes and autoplaying native players without controls: setting "Show a pause/play button on autoplaying videos" (`playback_toggle`, default on) and the attribute `data-vo-no-toggle` on the video or any ancestor ([#43](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/43)).
+- `data-vo-user-paused` on a `<video>`: set by a theme's own control or by the plugin on any pause it did not cause itself; while present, autoplay, scroll and visibility resume and the stream fallback never start the video ([#43](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/43)).
+
+### Fixed
+- A background hero paused by anything other than the plugin's button (a theme's control, media keys) resumed when it scrolled out of view and back ([#43](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/43)).
+
 ## [2.4.1] - 2026-11-29
 
 ### Upgrade

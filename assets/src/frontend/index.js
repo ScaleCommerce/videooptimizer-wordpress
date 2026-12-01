@@ -8,8 +8,10 @@ import {
 	clearExpected,
 	expectEvent,
 	fallbackToMp4,
+	isUserPaused,
 	markPlayIntent,
 	pauseBySystem,
+	setUserPaused,
 	trackPlayIntent,
 	wantsPlayback,
 } from './playback-fallback';
@@ -64,7 +66,20 @@ function playNativeHls( video, src ) {
 		{ once: true }
 	);
 	trackPlayIntent( video );
+	holdIfUserPaused( video );
 	video.src = src;
+}
+
+/**
+ * A video the visitor (or the theme's control) paused must not autoplay once its new source is
+ * attached.
+ *
+ * @param {HTMLVideoElement} video
+ */
+function holdIfUserPaused( video ) {
+	if ( isUserPaused( video ) ) {
+		video.removeAttribute( 'autoplay' );
+	}
 }
 
 function loadHls() {
@@ -120,6 +135,7 @@ function attachHls( video, { startLoad = true } = {} ) {
 				autoStartLoad: startLoad,
 				capLevelToPlayerSize: true,
 			} );
+			holdIfUserPaused( video );
 			hls.loadSource( src );
 			hls.attachMedia( video );
 			video.voHls = hls;
@@ -246,7 +262,8 @@ function initNativePlayers( root ) {
 		( v ) => v.getAttribute( 'preload' ) !== 'none'
 	);
 	eager.forEach( ( video ) => {
-		if ( reducedMotion() ) {
+		// Reduced motion, or paused by the theme's control before the script ran: no autoplay.
+		if ( reducedMotion() || isUserPaused( video ) ) {
 			video.removeAttribute( 'autoplay' );
 			clearExpected( video, 'play' );
 			video.pause();
@@ -275,7 +292,11 @@ function initNativePlayers( root ) {
 			autoload,
 			( video ) => {
 				video.removeAttribute( 'data-vo-native-autoload' );
-				play( video );
+				if ( isUserPaused( video ) ) {
+					attachHls( video, { startLoad: false } );
+				} else {
+					play( video );
+				}
 			},
 			'0px'
 		);
@@ -550,6 +571,9 @@ function initLightbox( root ) {
  * shows "Play"); a pause by the visitor sticks, scrolling the video out of view and back does not
  * undo it.
  *
+ * Opt-out: `data-vo-no-toggle` on the video or on any ancestor (set by a theme, or by the plugin on
+ * every video when the "playback_toggle" setting is off) keeps the button hidden.
+ *
  * @param {HTMLVideoElement} video
  * @param {Element|null}     button      The toggle button.
  * @param {Function}         start       Starts playback from scratch (first start, e.g. reduced motion).
@@ -557,7 +581,7 @@ function initLightbox( root ) {
  *                                       attaches the stream and leaves the play event to the visitor).
  */
 function wireToggle( video, button, start, alwaysStart = false ) {
-	if ( ! button ) {
+	if ( ! button || video.closest( '[data-vo-no-toggle]' ) ) {
 		return;
 	}
 	const show = ( isPlaying ) => {
@@ -588,12 +612,12 @@ function wireToggle( video, button, start, alwaysStart = false ) {
 	);
 	button.addEventListener( 'click', () => {
 		if ( button.getAttribute( 'data-state' ) === 'playing' ) {
-			video.voUserPaused = true;
+			setUserPaused( video, true );
 			video.pause();
 			show( false );
 			return;
 		}
-		video.voUserPaused = false;
+		setUserPaused( video, false );
 		if ( ! alwaysStart && ( video.currentSrc || video.voHls ) ) {
 			video.play().catch( () => show( false ) );
 		} else {
@@ -616,11 +640,23 @@ function initBackgrounds( root ) {
 	const videos = Array.from(
 		root.querySelectorAll( 'video.vo-bg-hero__video:not([data-vo-wired])' )
 	);
-	videos.forEach( ( video ) => video.setAttribute( 'data-vo-wired', '' ) );
+	videos.forEach( ( video ) => {
+		video.setAttribute( 'data-vo-wired', '' );
+		// Every pause the plugin did not cause itself (its button, a theme's own control, media
+		// keys) is the visitor's: nothing resumes the video until it plays again.
+		video.addEventListener( 'pause', () => {
+			if ( video.voScrollPaused ) {
+				video.voScrollPaused = false;
+			} else if ( ! video.ended ) {
+				setUserPaused( video, true );
+			}
+		} );
+		video.addEventListener( 'play', () => setUserPaused( video, false ) );
+	} );
 
 	const start = ( video ) => {
 		markPlayIntent( video );
-		if ( video.voHeroShow && ! video.voUserPaused ) {
+		if ( video.voHeroShow && ! isUserPaused( video ) ) {
 			video.voHeroShow( true );
 		}
 		const mp4 = video.getAttribute( 'data-mp4' );
@@ -633,7 +669,7 @@ function initBackgrounds( root ) {
 		};
 		// A pause by the visitor while this was loading must stick.
 		const resume = () => {
-			if ( ! video.voUserPaused ) {
+			if ( ! isUserPaused( video ) ) {
 				video.play().catch( () => {
 					// Autoplay blocked: offer "Play" instead of a pause button for a still video.
 					if ( video.voHeroShow ) {
@@ -675,7 +711,7 @@ function initBackgrounds( root ) {
 	onVisible(
 		videos,
 		( video ) => {
-			if ( ! video.voUserPaused ) {
+			if ( ! isUserPaused( video ) ) {
 				start( video );
 			}
 		},
@@ -691,10 +727,11 @@ function initBackgrounds( root ) {
 					return;
 				}
 				if ( entry.isIntersecting ) {
-					if ( ! video.voUserPaused ) {
+					if ( ! isUserPaused( video ) ) {
 						video.play().catch( () => {} );
 					}
-				} else {
+				} else if ( ! video.paused ) {
+					video.voScrollPaused = true;
 					pauseBySystem( video );
 				}
 			} );
