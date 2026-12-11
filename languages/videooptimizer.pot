@@ -2,14 +2,14 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: VideoOptimizer 2.4.1\n"
+"Project-Id-Version: VideoOptimizer 2.4.2\n"
 "Report-Msgid-Bugs-To: https://github.com/ScaleCommerce/videooptimizer-wordpress/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T09:47:18+00:00\n"
+"POT-Creation-Date: 2026-12-11T08:34:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: videooptimizer\n"
@@ -41,23 +41,23 @@ msgstr ""
 
 #: src/Admin/AdminPage.php:68
 #: src/Editor/Elementor/Widget.php:153
-#: assets/src/admin/index.js:69
-#: assets/src/admin/index.js:104
+#: assets/src/admin/index.js:70
+#: assets/src/admin/index.js:105
 #: assets/src/blocks/video-grid/index.js:42
 #: assets/src/blocks/video-list/index.js:32
 msgid "Videos"
 msgstr ""
 
 #: src/Admin/AdminPage.php:69
-#: assets/src/admin/index.js:65
-#: assets/src/admin/index.js:107
+#: assets/src/admin/index.js:66
+#: assets/src/admin/index.js:108
 msgid "Libraries"
 msgstr ""
 
 #: src/Admin/AdminPage.php:70
-#: src/Admin/AdminPage.php:187
-#: assets/src/admin/index.js:66
-#: assets/src/admin/index.js:112
+#: src/Admin/AdminPage.php:188
+#: assets/src/admin/index.js:67
+#: assets/src/admin/index.js:113
 #: assets/src/admin/pages/Send.js:139
 #: assets/src/media/index.js:56
 msgid "Settings"
@@ -68,15 +68,15 @@ msgstr ""
 msgid "Loading…"
 msgstr ""
 
-#: src/Admin/AdminPage.php:144
+#: src/Admin/AdminPage.php:145
 msgid "The stored API token can no longer be decrypted (the security keys in wp-config.php changed). Please enter it again."
 msgstr ""
 
-#: src/Admin/AdminPage.php:145
+#: src/Admin/AdminPage.php:146
 msgid "Almost done — connect your VideoOptimizer account to deliver fast, adaptive video."
 msgstr ""
 
-#: src/Admin/AdminPage.php:148
+#: src/Admin/AdminPage.php:149
 msgid "Connect now"
 msgstr ""
 
@@ -131,8 +131,8 @@ msgid "Too many requests to VideoOptimizer. Please wait a minute and try again."
 msgstr ""
 
 #: src/Api/ApiException.php:115
-#: assets/src/components/VideoBrowser.js:457
-msgid "Link to a video file (e.g. https://…/video.mp4), not to a video page such as YouTube."
+#: assets/src/components/api.js:250
+msgid "YouTube links point to a web page, not to the video file. VideoOptimizer needs the file itself to convert and deliver it. Upload the video as a file instead – you can download your own YouTube videos in YouTube Studio."
 msgstr ""
 
 #: src/Api/ApiException.php:118
@@ -194,7 +194,7 @@ msgstr ""
 #: src/Render/Renderer.php:442
 #: src/Render/Renderer.php:542
 #: src/Render/Renderer.php:695
-#: src/Render/Renderer.php:1081
+#: src/Render/Renderer.php:1083
 #: src/Woo/WooCommerce.php:330
 #: assets/src/admin/pages/Settings.js:854
 #: assets/src/blocks/media-split/index.js:119
@@ -252,13 +252,13 @@ msgstr ""
 #: src/Editor/Elementor/Widget.php:186
 #: assets/src/blocks/shared/editor.js:396
 #: assets/src/blocks/video-detail/index.js:57
-#: assets/src/components/VideoBrowser.js:359
+#: assets/src/components/VideoBrowser.js:373
 msgid "Library"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:189
 #: assets/src/blocks/shared/editor.js:402
-#: assets/src/components/VideoBrowser.js:368
+#: assets/src/components/VideoBrowser.js:382
 msgid "All libraries"
 msgstr ""
 
@@ -460,7 +460,7 @@ msgid "Player directly"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:361
-#: assets/src/admin/pages/VideoDetail.js:619
+#: assets/src/admin/pages/VideoDetail.js:574
 #: assets/src/blocks/shared/editor.js:149
 msgid "Autoplay (muted)"
 msgstr ""
@@ -471,7 +471,7 @@ msgid "Muted"
 msgstr ""
 
 #: src/Editor/Elementor/Widget.php:363
-#: assets/src/admin/pages/VideoDetail.js:629
+#: assets/src/admin/pages/VideoDetail.js:584
 #: assets/src/blocks/shared/editor.js:172
 msgid "Loop"
 msgstr ""
@@ -574,7 +574,7 @@ msgstr ""
 
 #: src/Media/MediaLibrary.php:156
 #: src/Media/MediaLibrary.php:171
-#: assets/src/admin/index.js:67
+#: assets/src/admin/index.js:68
 #: assets/src/media/index.js:138
 msgid "Send to VideoOptimizer"
 msgstr ""
@@ -606,7 +606,7 @@ msgstr ""
 
 #: src/Media/MediaLibrary.php:285
 #: assets/src/components/ui.js:12
-#: assets/src/components/VideoBrowser.js:110
+#: assets/src/components/VideoBrowser.js:116
 #: assets/src/media/index.js:218
 msgid "Failed"
 msgstr ""
@@ -628,7 +628,7 @@ msgid "Close video"
 msgstr ""
 
 #: src/Render/Assets.php:57
-#: src/Render/Renderer.php:981
+#: src/Render/Renderer.php:983
 msgid "Play video"
 msgstr ""
 
@@ -682,24 +682,24 @@ msgstr ""
 msgid "Scene %d"
 msgstr ""
 
-#: src/Render/Renderer.php:980
+#: src/Render/Renderer.php:982
 msgid "Pause video"
 msgstr ""
 
-#: src/Render/Renderer.php:980
+#: src/Render/Renderer.php:982
 msgid "Pause background video"
 msgstr ""
 
-#: src/Render/Renderer.php:981
+#: src/Render/Renderer.php:983
 msgid "Play background video"
 msgstr ""
 
-#: src/Render/Renderer.php:1124
+#: src/Render/Renderer.php:1126
 msgid "No video selected yet."
 msgstr ""
 
 #. translators: %s: video uuid
-#: src/Render/Renderer.php:1126
+#: src/Render/Renderer.php:1128
 #, php-format
 msgid "The video %s could not be loaded (deleted, or VideoOptimizer is unreachable). Only editors see this notice."
 msgstr ""
@@ -822,11 +822,11 @@ msgstr ""
 msgid "Video: %s"
 msgstr ""
 
-#: assets/src/admin/index.js:149
+#: assets/src/admin/index.js:152
 msgid "VideoOptimizer sections"
 msgstr ""
 
-#: assets/src/admin/index.js:180
+#: assets/src/admin/index.js:183
 msgid "Open VideoOptimizer app"
 msgstr ""
 
@@ -918,8 +918,8 @@ msgstr ""
 
 #: assets/src/admin/pages/Libraries.js:304
 #: assets/src/admin/pages/Libraries.js:398
-#: assets/src/components/ui.js:125
-#: assets/src/components/VideoBrowser.js:491
+#: assets/src/components/ui.js:155
+#: assets/src/components/VideoBrowser.js:506
 msgid "Cancel"
 msgstr ""
 
@@ -958,7 +958,7 @@ msgstr ""
 
 #: assets/src/admin/pages/Libraries.js:412
 #: assets/src/admin/pages/Settings.js:354
-#: assets/src/admin/pages/VideoDetail.js:517
+#: assets/src/admin/pages/VideoDetail.js:472
 msgid "Save"
 msgstr ""
 
@@ -1068,7 +1068,7 @@ msgid "No videos selected."
 msgstr ""
 
 #: assets/src/admin/pages/Send.js:176
-#: assets/src/admin/pages/VideoDetail.js:495
+#: assets/src/admin/pages/VideoDetail.js:450
 msgid "Details"
 msgstr ""
 
@@ -1200,12 +1200,12 @@ msgid "Webhook URL"
 msgstr ""
 
 #: assets/src/admin/pages/Settings.js:324
-#: assets/src/admin/pages/VideoDetail.js:276
+#: assets/src/admin/pages/VideoDetail.js:212
 msgid "Copied."
 msgstr ""
 
 #: assets/src/admin/pages/Settings.js:328
-#: assets/src/admin/pages/VideoDetail.js:280
+#: assets/src/admin/pages/VideoDetail.js:216
 msgid "Copy"
 msgstr ""
 
@@ -1501,199 +1501,221 @@ msgstr ""
 msgid "%s can no longer be used for new subtitles. It cannot be removed while videos still have subtitles in it."
 msgstr ""
 
-#: assets/src/admin/pages/VideoDetail.js:54
-msgid "Poster updated."
+#: assets/src/admin/pages/VideoDetail.js:49
+#: assets/src/admin/pages/VideoDetail.js:136
+msgid "Custom poster is active."
 msgstr ""
 
-#: assets/src/admin/pages/VideoDetail.js:67
-msgid "Frames are available once the video has been processed."
+#: assets/src/admin/pages/VideoDetail.js:58
+msgid "Choose a poster image"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:113
+msgid "Upload image"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:123
+msgid "From media library"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:143
+msgid "Use uploaded poster"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:154
+msgid "Custom poster removed."
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:158
+msgid "Remove uploaded poster"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:164
+msgid "JPEG, PNG or WebP. Use the same aspect ratio as the video for best results."
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:177
+msgid "Shortcode"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:181
+msgid "Shortcode (lightbox, native player)"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:188
+msgid "Video ID (blocks, Elementor, WooCommerce)"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:294
+#: assets/src/admin/pages/VideoDetail.js:351
+msgid "All videos"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:313
+msgid "Saved."
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:326
+msgid "Title saved."
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:336
+msgid "Video deleted."
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:382
+msgid "VideoOptimizer is encoding this video. This page updates automatically."
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:399
+msgid "Poster"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:404
+msgid "Pick one of the frames or upload your own image. The change is live everywhere within seconds."
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:416
+msgid "Current poster"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:427
+msgid "Custom poster"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:439
+msgid "Embed"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:460
+msgid "Title"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:476
+msgid "Status"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:483
+msgid "Duration"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:496
+msgid "Resolution"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:507
+msgid "Renditions"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:525
+msgid "Views"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:533
+msgid "Size"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:562
+msgid "Player defaults"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:567
+msgid "Used by the VideoOptimizer player unless a block overrides them."
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:591
+msgid "Start muted"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:598
+msgid "Preload"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:614
+msgid "Delete video"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:624
+msgid "Delete this video?"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:625
+msgid "Delete permanently"
+msgstr ""
+
+#: assets/src/admin/pages/VideoDetail.js:634
+msgid "The video is removed from VideoOptimizer and the CDN. Pages that embed it will no longer show it. Media library files are not touched."
 msgstr ""
 
 #. translators: %d: frame number
-#: assets/src/admin/pages/VideoDetail.js:88
+#: assets/src/admin/pages/VideoFrames.js:22
+#, js-format
+msgid "Use frame %d as poster (loading)"
+msgstr ""
+
+#. translators: %d: frame number
+#: assets/src/admin/pages/VideoFrames.js:31
+#, js-format
+msgid "Use frame %d as poster (could not be loaded)"
+msgstr ""
+
+#. translators: %d: frame number
+#: assets/src/admin/pages/VideoFrames.js:39
 #, js-format
 msgid "Use frame %d as poster"
 msgstr ""
 
-#: assets/src/admin/pages/VideoDetail.js:113
-#: assets/src/admin/pages/VideoDetail.js:200
-msgid "Custom poster is active."
+#. translators: %d: frame number
+#: assets/src/admin/pages/VideoFrames.js:76
+#, js-format
+msgid "Loading frame %d …"
 msgstr ""
 
-#: assets/src/admin/pages/VideoDetail.js:122
-msgid "Choose a poster image"
+#: assets/src/admin/pages/VideoFrames.js:87
+msgid "Could not be loaded"
 msgstr ""
 
-#: assets/src/admin/pages/VideoDetail.js:177
-msgid "Upload image"
+#: assets/src/admin/pages/VideoFrames.js:111
+msgid "Poster updated."
 msgstr ""
 
-#: assets/src/admin/pages/VideoDetail.js:187
-msgid "From media library"
+#: assets/src/admin/pages/VideoFrames.js:124
+msgid "Frames are available once the video has been processed."
 msgstr ""
 
-#: assets/src/admin/pages/VideoDetail.js:207
-msgid "Use uploaded poster"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:218
-msgid "Custom poster removed."
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:222
-msgid "Remove uploaded poster"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:228
-msgid "JPEG, PNG or WebP. Use the same aspect ratio as the video for best results."
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:241
-msgid "Shortcode"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:245
-msgid "Shortcode (lightbox, native player)"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:252
-msgid "Video ID (blocks, Elementor, WooCommerce)"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:341
-#: assets/src/admin/pages/VideoDetail.js:398
-msgid "All videos"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:360
-msgid "Saved."
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:373
-msgid "Title saved."
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:383
-msgid "Video deleted."
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:429
-msgid "VideoOptimizer is encoding this video. This page updates automatically."
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:445
-msgid "Poster"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:449
-msgid "Pick one of the frames or upload your own image. The change is live everywhere within seconds."
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:461
-msgid "Current poster"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:472
-msgid "Custom poster"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:484
-msgid "Embed"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:505
-msgid "Title"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:521
-msgid "Status"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:528
-msgid "Duration"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:541
-msgid "Resolution"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:552
-msgid "Renditions"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:570
-msgid "Views"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:578
-msgid "Size"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:607
-msgid "Player defaults"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:612
-msgid "Used by the VideoOptimizer player unless a block overrides them."
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:636
-msgid "Start muted"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:643
-msgid "Preload"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:659
-msgid "Delete video"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:669
-msgid "Delete this video?"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:670
-msgid "Delete permanently"
-msgstr ""
-
-#: assets/src/admin/pages/VideoDetail.js:679
-msgid "The video is removed from VideoOptimizer and the CDN. Pages that embed it will no longer show it. Media library files are not touched."
-msgstr ""
-
-#: assets/src/admin/pages/Videos.js:13
+#: assets/src/admin/pages/Videos.js:14
 msgid "Welcome to VideoOptimizer"
 msgstr ""
 
-#: assets/src/admin/pages/Videos.js:15
+#: assets/src/admin/pages/Videos.js:16
 msgid "Deliver your videos adaptively from a European CDN — fast on every device, without YouTube branding or tracking."
 msgstr ""
 
-#: assets/src/admin/pages/Videos.js:22
+#: assets/src/admin/pages/Videos.js:23
 msgid "Create an organization API token in VideoOptimizer (Organization → API tokens)."
 msgstr ""
 
-#: assets/src/admin/pages/Videos.js:35
+#: assets/src/admin/pages/Videos.js:36
 msgid "Paste it under Settings and click \"Save & test\"."
 msgstr ""
 
-#: assets/src/admin/pages/Videos.js:41
+#: assets/src/admin/pages/Videos.js:42
 msgid "Upload videos here — or send existing ones from the media library — and add them with the VideoOptimizer blocks, the [videooptimizer] shortcode or the Elementor widget."
 msgstr ""
 
-#: assets/src/admin/pages/Videos.js:49
+#: assets/src/admin/pages/Videos.js:50
 msgid "Connect VideoOptimizer"
 msgstr ""
 
-#: assets/src/admin/pages/Videos.js:53
+#: assets/src/admin/pages/Videos.js:54
 msgid "Please ask an administrator to connect VideoOptimizer."
 msgstr ""
 
-#: assets/src/admin/pages/Videos.js:73
+#: assets/src/admin/pages/Videos.js:74
 msgid "Upload videos (drag & drop works too), then use them in blocks, the shortcode, Elementor or as WooCommerce product videos. Click a video for poster, options and embed code."
 msgstr ""
 
-#: assets/src/admin/pages/Videos.js:78
+#: assets/src/admin/pages/Videos.js:79
 msgid "Send existing media library videos"
 msgstr ""
 
@@ -1943,12 +1965,12 @@ msgid "Lists the videos of this library that are ready to play."
 msgstr ""
 
 #: assets/src/blocks/shared/editor.js:485
-#: assets/src/components/VideoBrowser.js:78
+#: assets/src/components/VideoBrowser.js:84
 msgid "VideoOptimizer is not connected yet."
 msgstr ""
 
 #: assets/src/blocks/shared/editor.js:491
-#: assets/src/components/VideoBrowser.js:83
+#: assets/src/components/VideoBrowser.js:89
 msgid "Enter your API token"
 msgstr ""
 
@@ -2065,12 +2087,22 @@ msgid "The video file could not be read from the media library."
 msgstr ""
 
 #: assets/src/components/ui.js:11
-#: assets/src/components/VideoBrowser.js:105
+#: assets/src/components/VideoBrowser.js:111
 msgid "Ready"
 msgstr ""
 
 #: assets/src/components/ui.js:15
 msgid "Uploading"
+msgstr ""
+
+#. translators: %s: video title
+#: assets/src/components/ui.js:83
+#, js-format
+msgid "Change preview image: %s"
+msgstr ""
+
+#: assets/src/components/ui.js:91
+msgid "Change preview image"
 msgstr ""
 
 #. translators: %d: HTTP status code
@@ -2102,75 +2134,75 @@ msgstr ""
 msgid "The poster image could not be processed."
 msgstr ""
 
-#: assets/src/components/VideoBrowser.js:99
+#: assets/src/components/VideoBrowser.js:105
 msgid "Finishing upload…"
 msgstr ""
 
-#: assets/src/components/VideoBrowser.js:102
+#: assets/src/components/VideoBrowser.js:108
 msgid "Uploaded – processing…"
 msgstr ""
 
-#: assets/src/components/VideoBrowser.js:108
+#: assets/src/components/VideoBrowser.js:114
 msgid "Canceled"
 msgstr ""
 
-#: assets/src/components/VideoBrowser.js:381
+#: assets/src/components/VideoBrowser.js:395
 msgid "Tag"
 msgstr ""
 
-#: assets/src/components/VideoBrowser.js:387
+#: assets/src/components/VideoBrowser.js:401
 msgid "All tags"
 msgstr ""
 
-#: assets/src/components/VideoBrowser.js:401
+#: assets/src/components/VideoBrowser.js:415
 msgid "Search videos"
 msgstr ""
 
-#: assets/src/components/VideoBrowser.js:405
+#: assets/src/components/VideoBrowser.js:419
 msgid "Ready only"
 msgstr ""
 
-#: assets/src/components/VideoBrowser.js:422
+#: assets/src/components/VideoBrowser.js:436
 msgid "Upload"
 msgstr ""
 
-#: assets/src/components/VideoBrowser.js:431
+#: assets/src/components/VideoBrowser.js:445
 msgid "Import URL"
 msgstr ""
 
-#: assets/src/components/VideoBrowser.js:443
+#: assets/src/components/VideoBrowser.js:457
 msgid "Public https:// URL of a video file"
 msgstr ""
 
-#: assets/src/components/VideoBrowser.js:447
+#: assets/src/components/VideoBrowser.js:461
 msgid "Link to the video file itself, not to a video page such as YouTube."
 msgstr ""
 
-#: assets/src/components/VideoBrowser.js:473
+#: assets/src/components/VideoBrowser.js:488
 msgid "Import"
 msgstr ""
 
-#: assets/src/components/VideoBrowser.js:518
+#: assets/src/components/VideoBrowser.js:533
 msgid "No videos match your filter."
 msgstr ""
 
-#: assets/src/components/VideoBrowser.js:522
+#: assets/src/components/VideoBrowser.js:537
 msgid "No videos yet. Upload your first video or drop a file here."
 msgstr ""
 
 #. translators: %d: shown videos
-#: assets/src/components/VideoBrowser.js:544
+#: assets/src/components/VideoBrowser.js:565
 #, js-format
 msgid "%d videos shown, more available"
 msgstr ""
 
 #. translators: 1: shown videos, 2: total videos
-#: assets/src/components/VideoBrowser.js:552
+#: assets/src/components/VideoBrowser.js:573
 #, js-format
 msgid "%1$d of %2$d videos"
 msgstr ""
 
-#: assets/src/components/VideoBrowser.js:567
+#: assets/src/components/VideoBrowser.js:588
 msgid "Load more"
 msgstr ""
 

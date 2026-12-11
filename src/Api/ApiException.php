@@ -112,7 +112,7 @@ class ApiException extends \RuntimeException {
 			return __( 'Too many requests to VideoOptimizer. Please wait a minute and try again.', 'videooptimizer' );
 		}
 		if ( 400 === $status && 'source_url_video_platform' === $this->api_code ) {
-			return __( 'Link to a video file (e.g. https://…/video.mp4), not to a video page such as YouTube.', 'videooptimizer' );
+			return __( 'YouTube links point to a web page, not to the video file. VideoOptimizer needs the file itself to convert and deliver it. Upload the video as a file instead – you can download your own YouTube videos in YouTube Studio.', 'videooptimizer' );
 		}
 		if ( 400 === $status && false !== stripos( $message, 'managed' ) ) {
 			return __( 'This library is delivery-only (not media-managed) — uploads and poster changes are not possible here.', 'videooptimizer' );

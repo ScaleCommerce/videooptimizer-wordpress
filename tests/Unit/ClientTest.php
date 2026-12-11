@@ -230,7 +230,7 @@ final class ClientTest extends TestCase {
 			$this->fail( 'Expected exception' );
 		} catch ( ApiException $e ) {
 			$this->assertSame( 'source_url_video_platform', $e->api_code() );
-			$this->assertStringContainsString( 'not to a video page', $e->user_message() );
+			$this->assertStringContainsString( 'YouTube Studio', $e->user_message() );
 		}
 	}
 

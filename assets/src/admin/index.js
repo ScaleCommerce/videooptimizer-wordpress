@@ -1,7 +1,7 @@
 /**
  * VideoOptimizer admin app (WP-Admin → VideoOptimizer). Hash routes:
  *   #/            videos
- *   #/video/:uuid video detail
+ *   #/video/:uuid video detail (#/video/:uuid/poster opens at the poster section)
  *   #/libraries   libraries (admins)
  *   #/settings    settings (admins)
  *   #/send/:ids   transfer media library videos
@@ -14,6 +14,7 @@ import VideoDetail from './pages/VideoDetail';
 import LibrariesPage from './pages/Libraries';
 import SettingsPage from './pages/Settings';
 import SendPage from './pages/Send';
+import { parseVideoParam } from './routes';
 import { NoticesContext } from './notices';
 import { setPageTitle } from './page-title';
 import '../components/components.scss';
@@ -118,8 +119,10 @@ function App() {
 		: route;
 
 	let page;
-	if ( route === 'video' && param ) {
-		page = <VideoDetail uuid={ param } />;
+	const video = route === 'video' ? parseVideoParam( param ) : null;
+	if ( video && video.uuid ) {
+		const { uuid, section } = video;
+		page = <VideoDetail key={ uuid } uuid={ uuid } section={ section } />;
 	} else if ( route === 'libraries' && config.canManage ) {
 		page = <LibrariesPage />;
 	} else if ( route === 'settings' && config.canManage ) {

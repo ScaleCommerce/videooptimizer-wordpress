@@ -2,6 +2,16 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [2.4.3] - 2026-12-11
+
+### Added
+- Video library: "Change preview image" on ready videos, for users who may change posters; it opens the video at its poster section ([#45](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/45)).
+
+### Changed
+- URL import: the hint for a YouTube link is information instead of a warning and explains why it cannot be imported and what to do instead; the API's refusal of such a link is shown the same way, other import errors stay errors ([#44](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/44)).
+- Tested up to WordPress 7.2 ([#46](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/46)).
+- Video detail: poster frames show a loading state until their image has arrived and a "could not be loaded" state when it fails, also in their accessible names ([#45](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/45)).
+
 ## [2.4.2] - 2026-12-01
 
 ### Added
