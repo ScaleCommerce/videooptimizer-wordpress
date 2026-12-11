@@ -276,6 +276,11 @@
 
 		&.is-failed {
 			background: #f0f0f1;
+
+			// The browser's broken-image icon would sit in the corner.
+			img {
+				visibility: hidden;
+			}
 		}
 
 		&:hover,
