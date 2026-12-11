@@ -15,10 +15,16 @@ import {
 	DropZone,
 } from '@wordpress/components';
 import { useEffect, useMemo, useRef, useState } from '@wordpress/element';
-import { api, isVideoPlatformUrl, primeVideoCache } from './api';
+import {
+	api,
+	isVideoPlatformRefusal,
+	isVideoPlatformUrl,
+	primeVideoCache,
+	videoPlatformNotice,
+} from './api';
 import { appendPage, mergeFirstPage, replaceVideo } from './paging';
 import { uploadVideo, pollVideo, createSignal } from './uploader';
-import { ProgressBar, VideoCard } from './ui';
+import { PosterAction, ProgressBar, VideoCard } from './ui';
 
 let libraryPromise = null;
 const loadLibraries = () => {
@@ -115,6 +121,7 @@ export default function VideoBrowser( {
 	selected = '',
 	initialLibrary = '',
 	onLibraryChange = () => {},
+	onEditPoster,
 } ) {
 	const { libraries, error: libError } = useLibraries();
 	const [ libraryId, setLibraryId ] = useState( initialLibrary );
@@ -126,6 +133,7 @@ export default function VideoBrowser( {
 	const [ showUrl, setShowUrl ] = useState( false );
 	const [ url, setUrl ] = useState( '' );
 	const [ urlBusy, setUrlBusy ] = useState( false );
+	const [ urlInfo, setUrlInfo ] = useState( '' );
 	const [ tag, setTag ] = useState( '' );
 	const [ tags, setTags ] = useState( [] );
 	const [ hasMore, setHasMore ] = useState( false );
@@ -331,13 +339,19 @@ export default function VideoBrowser( {
 
 	const importUrl = () => {
 		setUrlBusy( true );
+		setUrlInfo( '' );
 		api.ingest( { library_id: uploadTarget, source_url: url } )
 			.then( () => {
 				setUrl( '' );
 				setShowUrl( false );
 				refresh();
 			} )
-			.catch( ( e ) => setError( e ) )
+			.catch( ( e ) =>
+				// The refusal of a YouTube link is advice, not a failure.
+				isVideoPlatformRefusal( e )
+					? setUrlInfo( videoPlatformNotice() )
+					: setError( e )
+			)
 			.finally( () => setUrlBusy( false ) );
 	};
 
@@ -449,15 +463,15 @@ export default function VideoBrowser( {
 							'videooptimizer'
 						) }
 						value={ url }
-						onChange={ setUrl }
+						onChange={ ( value ) => {
+							setUrl( value );
+							setUrlInfo( '' );
+						} }
 						placeholder="https://…/video.mp4"
 					/>
-					{ isVideoPlatformUrl( url ) ? (
-						<Notice status="warning" isDismissible={ false }>
-							{ __(
-								'Link to a video file (e.g. https://…/video.mp4), not to a video page such as YouTube.',
-								'videooptimizer'
-							) }
+					{ isVideoPlatformUrl( url ) || urlInfo ? (
+						<Notice status="info" isDismissible={ false }>
+							{ videoPlatformNotice() }
 						</Notice>
 					) : null }
 					<Button
@@ -466,6 +480,7 @@ export default function VideoBrowser( {
 						isBusy={ urlBusy }
 						disabled={
 							urlBusy ||
+							!! urlInfo ||
 							! /^https:\/\/.+/i.test( url ) ||
 							isVideoPlatformUrl( url )
 						}
@@ -532,6 +547,12 @@ export default function VideoBrowser( {
 							video={ video }
 							selected={ video.uuid === selected }
 							onClick={ () => choose( video ) }
+							actions={
+								<PosterAction
+									video={ video }
+									onEdit={ onEditPoster }
+								/>
+							}
 						/>
 					) ) }
 				</div>

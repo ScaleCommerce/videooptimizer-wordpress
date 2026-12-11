@@ -2,6 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { Button, Card, CardBody } from '@wordpress/components';
 import { useState } from '@wordpress/element';
 import VideoBrowser from '../../components/VideoBrowser';
+import { videoHash } from '../routes';
 import Savings from './Savings';
 
 const config = window.videooptimizerAdmin || {};
@@ -87,8 +88,18 @@ export default function VideosPage( { library = '' } ) {
 				initialLibrary={ library }
 				onLibraryChange={ setActiveLibrary }
 				onSelect={ ( video ) => {
-					window.location.hash = '#/video/' + video.uuid;
+					window.location.hash = videoHash( video.uuid );
 				} }
+				onEditPoster={
+					config.canEdit
+						? ( video ) => {
+								window.location.hash = videoHash(
+									video.uuid,
+									'poster'
+								);
+						  }
+						: undefined
+				}
 			/>
 		</>
 	);

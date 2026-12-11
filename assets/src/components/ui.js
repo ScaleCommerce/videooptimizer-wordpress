@@ -1,7 +1,7 @@
 /**
  * Small shared UI pieces.
  */
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { Button, Modal } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
 import { posterPreview, videoTitle, formatDuration } from './api';
@@ -60,6 +60,36 @@ export function Poster( { video, className = '' } ) {
 				</span>
 			) : null }
 		</div>
+	);
+}
+
+/**
+ * "Change preview image" action of a library card: only for ready videos and only when the
+ * caller allows editing (the card's own click opens the same video without that section).
+ *
+ * @param {Object}   props
+ * @param {Object}   props.video  The video.
+ * @param {Function} props.onEdit Called with the video; omit to hide the action.
+ */
+export function PosterAction( { video, onEdit } ) {
+	if ( ! onEdit || ! video || video.status !== 'ready' ) {
+		return null;
+	}
+	return (
+		<Button
+			variant="link"
+			className="vo-card__action"
+			label={ sprintf(
+				/* translators: %s: video title */ __(
+					'Change preview image: %s',
+					'videooptimizer'
+				),
+				videoTitle( video )
+			) }
+			onClick={ () => onEdit( video ) }
+		>
+			{ __( 'Change preview image', 'videooptimizer' ) }
+		</Button>
 	);
 }
 

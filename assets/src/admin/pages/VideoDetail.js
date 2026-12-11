@@ -1,4 +1,4 @@
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import {
 	Button,
 	Card,
@@ -10,7 +10,7 @@ import {
 	TextControl,
 	ToggleControl,
 } from '@wordpress/components';
-import { useEffect, useState } from '@wordpress/element';
+import { useEffect, useRef, useState } from '@wordpress/element';
 import {
 	api,
 	bumpPosterCache,
@@ -20,7 +20,7 @@ import {
 	posterPreview,
 	videoTitle,
 } from '../../components/api';
-import { mergeVideo, selectedFrameIndex } from '../../components/video-fields';
+import { mergeVideo } from '../../components/video-fields';
 import { setPageTitle } from '../page-title';
 import { pollVideo, uploadCustomPoster } from '../../components/uploader';
 import {
@@ -32,73 +32,9 @@ import { useGuardedAction } from '../../components/busy';
 import { useNotify } from '../notices';
 import { MetadataCard, TagsCard } from './VideoTagsMetadata';
 import VideoSubtitles from './VideoSubtitles';
+import Frames from './VideoFrames';
 
 const config = window.videooptimizerAdmin || {};
-
-function Frames( { video, onChanged } ) {
-	const [ frames, setFrames ] = useState( null );
-	const [ busy, setBusy ] = useState( null );
-	const notify = useNotify();
-
-	useEffect( () => {
-		api.thumbnails( video.uuid ).then( setFrames, () => setFrames( [] ) );
-	}, [ video.uuid ] );
-
-	const current = selectedFrameIndex( video );
-
-	const pick = ( index ) => {
-		setBusy( index );
-		api.selectThumbnail( video.uuid, index )
-			.then( () => {
-				bumpPosterCache();
-				notify( __( 'Poster updated.', 'videooptimizer' ) );
-				onChanged();
-			} )
-			.catch( ( e ) => notify( e.message, 'error' ) )
-			.finally( () => setBusy( null ) );
-	};
-
-	if ( frames === null ) {
-		return <Spinner />;
-	}
-	if ( ! frames.length ) {
-		return (
-			<p>
-				{ __(
-					'Frames are available once the video has been processed.',
-					'videooptimizer'
-				) }
-			</p>
-		);
-	}
-	return (
-		<div className="vo-frames">
-			{ frames.map( ( frame ) => (
-				<button
-					type="button"
-					key={ frame.index }
-					className={
-						'vo-frames__item' +
-						( current === frame.index ? ' is-selected' : '' )
-					}
-					aria-pressed={ current === frame.index }
-					onClick={ () => pick( frame.index ) }
-					disabled={ busy !== null }
-					aria-label={ sprintf(
-						/* translators: %d: frame number */ __(
-							'Use frame %d as poster',
-							'videooptimizer'
-						),
-						frame.index + 1
-					) }
-				>
-					<img src={ frame.url } alt="" loading="lazy" />
-					{ busy === frame.index ? <Spinner /> : null }
-				</button>
-			) ) }
-		</div>
-	);
-}
 
 function CustomPoster( { video, onChanged } ) {
 	const [ busy, setBusy ] = useState( false );
@@ -285,7 +221,7 @@ function EmbedCodes( { video } ) {
 	);
 }
 
-export default function VideoDetail( { uuid } ) {
+export default function VideoDetail( { uuid, section = '' } ) {
 	const [ video, setVideo ] = useState( null );
 	const [ error, setError ] = useState( null );
 	const [ title, setTitle ] = useState( '' );
@@ -295,6 +231,8 @@ export default function VideoDetail( { uuid } ) {
 	const [ posterRev, setPosterRev ] = useState( 0 );
 	const notify = useNotify();
 	const [ savingOption, runOption ] = useGuardedAction();
+	const posterHeading = useRef( null );
+	const posterFocused = useRef( false );
 
 	const load = () =>
 		api.video( uuid ).then( ( v ) => {
@@ -333,6 +271,21 @@ export default function VideoDetail( { uuid } ) {
 			signal.aborted = true;
 		};
 	}, [ uuid, video && video.status ] ); // eslint-disable-line react-hooks/exhaustive-deps
+
+	// "#/video/<uuid>/poster": bring the poster section into view once, when it exists.
+	const hasVideo = !! video;
+	useEffect( () => {
+		if (
+			section === 'poster' &&
+			hasVideo &&
+			! posterFocused.current &&
+			posterHeading.current
+		) {
+			posterFocused.current = true;
+			posterHeading.current.scrollIntoView( { block: 'start' } );
+			posterHeading.current.focus( { preventScroll: true } );
+		}
+	}, [ section, hasVideo ] );
 
 	if ( error ) {
 		return (
@@ -442,7 +395,9 @@ export default function VideoDetail( { uuid } ) {
 
 					<Card>
 						<CardHeader>
-							<h2>{ __( 'Poster', 'videooptimizer' ) }</h2>
+							<h2 ref={ posterHeading } tabIndex={ -1 }>
+								{ __( 'Poster', 'videooptimizer' ) }
+							</h2>
 						</CardHeader>
 						<CardBody>
 							<p className="description">

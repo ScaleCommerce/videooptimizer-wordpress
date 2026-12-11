@@ -107,6 +107,7 @@ class AdminPage {
 			'window.videooptimizerAdmin=' . wp_json_encode(
 				array(
 					'canManage'  => current_user_can( 'manage_options' ),
+					'canEdit'    => current_user_can( (string) apply_filters( 'videooptimizer_capability', 'upload_files', 'select_thumbnail' ) ),
 					'canDelete'  => current_user_can( (string) apply_filters( 'videooptimizer_capability', 'delete_others_posts', 'delete_video' ) ),
 					'configured' => null !== $this->settings->token(),
 					'version'    => VIDEOOPTIMIZER_VERSION,

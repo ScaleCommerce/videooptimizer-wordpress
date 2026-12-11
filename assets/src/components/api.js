@@ -241,6 +241,28 @@ export function isVideoPlatformUrl( value ) {
 	}
 }
 
+/**
+ * Explains why a YouTube link cannot be imported (shown as information, not as an error).
+ *
+ * @return {string} The notice text.
+ */
+export function videoPlatformNotice() {
+	return __(
+		'YouTube links point to a web page, not to the video file. VideoOptimizer needs the file itself to convert and deliver it. Upload the video as a file instead – you can download your own YouTube videos in YouTube Studio.',
+		'videooptimizer'
+	);
+}
+
+/**
+ * Whether an API error is the refusal of a video page URL (YouTube) as import source.
+ *
+ * @param {Error} error Error from the REST proxy.
+ * @return {boolean} True for that one refusal.
+ */
+export function isVideoPlatformRefusal( error ) {
+	return !! error && error.upstreamCode === 'source_url_video_platform';
+}
+
 export function formatBytes( bytes ) {
 	const b = Number( bytes ) || 0;
 	if ( b < 1024 ) {
