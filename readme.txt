@@ -4,7 +4,7 @@ Tags: video, hls, woocommerce, product video, cdn
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.4.2
+Stable tag: 2.4.3
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -84,6 +84,11 @@ Videos embedded with VideoOptimizer blocks are no longer shown; media library vi
 5. Settings.
 
 == Changelog ==
+
+= 2.4.3 =
+* URL import: a YouTube link gets an explanation instead of a warning – why it cannot be imported and what to do instead.
+* Video library: "Change preview image" on ready videos opens the poster section directly; poster frames show a loading and a failed state.
+* Tested up to WordPress 7.2.
 
 = 2.4.2 =
 * Optional pause/play button: a setting and the attribute `data-vo-no-toggle` switch it off for themes that bring their own control; `data-vo-user-paused` keeps a theme's pause.

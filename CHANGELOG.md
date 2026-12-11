@@ -2,7 +2,7 @@
 
 All notable changes to this package. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [2.4.3] - 2026-12-11
 
 ### Added
 - Video library: "Change preview image" on ready videos, for users who may change posters; it opens the video at its poster section ([#45](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/45)).
