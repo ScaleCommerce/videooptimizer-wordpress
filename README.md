@@ -112,7 +112,7 @@ VideoOptimizer itself: [documentation](https://videooptimizer.eu/en/docs) · [AP
 
 ## Update and uninstall
 
-Read the "Upgrade" lines of the [CHANGELOG](CHANGELOG.md) first. Then upload the ZIP of the new release under
+Read the [upgrade notes](UPGRADE.md) first. Then upload the ZIP of the new release under
 **Plugins → Add New → Upload Plugin** and replace the installed version, or with WP-CLI:
 
 ```bash

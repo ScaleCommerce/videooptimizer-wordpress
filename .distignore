@@ -27,6 +27,7 @@ playwright.config.js
 CLAUDE.md
 README.md
 CHANGELOG.md
+UPGRADE.md
 languages/js-map.json
 /artifacts
 /.wp-env.json
