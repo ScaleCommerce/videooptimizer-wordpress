@@ -11,6 +11,8 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 global $wpdb;
 
 delete_option( 'videooptimizer_settings' );
+// Pending "also delete in VideoOptimizer?" offers are stored per user.
+delete_metadata( 'user', 0, '_videooptimizer_delete_offers', '', true );
 delete_option( 'videooptimizer_webhook_status' );
 delete_option( 'videooptimizer_ownership_index' );
 delete_option( 'videooptimizer_ownership_index_meta' );

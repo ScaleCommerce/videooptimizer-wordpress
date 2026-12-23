@@ -83,7 +83,7 @@ function Ladder( { library, encodings, onSaved } ) {
 	const qualityChanged = quality !== storedQuality;
 	const listsChanged = Object.keys( KINDS ).some( listChanged );
 	const changed = listsChanged || qualityChanged;
-	// Without the catalog nothing can be ordered; never send an empty ladder.
+	// Without the catalog a changed list cannot be ordered.
 	const encodingsLoaded =
 		encodings.codecs.length > 0 && encodings.resolutions.length > 0;
 
@@ -157,7 +157,6 @@ function Ladder( { library, encodings, onSaved } ) {
 			plan.removed.length ||
 			( plan.reencode && plan.library.video_count > 0 )
 		) {
-			setForceChecked( qualityChanged );
 			setPending( plan );
 			setSaving( false );
 			return;
@@ -166,15 +165,28 @@ function Ladder( { library, encodings, onSaved } ) {
 	};
 
 	/**
+	 * Gives up on a save.
+	 *
+	 * @param {string} message Why nothing was saved.
+	 */
+	const abort = ( message ) => {
+		notify( message, 'error' );
+		setSaving( false );
+	};
+
+	/**
 	 * Applies the changed lists to the library as it is stored now.
 	 *
 	 * @param {Object} fresh Library, just loaded.
+	 * @return {?Object} Prepared save, null when nothing can be saved.
 	 */
-	const prepare = ( fresh ) => {
+	const buildPlan = ( fresh ) => {
 		const plan = {
 			library: fresh,
 			payload: qualityChanged ? { encoding_quality: quality } : {},
 			removed: [],
+			// Every resolution not listed gets deleted, also ones the catalog no longer offers.
+			unlisted: false,
 			reencode: qualityChanged,
 		};
 		for ( const [ kind, field ] of Object.entries( KINDS ) ) {
@@ -184,17 +196,44 @@ function Ladder( { library, encodings, onSaved } ) {
 			const now = storedKeys( fresh, kind, catalog( kind ) );
 			const merged = mergeKeys( stored( kind ), selected( kind ), now );
 			if ( ! merged.length ) {
-				notify(
+				abort(
 					__(
 						'Nothing was saved: a library needs at least one codec and one resolution, and the others were removed in the meantime. Reload the page and choose again.',
 						'videooptimizer'
-					),
-					'error'
+					)
 				);
-				setSaving( false );
-				return;
+				return null;
 			}
 			if ( ! sameKeys( merged, now ) ) {
+				// Without stored resolutions the API rejects a list with one the plan does not include.
+				if (
+					kind === 'resolutions' &&
+					! storedKeys( fresh, kind, [] ).length
+				) {
+					const locked = encodings.resolutions.filter(
+						( option ) =>
+							merged.includes( option.key ) &&
+							! optionState( option, fresh, kind ).selectable
+					);
+					if ( locked.length ) {
+						abort(
+							sprintf(
+								/* translators: %s: resolutions, e.g. "1440p, 4K" */
+								__(
+									'Nothing was saved: your plan does not include these resolutions: %s. Untick them and save again.',
+									'videooptimizer'
+								),
+								locked
+									.map( ( option ) =>
+										label( kind, option.key )
+									)
+									.join( ', ' )
+							)
+						);
+						return null;
+					}
+					plan.unlisted = true;
+				}
 				plan.payload[ field ] = joinKeys( merged, catalog( kind ) );
 			}
 			plan.removed.push(
@@ -206,39 +245,35 @@ function Ladder( { library, encodings, onSaved } ) {
 				plan.reencode ||
 				merged.some( ( key ) => ! now.includes( key ) );
 		}
-		ask( plan );
+		return plan;
 	};
 
-	const save = () => {
-		if ( ! listsChanged ) {
-			ask( {
-				library,
-				payload: { encoding_quality: quality },
-				removed: [],
-				reencode: true,
-			} );
-			return;
-		}
-		// Others may have changed the library since the form was loaded.
+	/**
+	 * Reads the library again, others may have changed it, and plans the save from that.
+	 *
+	 * @param {Function} then Called with the plan.
+	 */
+	const replan = ( then ) => {
 		setSaving( true );
 		api.libraries().then(
 			( list ) => {
 				const fresh = list.find( ( l ) => l.id === library.id );
-				if ( fresh ) {
-					prepare( fresh );
+				if ( ! fresh ) {
+					abort(
+						__(
+							'This library no longer exists, so nothing was saved.',
+							'videooptimizer'
+						)
+					);
 					return;
 				}
-				notify(
-					__(
-						'This library no longer exists, so nothing was saved.',
-						'videooptimizer'
-					),
-					'error'
-				);
-				setSaving( false );
+				const plan = buildPlan( fresh );
+				if ( plan ) {
+					then( plan );
+				}
 			},
-			( e ) => {
-				notify(
+			( e ) =>
+				abort(
 					sprintf(
 						/* translators: %s: error message */
 						__(
@@ -246,12 +281,49 @@ function Ladder( { library, encodings, onSaved } ) {
 							'videooptimizer'
 						),
 						e.message
-					),
-					'error'
-				);
-				setSaving( false );
-			}
+					)
+				)
 		);
+	};
+
+	const save = () => {
+		setForceChecked( qualityChanged );
+		if ( listsChanged ) {
+			replan( ask );
+			return;
+		}
+		ask( {
+			library,
+			payload: { encoding_quality: quality },
+			removed: [],
+			unlisted: false,
+			reencode: true,
+		} );
+	};
+
+	/**
+	 * Saves what was confirmed, unless the library changed while the dialog was open so that
+	 * something else would be deleted now.
+	 *
+	 * @param {Object}  plan     Confirmed save.
+	 * @param {boolean} reencode Re-encode the existing videos right away.
+	 */
+	const confirm = ( plan, reencode ) => {
+		if ( ! listsChanged ) {
+			commit( plan, reencode );
+			return;
+		}
+		setPending( null );
+		replan( ( next ) => {
+			if (
+				sameKeys( plan.removed, next.removed ) &&
+				plan.unlisted === next.unlisted
+			) {
+				commit( next, reencode );
+				return;
+			}
+			ask( next );
+		} );
 	};
 
 	const group = ( kind ) => {
@@ -353,7 +425,11 @@ function Ladder( { library, encodings, onSaved } ) {
 					variant="primary"
 					onClick={ save }
 					isBusy={ saving }
-					disabled={ ! changed || saving || ! encodingsLoaded }
+					disabled={
+						! changed ||
+						saving ||
+						( listsChanged && ! encodingsLoaded )
+					}
 				>
 					{ __( 'Save encoding settings', 'videooptimizer' ) }
 				</Button>
@@ -395,13 +471,14 @@ function Ladder( { library, encodings, onSaved } ) {
 			{ pending ? (
 				<SaveModal
 					removed={ pending.removed }
+					unlisted={ pending.unlisted }
 					videos={
 						pending.reencode ? pending.library.video_count || 0 : 0
 					}
 					force={ forceChecked }
 					onForce={ setForceChecked }
 					onCancel={ () => setPending( null ) }
-					onSave={ ( reencode ) => commit( pending, reencode ) }
+					onSave={ ( reencode ) => confirm( pending, reencode ) }
 				/>
 			) : null }
 		</div>
@@ -438,13 +515,22 @@ const reencodeLabel = ( videos, deletes ) => {
  *
  * @param {Object}   props
  * @param {string[]} props.removed  Names of the codecs and resolutions the save removes.
+ * @param {boolean}  props.unlisted Whether a library that used all resolutions gets a list.
  * @param {number}   props.videos   Videos that could be re-encoded, 0 when nothing needs it.
  * @param {boolean}  props.force    Forced re-encode checked.
  * @param {Function} props.onForce  Toggles the forced re-encode.
  * @param {Function} props.onCancel Keeps the form.
  * @param {Function} props.onSave   Saves; true re-encodes too.
  */
-function SaveModal( { removed, videos, force, onForce, onCancel, onSave } ) {
+function SaveModal( {
+	removed,
+	unlisted,
+	videos,
+	force,
+	onForce,
+	onCancel,
+	onSave,
+} ) {
 	const deletes = removed.length > 0;
 	let plain = __( 'Only save', 'videooptimizer' );
 	if ( deletes ) {
@@ -469,6 +555,14 @@ function SaveModal( { removed, videos, force, onForce, onCancel, onSave } ) {
 							'videooptimizer'
 						),
 						removed.join( ', ' )
+					) }
+				</p>
+			) : null }
+			{ unlisted ? (
+				<p>
+					{ __(
+						'This library has used all resolutions so far: every resolution that is not selected is deleted, also ones that are no longer offered.',
+						'videooptimizer'
 					) }
 				</p>
 			) : null }

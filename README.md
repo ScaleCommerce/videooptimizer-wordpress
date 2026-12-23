@@ -34,8 +34,9 @@ product, done. The videos already in your media library can move over with one c
 | Hosting | Your server | Google | **In the EU, by a German company** |
 
 **Compared with an MP4:** a phone on mobile data gets a small version, a large screen a sharp one, and the player switches
-while playing. With the default presentation only the preview image is loaded until a visitor presses play, and video
-traffic does not hit your web server.
+while playing. With the default presentation only the preview image is loaded until a visitor presses play (Video with
+Chapters, Video Detail, Background Hero and replaced media library videos are shown directly and load the player
+or the video without a click), and video traffic does not hit your web server.
 
 **Compared with YouTube:** visitors stay on your site. No ad before your product and no competitor suggested after it.
 [More on the comparison](https://videooptimizer.eu/en/compare/youtube-alternative).

@@ -271,4 +271,129 @@ describe( 'library encoding settings', () => {
 		expect( dialog().textContent ).toContain( '720p' );
 		expect( api.updateLibrary ).not.toHaveBeenCalled();
 	} );
+
+	it( 'keeps an option added while the removal dialog is open', async () => {
+		await open();
+		await click( box( '720p' ) );
+		await save();
+		changedElsewhere( { codec: 'h264', resolutions: '360p,1080p,720p' } );
+		await click( button( 'Save and delete' ) );
+
+		// 1080p was added elsewhere: it is kept, and the removal is unchanged.
+		expect( sent() ).toEqual( [ { resolutions: '360p,1080p' } ] );
+	} );
+
+	it( 'keeps an option added while the re-encode dialog is open', async () => {
+		await open();
+		await click( box( 'H.265' ) );
+		await save();
+		// An addition-only save is replanned too: vp9 added while the dialog is open stays.
+		changedElsewhere( { codec: 'h264,vp9', resolutions: '360p,720p' } );
+		await click( button( 'Save & re-encode 2 videos' ) );
+
+		expect( sent() ).toEqual( [ { codec: 'h264,h265,vp9' } ] );
+	} );
+
+	it( 'names what the dialog did not list when the library changed', async () => {
+		await open( { resolutions: '360p,720p,1080p' } );
+		await click( box( '720p' ) );
+		await click( box( '1080p' ) );
+		changedElsewhere( { resolutions: '360p,720p' } );
+		await save();
+		expect( dialog().textContent ).toContain( 'removes 720p.' );
+
+		changedElsewhere( { resolutions: '360p,720p,1080p' } );
+		await click( button( 'Save and delete' ) );
+
+		expect( api.updateLibrary ).not.toHaveBeenCalled();
+		expect( dialog().textContent ).toContain( 'removes 720p, 1080p.' );
+
+		await click( button( 'Save and delete' ) );
+
+		expect( sent() ).toEqual( [ { resolutions: '360p' } ] );
+	} );
+
+	it.each( [
+		[ 'cannot be read', () => Promise.reject( new Error( 'down' ) ) ],
+		[ 'is gone', () => Promise.resolve( [] ) ],
+	] )(
+		'does not save on confirm when the library %s',
+		async ( name, answer ) => {
+			await open();
+			await click( box( '720p' ) );
+			await save();
+			api.libraries.mockImplementation( answer );
+			await click( button( 'Save and delete' ) );
+
+			expect( api.updateLibrary ).not.toHaveBeenCalled();
+			expect( dialog() ).toBeNull();
+			expect( notify ).toHaveBeenCalledWith(
+				expect.stringContaining( 'nothing was saved' ),
+				'error'
+			);
+		}
+	);
+
+	it( 'names locked resolutions of an unrestricted library instead of sending them', async () => {
+		api.encodings.mockResolvedValue( {
+			...ENCODINGS,
+			resolutions: [
+				...ENCODINGS.resolutions,
+				{
+					key: '2160p',
+					label: '4K',
+					access: 'addon',
+					available: false,
+				},
+			],
+		} );
+		await open( { resolutions: null } );
+		await click( box( '360p' ) );
+		await save();
+
+		expect( api.updateLibrary ).not.toHaveBeenCalled();
+		expect( dialog() ).toBeNull();
+		expect( notify ).toHaveBeenCalledWith(
+			expect.stringContaining( '4K' ),
+			'error'
+		);
+
+		await click( box( '4K' ) );
+		await save();
+		await click( button( 'Save and delete' ) );
+
+		expect( sent() ).toEqual( [ { resolutions: '720p,1080p' } ] );
+	} );
+
+	it( 'warns that narrowing an unrestricted library deletes every other resolution', async () => {
+		await open( { resolutions: null } );
+		await click( box( '360p' ) );
+		await save();
+
+		expect( dialog().textContent ).toContain( 'no longer offered' );
+	} );
+
+	it( 'does not add that warning for a stored list', async () => {
+		await open();
+		await click( box( '360p' ) );
+		await save();
+
+		expect( dialog().textContent ).not.toContain( 'no longer offered' );
+	} );
+
+	it( 'saves a quality change without the catalog', async () => {
+		api.encodings.mockRejectedValue( new Error( 'down' ) );
+		await open();
+		const select = container.querySelector( 'select' );
+		await act( async () => {
+			select.value = 'quality';
+			select.dispatchEvent(
+				new window.Event( 'change', { bubbles: true } )
+			);
+		} );
+		await save();
+		await click( button( 'Only save' ) );
+
+		expect( sent() ).toEqual( [ { encoding_quality: 'quality' } ] );
+	} );
 } );

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T13:00:10+00:00\n"
+"POT-Creation-Date: 2026-12-23T13:06:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: videooptimizer\n"
@@ -854,72 +854,78 @@ msgstr[1] ""
 msgid "Encoding settings saved."
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:188
+#: assets/src/admin/pages/Libraries.js:200
 msgid "Nothing was saved: a library needs at least one codec and one resolution, and the others were removed in the meantime. Reload the page and choose again."
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:232
+#. translators: %s: resolutions, e.g. "1440p, 4K"
+#: assets/src/admin/pages/Libraries.js:222
+#, js-format
+msgid "Nothing was saved: your plan does not include these resolutions: %s. Untick them and save again."
+msgstr ""
+
+#: assets/src/admin/pages/Libraries.js:263
 msgid "This library no longer exists, so nothing was saved."
 msgstr ""
 
 #. translators: %s: error message
-#: assets/src/admin/pages/Libraries.js:244
+#: assets/src/admin/pages/Libraries.js:279
 #, js-format
 msgid "The library could not be loaded, so nothing was saved: %s"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:271
+#: assets/src/admin/pages/Libraries.js:343
 msgid "Codecs"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:272
+#: assets/src/admin/pages/Libraries.js:344
 msgid "Resolutions"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:296
+#: assets/src/admin/pages/Libraries.js:368
 msgid "A paid add-on that your organization has not unlocked yet. Unlock it in VideoOptimizer to use it."
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:301
+#: assets/src/admin/pages/Libraries.js:373
 msgid "Add-on not unlocked"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:309
+#: assets/src/admin/pages/Libraries.js:381
 msgid "Add-on"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:323
+#: assets/src/admin/pages/Libraries.js:395
 msgid "This library is delivery-only (managed outside VideoOptimizer media) — encoding settings are read-only and uploads go to other libraries."
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:332
-#: assets/src/admin/pages/Libraries.js:585
+#: assets/src/admin/pages/Libraries.js:404
+#: assets/src/admin/pages/Libraries.js:679
 msgid "Encoding quality"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:345
+#: assets/src/admin/pages/Libraries.js:417
 msgid "Removed codecs and resolutions are deleted from all videos of the library as soon as you save. New ones apply to new uploads; existing videos get them when you re-encode."
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:358
+#: assets/src/admin/pages/Libraries.js:434
 msgid "Save encoding settings"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:366
+#: assets/src/admin/pages/Libraries.js:442
 msgid "New uploads use the new settings. Re-encode the existing videos of this library too?"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:372
-#: assets/src/admin/pages/Libraries.js:491
+#: assets/src/admin/pages/Libraries.js:448
+#: assets/src/admin/pages/Libraries.js:585
 msgid "Re-encode all qualities (forced, 5 per hour)"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:391
+#: assets/src/admin/pages/Libraries.js:467
 msgid "Re-encode now"
 msgstr ""
 
 #. translators: %d: number of videos
-#: assets/src/admin/pages/Libraries.js:415
+#: assets/src/admin/pages/Libraries.js:492
 #, js-format
 msgid "Save, delete & re-encode %d video"
 msgid_plural "Save, delete & re-encode %d videos"
@@ -927,95 +933,99 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of videos
-#: assets/src/admin/pages/Libraries.js:426
+#: assets/src/admin/pages/Libraries.js:503
 #, js-format
 msgid "Save & re-encode %d video"
 msgid_plural "Save & re-encode %d videos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/src/admin/pages/Libraries.js:449
+#: assets/src/admin/pages/Libraries.js:535
 msgid "Only save"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:451
+#: assets/src/admin/pages/Libraries.js:537
 msgid "Save and delete"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:458
+#: assets/src/admin/pages/Libraries.js:544
 msgid "Delete renditions?"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:459
+#: assets/src/admin/pages/Libraries.js:545
 msgid "Re-encode existing videos?"
 msgstr ""
 
 #. translators: %s: codecs and resolutions, e.g. "H.265, 1080p"
-#: assets/src/admin/pages/Libraries.js:467
+#: assets/src/admin/pages/Libraries.js:553
 #, js-format
 msgid "Saving removes %s. The files of these are deleted from all videos of this library at once, including videos already in use. They only come back when you select them again and re-encode the videos."
 msgstr ""
 
+#: assets/src/admin/pages/Libraries.js:563
+msgid "This library has used all resolutions so far: every resolution that is not selected is deleted, also ones that are no longer offered."
+msgstr ""
+
 #. translators: %d: number of videos
-#: assets/src/admin/pages/Libraries.js:480
+#: assets/src/admin/pages/Libraries.js:574
 #, js-format
 msgid "Added codecs and resolutions and a changed quality apply to new uploads right away. %d existing video of this library only gets them when it is re-encoded. This runs in the background and can take a while."
 msgid_plural "Added codecs and resolutions and a changed quality apply to new uploads right away. The %d existing videos of this library only get them when they are re-encoded. This runs in the background and can take a while, depending on the number and length of the videos."
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/src/admin/pages/Libraries.js:495
+#: assets/src/admin/pages/Libraries.js:589
 msgid "Needed after changing the encoding quality: without it, already finished renditions are kept."
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:506
-#: assets/src/admin/pages/Libraries.js:593
+#: assets/src/admin/pages/Libraries.js:600
+#: assets/src/admin/pages/Libraries.js:687
 #: assets/src/components/ui.js:155
 #: assets/src/components/VideoBrowser.js:506
 msgid "Cancel"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:557
+#: assets/src/admin/pages/Libraries.js:651
 msgid "Edit library"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:558
-#: assets/src/admin/pages/Libraries.js:676
+#: assets/src/admin/pages/Libraries.js:652
+#: assets/src/admin/pages/Libraries.js:770
 msgid "New library"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:571
+#: assets/src/admin/pages/Libraries.js:665
 msgid "Name"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:577
+#: assets/src/admin/pages/Libraries.js:671
 msgid "Description"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:602
+#: assets/src/admin/pages/Libraries.js:696
 msgid "Creating…"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:607
+#: assets/src/admin/pages/Libraries.js:701
 #: assets/src/admin/pages/Settings.js:354
 #: assets/src/admin/pages/VideoDetail.js:472
 msgid "Save"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:608
+#: assets/src/admin/pages/Libraries.js:702
 msgid "Create library"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:654
+#: assets/src/admin/pages/Libraries.js:748
 msgid "Library deleted."
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:670
+#: assets/src/admin/pages/Libraries.js:764
 msgid "Libraries group your videos and define how they are encoded (codecs and resolutions). New uploads go to the default library from the settings."
 msgstr ""
 
 #. translators: %d: number of videos
-#: assets/src/admin/pages/Libraries.js:699
+#: assets/src/admin/pages/Libraries.js:793
 #: assets/src/admin/pages/Settings.js:385
 #: assets/src/admin/pages/SubtitleLanguages.js:95
 #, js-format
@@ -1024,39 +1034,39 @@ msgid_plural "%d videos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/src/admin/pages/Libraries.js:724
+#: assets/src/admin/pages/Libraries.js:818
 msgid "Encoding settings"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:730
+#: assets/src/admin/pages/Libraries.js:824
 msgid "Rename"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:739
+#: assets/src/admin/pages/Libraries.js:833
 msgid "Show videos"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:746
+#: assets/src/admin/pages/Libraries.js:840
 #: assets/src/admin/pages/VideoSubtitles.js:182
 msgid "Delete"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:773
+#: assets/src/admin/pages/Libraries.js:867
 msgid "Library saved."
 msgstr ""
 
 #. translators: %s: library name
-#: assets/src/admin/pages/Libraries.js:783
+#: assets/src/admin/pages/Libraries.js:877
 #, js-format
 msgid "Delete \"%s\"?"
 msgstr ""
 
-#: assets/src/admin/pages/Libraries.js:789
+#: assets/src/admin/pages/Libraries.js:883
 msgid "Delete library and all its videos"
 msgstr ""
 
 #. translators: %d: number of videos
-#: assets/src/admin/pages/Libraries.js:800
+#: assets/src/admin/pages/Libraries.js:894
 #, js-format
 msgid "The %d video of this library is deleted permanently and disappears from every page that embeds it."
 msgid_plural "All %d videos of this library are deleted permanently and disappear from every page that embeds them."

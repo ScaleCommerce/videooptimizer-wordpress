@@ -35,6 +35,12 @@ Network).
 
 ## Before a visitor presses play
 
+The *Default presentation* setting is "Poster, plays in place". Some elements do not follow it and are **shown directly
+by default**, so the hosted player iframe or the video stream loads without a click: **Video with Chapters**, **Video
+Detail**, **Background Hero** (always a native video that starts on its own), media library videos delivered in place
+of a `core/video`, `[video]` or Elementor video, and WooCommerce's own gallery videos. For Video Detail you can choose a
+poster presentation on the element; Video with Chapters and Background Hero are always shown directly.
+
 - **Poster, plays in place / in a lightbox:** the preview image is loaded from VideoOptimizer. No player iframe and no
   video is requested until the click.
 - **Shown directly, hosted player:** the player iframe loads when it scrolls into view (immediately with "priority" or

@@ -36,7 +36,7 @@ Video shows what a photo cannot: how something moves, sounds, fits and works. Bu
 * **Safe deletion**: when you delete a linked media file, the plugin asks whether to delete the video in VideoOptimizer too and shows where it is still used.
 * **Search engines**: schema.org `VideoObject` data.
 * **Privacy and security**: two players, the hosted VideoOptimizer player (default) or a native HTML5 player that stores nothing in the browser. The API token is stored encrypted and never reaches the browser. [Privacy details](https://github.com/ScaleCommerce/videooptimizer-wordpress/blob/main/docs/privacy.md)
-* **Light on your pages**: player scripts load only on pages with a video; with the default presentation only the preview image is loaded until a visitor presses play.
+* **Light on your pages**: player scripts load only on pages with a video; with the default presentation only the preview image is loaded until a visitor presses play. Video with Chapters, Video Detail, Background Hero and replaced media library videos are shown directly and load the player or the video without a click.
 
 [Documentation](https://github.com/ScaleCommerce/videooptimizer-wordpress#documentation)
 

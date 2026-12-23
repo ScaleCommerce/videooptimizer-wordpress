@@ -5,12 +5,14 @@ All notable changes to this package. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Changed
-- Library encoding settings: removing a codec or resolution asks first, naming it and saying that its files are deleted from all videos of the library; a re-encode is only offered for added options and a changed quality ([#47](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/47)).
+- Library encoding settings: removing a codec or resolution asks first, naming it and saying that its files are deleted from all videos of the library, and asks again if the library changed meanwhile; a re-encode is only offered for added options and a changed quality ([#47](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/47)).
 - README rewritten, reference documentation moved to [docs/](https://github.com/ScaleCommerce/videooptimizer-wordpress/tree/main/docs), new plugin description ([#48](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/48)).
 
 ### Fixed
 - Library encoding settings: codecs and resolutions are each only sent when changed, and the stored library is read again first, so an option added elsewhere since the page was opened is no longer removed ([#47](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/47)).
 - Library encoding settings: stored options that the catalog does not list are no longer dropped on save, and a library that uses all resolutions no longer shows none as selected ([#47](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/47)).
+- Library encoding settings: narrowing a library that uses all resolutions while a resolution the plan does not include is still selected is stopped with a message instead of an API error, and a quality change can be saved when the codec catalog did not load ([#47](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/47)).
+- Deleting the plugin also removes the pending delete offers stored per user ([#47](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/47)).
 - An empty codec or resolution list is rejected by the REST proxy also when it consists of separators only or is not a string ([#47](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/47)).
 
 ## [2.4.3] - 2026-12-11
