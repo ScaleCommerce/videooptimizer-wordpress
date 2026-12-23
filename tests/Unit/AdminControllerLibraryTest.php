@@ -31,6 +31,13 @@ final class AdminControllerLibraryTest extends TestCase {
 	 */
 	public array $calls = array();
 
+	/**
+	 * Payload of the last library update.
+	 *
+	 * @var array<string, mixed>
+	 */
+	public array $payload = array();
+
 	private function controller( bool $list_fails = false ): AdminController {
 		$test  = $this;
 		$noctr = static fn ( string $class ) => ( new \ReflectionClass( $class ) )->newInstanceWithoutConstructor();
@@ -55,6 +62,7 @@ final class AdminControllerLibraryTest extends TestCase {
 			}
 			public function update_library( string $id, array $payload ): array {
 				$this->test->log( 'update' );
+				$this->test->payload = $payload;
 				return array( 'id' => $id );
 			}
 		};
@@ -112,6 +120,24 @@ final class AdminControllerLibraryTest extends TestCase {
 		$this->forgotten = array();
 		$this->call( $this->controller(), 'update_library', array( 'name' => 'Renamed' ) );
 		$this->assertSame( array(), $this->forgotten );
+	}
+
+	public function test_rename_sends_no_ladder(): void {
+		$this->call( $this->controller(), 'update_library', array( 'name' => 'Renamed', 'codec' => null ) );
+
+		$this->assertSame( array( 'name' => 'Renamed' ), $this->payload );
+	}
+
+	public function test_an_empty_ladder_is_never_forwarded(): void {
+		foreach ( array( 'codec', 'resolutions' ) as $field ) {
+			foreach ( array( '', ' ', ',', ' , ', array(), array( '720p' ), 0, false ) as $value ) {
+				$result = $this->call( $this->controller(), 'update_library', array( $field => $value ) );
+
+				$this->assertInstanceOf( \WP_Error::class, $result, $field . ' ' . var_export( $value, true ) );
+				$this->assertSame( 400, $result->get_error_data()['status'] );
+			}
+		}
+		$this->assertSame( array(), $this->calls );
 	}
 
 	public function test_listing_failure_does_not_break_the_action(): void {

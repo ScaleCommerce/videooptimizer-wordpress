@@ -23,11 +23,6 @@ msgstr "VideoOptimizer"
 msgid "https://videooptimizer.eu"
 msgstr "https://videooptimizer.eu"
 
-#. Description of the plugin
-#: videooptimizer.php
-msgid "Fast, adaptive video from the VideoOptimizer CDN for WordPress and WooCommerce — Gutenberg blocks, shortcode, Elementor widget, media library integration and product videos."
-msgstr "Schnelle, adaptive Videos aus dem VideoOptimizer-CDN für WordPress und WooCommerce – Gutenberg-Blöcke, Shortcode, Elementor-Widget, Mediathek-Integration und Produktvideos."
-
 #. Author of the plugin
 #: videooptimizer.php
 msgid "ScaleCommerce GmbH"
@@ -478,41 +473,41 @@ msgstr "Das sieht nicht nach einem VideoOptimizer-API-Token (vp_…) aus."
 msgid "Please enter a name."
 msgstr "Bitte gib einen Namen ein."
 
-#: src/Rest/AdminController.php:681
+#: src/Rest/AdminController.php:683
 msgid "Please enter a public https:// URL."
 msgstr "Bitte gib eine öffentliche https://-URL ein."
 
-#: src/Rest/AdminController.php:709
-#: src/Rest/AdminController.php:735
+#: src/Rest/AdminController.php:711
+#: src/Rest/AdminController.php:737
 msgid "Invalid upload request."
 msgstr "Ungültige Upload-Anfrage."
 
-#: src/Rest/AdminController.php:982
+#: src/Rest/AdminController.php:984
 msgid "Invalid frame."
 msgstr "Ungültiges Standbild."
 
-#: src/Rest/AdminController.php:1000
+#: src/Rest/AdminController.php:1002
 #: assets/src/components/uploader.js:194
 msgid "Please choose a JPEG, PNG or WebP image."
 msgstr "Bitte wähle ein JPEG-, PNG- oder WebP-Bild."
 
-#: src/Rest/AdminController.php:1030
+#: src/Rest/AdminController.php:1032
 msgid "Invalid poster source."
 msgstr "Ungültige Poster-Quelle."
 
-#: src/Rest/AdminController.php:1089
+#: src/Rest/AdminController.php:1091
 msgid "This video is no longer waiting for a decision."
 msgstr "Für dieses Video steht keine Entscheidung mehr aus."
 
-#: src/Rest/AdminController.php:1092
+#: src/Rest/AdminController.php:1094
 msgid "You are not allowed to delete videos in VideoOptimizer."
 msgstr "Du darfst keine Videos in VideoOptimizer löschen."
 
-#: src/Rest/AdminController.php:1124
+#: src/Rest/AdminController.php:1126
 msgid "Invalid video id."
 msgstr "Ungültige Video-ID."
 
-#: src/Rest/AdminController.php:1155
+#: src/Rest/AdminController.php:1157
 msgid "This site is not publicly reachable, so the file is uploaded from your browser instead."
 msgstr "Diese Website ist nicht öffentlich erreichbar, daher wird die Datei stattdessen aus deinem Browser hochgeladen."
 
@@ -544,131 +539,131 @@ msgid "Open VideoOptimizer app"
 msgstr "VideoOptimizer-App öffnen"
 
 #. translators: %d: number of videos
-#: assets/src/admin/pages/Libraries.js:92
+#: assets/src/admin/pages/Libraries.js:96
 #, js-format
 msgid "Encoding settings saved — %d video is being re-encoded in the background."
 msgid_plural "Encoding settings saved — %d videos are being re-encoded in the background."
 msgstr[0] "Encoding-Einstellungen gespeichert – %d Video wird im Hintergrund neu encodiert."
 msgstr[1] "Encoding-Einstellungen gespeichert – %d Videos werden im Hintergrund neu encodiert."
 
-#: assets/src/admin/pages/Libraries.js:131
+#: assets/src/admin/pages/Libraries.js:140
 msgid "Encoding settings saved."
 msgstr "Encoding-Einstellungen gespeichert."
 
-#: assets/src/admin/pages/Libraries.js:143
+#: assets/src/admin/pages/Libraries.js:271
 msgid "Codecs"
 msgstr "Codecs"
 
-#: assets/src/admin/pages/Libraries.js:144
+#: assets/src/admin/pages/Libraries.js:272
 msgid "Resolutions"
 msgstr "Auflösungen"
 
-#: assets/src/admin/pages/Libraries.js:179
+#: assets/src/admin/pages/Libraries.js:309
 msgid "Add-on"
 msgstr "Add-on"
 
-#: assets/src/admin/pages/Libraries.js:192
+#: assets/src/admin/pages/Libraries.js:323
 msgid "This library is delivery-only (managed outside VideoOptimizer media) — encoding settings are read-only and uploads go to other libraries."
 msgstr "Diese Bibliothek dient nur der Auslieferung (außerhalb der VideoOptimizer-Medienverwaltung) – die Encoding-Einstellungen sind schreibgeschützt, Uploads gehen in andere Bibliotheken."
 
-#: assets/src/admin/pages/Libraries.js:229
+#: assets/src/admin/pages/Libraries.js:358
 msgid "Save encoding settings"
 msgstr "Encoding-Einstellungen speichern"
 
-#: assets/src/admin/pages/Libraries.js:237
+#: assets/src/admin/pages/Libraries.js:366
 msgid "New uploads use the new settings. Re-encode the existing videos of this library too?"
 msgstr "Neue Uploads verwenden die neuen Einstellungen. Sollen die vorhandenen Videos dieser Bibliothek auch neu encodiert werden?"
 
-#: assets/src/admin/pages/Libraries.js:262
+#: assets/src/admin/pages/Libraries.js:391
 msgid "Re-encode now"
 msgstr "Jetzt neu encodieren"
 
-#: assets/src/admin/pages/Libraries.js:268
+#: assets/src/admin/pages/Libraries.js:459
 msgid "Re-encode existing videos?"
 msgstr "Vorhandene Videos neu encodieren?"
 
-#: assets/src/admin/pages/Libraries.js:304
-#: assets/src/admin/pages/Libraries.js:398
+#: assets/src/admin/pages/Libraries.js:506
+#: assets/src/admin/pages/Libraries.js:593
 #: assets/src/components/ui.js:155
 #: assets/src/components/VideoBrowser.js:506
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: assets/src/admin/pages/Libraries.js:310
+#: assets/src/admin/pages/Libraries.js:449
 msgid "Only save"
 msgstr "Nur speichern"
 
 #. translators: %d: number of videos
-#: assets/src/admin/pages/Libraries.js:318
+#: assets/src/admin/pages/Libraries.js:426
 #, js-format
 msgid "Save & re-encode %d video"
 msgid_plural "Save & re-encode %d videos"
 msgstr[0] "Speichern & %d Video neu encodieren"
 msgstr[1] "Speichern & %d Videos neu encodieren"
 
-#: assets/src/admin/pages/Libraries.js:362
+#: assets/src/admin/pages/Libraries.js:557
 msgid "Edit library"
 msgstr "Bibliothek bearbeiten"
 
-#: assets/src/admin/pages/Libraries.js:363
-#: assets/src/admin/pages/Libraries.js:481
+#: assets/src/admin/pages/Libraries.js:558
+#: assets/src/admin/pages/Libraries.js:676
 msgid "New library"
 msgstr "Neue Bibliothek"
 
-#: assets/src/admin/pages/Libraries.js:376
+#: assets/src/admin/pages/Libraries.js:571
 msgid "Name"
 msgstr "Name"
 
-#: assets/src/admin/pages/Libraries.js:382
+#: assets/src/admin/pages/Libraries.js:577
 msgid "Description"
 msgstr "Beschreibung"
 
-#: assets/src/admin/pages/Libraries.js:412
+#: assets/src/admin/pages/Libraries.js:607
 #: assets/src/admin/pages/Settings.js:354
 #: assets/src/admin/pages/VideoDetail.js:472
 msgid "Save"
 msgstr "Speichern"
 
-#: assets/src/admin/pages/Libraries.js:413
+#: assets/src/admin/pages/Libraries.js:608
 msgid "Create library"
 msgstr "Bibliothek anlegen"
 
-#: assets/src/admin/pages/Libraries.js:459
+#: assets/src/admin/pages/Libraries.js:654
 msgid "Library deleted."
 msgstr "Bibliothek gelöscht."
 
-#: assets/src/admin/pages/Libraries.js:475
+#: assets/src/admin/pages/Libraries.js:670
 msgid "Libraries group your videos and define how they are encoded (codecs and resolutions). New uploads go to the default library from the settings."
 msgstr "Bibliotheken gruppieren deine Videos und legen fest, wie sie encodiert werden (Codecs und Auflösungen). Neue Uploads landen in der Standard-Bibliothek aus den Einstellungen."
 
-#: assets/src/admin/pages/Libraries.js:529
+#: assets/src/admin/pages/Libraries.js:724
 msgid "Encoding settings"
 msgstr "Encoding-Einstellungen"
 
-#: assets/src/admin/pages/Libraries.js:535
+#: assets/src/admin/pages/Libraries.js:730
 msgid "Rename"
 msgstr "Umbenennen"
 
-#: assets/src/admin/pages/Libraries.js:544
+#: assets/src/admin/pages/Libraries.js:739
 msgid "Show videos"
 msgstr "Videos anzeigen"
 
-#: assets/src/admin/pages/Libraries.js:551
+#: assets/src/admin/pages/Libraries.js:746
 #: assets/src/admin/pages/VideoSubtitles.js:182
 msgid "Delete"
 msgstr "Löschen"
 
-#: assets/src/admin/pages/Libraries.js:578
+#: assets/src/admin/pages/Libraries.js:773
 msgid "Library saved."
 msgstr "Bibliothek gespeichert."
 
 #. translators: %s: library name
-#: assets/src/admin/pages/Libraries.js:588
+#: assets/src/admin/pages/Libraries.js:783
 #, js-format
 msgid "Delete \"%s\"?"
 msgstr "„%s“ löschen?"
 
-#: assets/src/admin/pages/Libraries.js:594
+#: assets/src/admin/pages/Libraries.js:789
 msgid "Delete library and all its videos"
 msgstr "Bibliothek samt aller Videos löschen"
 
@@ -1700,16 +1695,16 @@ msgstr "einbetten"
 msgid "The encoding quality must be \"performance\" or \"quality\"."
 msgstr "Die Encoding-Qualität muss „performance“ oder „quality“ sein."
 
-#: assets/src/admin/pages/Libraries.js:37
+#: assets/src/admin/pages/Libraries.js:39
 msgid "Performance (smaller files)"
 msgstr "Performance (kleinere Dateien)"
 
-#: assets/src/admin/pages/Libraries.js:41
+#: assets/src/admin/pages/Libraries.js:43
 msgid "Quality (higher bitrate)"
 msgstr "Qualität (höhere Bitrate)"
 
-#: assets/src/admin/pages/Libraries.js:201
-#: assets/src/admin/pages/Libraries.js:390
+#: assets/src/admin/pages/Libraries.js:332
+#: assets/src/admin/pages/Libraries.js:585
 msgid "Encoding quality"
 msgstr "Encoding-Qualität"
 
@@ -1721,32 +1716,24 @@ msgstr "Link zur Videodatei selbst, nicht zu einer Videoseite wie YouTube."
 msgid "The re-encode limit has been reached (5 per hour). Please try again later."
 msgstr "Das Limit für erneutes Encodieren ist erreicht (5 pro Stunde). Bitte versuche es später erneut."
 
-#: src/Rest/AdminController.php:481
+#: src/Rest/AdminController.php:483
 msgid "Please keep at least one codec and one resolution."
 msgstr "Bitte behalte mindestens einen Codec und eine Auflösung bei."
 
-#: assets/src/admin/pages/Libraries.js:243
-#: assets/src/admin/pages/Libraries.js:288
+#: assets/src/admin/pages/Libraries.js:372
+#: assets/src/admin/pages/Libraries.js:491
 msgid "Re-encode all qualities (forced, 5 per hour)"
 msgstr "Alle Qualitäten neu encodieren (erzwungen, 5 pro Stunde)"
 
-#. translators: %d: number of videos
-#: assets/src/admin/pages/Libraries.js:277
-#, js-format
-msgid "The new settings apply to new uploads right away. %d existing video of this library only gets them when it is re-encoded. This runs in the background and can take a while."
-msgid_plural "The new settings apply to new uploads right away. The %d existing videos of this library only get them when they are re-encoded. This runs in the background and can take a while, depending on the number and length of the videos."
-msgstr[0] "Die neuen Einstellungen gelten sofort für neue Uploads. Das %d vorhandene Video dieser Bibliothek übernimmt sie erst, wenn es neu encodiert wird. Das läuft im Hintergrund und kann etwas dauern."
-msgstr[1] "Die neuen Einstellungen gelten sofort für neue Uploads. Die %d vorhandenen Videos dieser Bibliothek übernehmen sie erst, wenn sie neu encodiert werden. Das läuft im Hintergrund und kann je nach Anzahl und Länge der Videos etwas dauern."
-
-#: assets/src/admin/pages/Libraries.js:292
+#: assets/src/admin/pages/Libraries.js:495
 msgid "Needed after changing the encoding quality: without it, already finished renditions are kept."
 msgstr "Nach einer Änderung der Encoding-Qualität nötig: Ohne diese Option bleiben bereits fertige Renditions erhalten."
 
-#: assets/src/admin/pages/Libraries.js:166
+#: assets/src/admin/pages/Libraries.js:296
 msgid "A paid add-on that your organization has not unlocked yet. Unlock it in VideoOptimizer to use it."
 msgstr "Ein kostenpflichtiges Add-on, das deine Organisation noch nicht freigeschaltet hat. Schalte es in VideoOptimizer frei, um es zu nutzen."
 
-#: assets/src/admin/pages/Libraries.js:171
+#: assets/src/admin/pages/Libraries.js:301
 msgid "Add-on not unlocked"
 msgstr "Add-on nicht freigeschaltet"
 
@@ -1780,7 +1767,7 @@ msgstr "Ein Metadaten-Wert hat höchstens 64 Zeichen."
 msgid "A video can have at most 10 metadata keys."
 msgstr "Ein Video kann höchstens 10 Metadaten-Schlüssel haben."
 
-#: src/Rest/AdminController.php:611
+#: src/Rest/AdminController.php:613
 msgid "Filter by at most 5 metadata keys."
 msgstr "Filtere nach höchstens 5 Metadaten-Schlüsseln."
 
@@ -1869,14 +1856,14 @@ msgstr "Bitte gib einen gültigen Sprachcode wie de oder en-US ein."
 msgid "The kind must be \"subtitles\" or \"captions\"."
 msgstr "Die Art muss „subtitles“ oder „captions“ sein."
 
-#: src/Rest/AdminController.php:887
-#: src/Rest/AdminController.php:891
-#: src/Rest/AdminController.php:906
+#: src/Rest/AdminController.php:889
+#: src/Rest/AdminController.php:893
+#: src/Rest/AdminController.php:908
 #: assets/src/components/subtitles.js:16
 msgid "Please choose a .vtt or .srt file (up to 2 MB)."
 msgstr "Bitte wähle eine .vtt- oder .srt-Datei (bis 2 MB)."
 
-#: src/Rest/AdminController.php:894
+#: src/Rest/AdminController.php:896
 #: assets/src/components/subtitles.js:22
 msgid "The subtitle file is larger than 2 MB."
 msgstr "Die Untertiteldatei ist größer als 2 MB."
@@ -1899,7 +1886,7 @@ msgid "Subtitles can only be uploaded in these languages. The label is what view
 msgstr "Untertitel können nur in diesen Sprachen hochgeladen werden. Die Bezeichnung sehen Zuschauer im Player-Menü."
 
 #. translators: %d: number of videos
-#: assets/src/admin/pages/Libraries.js:504
+#: assets/src/admin/pages/Libraries.js:699
 #: assets/src/admin/pages/Settings.js:385
 #: assets/src/admin/pages/SubtitleLanguages.js:95
 #, js-format
@@ -2042,11 +2029,11 @@ msgstr "Untertitel löschen"
 msgid "The %s subtitle is removed from the video and the CDN."
 msgstr "Der Untertitel „%s“ wird vom Video und vom CDN entfernt."
 
-#: src/Rest/AdminController.php:559
+#: src/Rest/AdminController.php:561
 msgid "Dates must look like 2026-11-27."
 msgstr "Datumsangaben müssen wie 2026-11-27 aussehen."
 
-#: src/Rest/AdminController.php:566
+#: src/Rest/AdminController.php:568
 msgid "Invalid library or video id."
 msgstr "Ungültige Bibliotheks- oder Video-ID."
 
@@ -2086,7 +2073,7 @@ msgstr[1] "Gesparte Bandbreite, letzte %d Tage"
 msgid "Finishing upload…"
 msgstr "Upload wird abgeschlossen…"
 
-#: assets/src/admin/pages/Libraries.js:407
+#: assets/src/admin/pages/Libraries.js:602
 msgid "Creating…"
 msgstr "Wird angelegt…"
 
@@ -2255,11 +2242,11 @@ msgstr "Dieses Video wurde nicht gefunden."
 msgid "Scene %d"
 msgstr "Szene %d"
 
-#: src/Rest/AdminController.php:515
+#: src/Rest/AdminController.php:517
 msgid "The \"force\" option must be true or false."
 msgstr "Die Option „force“ muss true oder false sein."
 
-#: assets/src/admin/pages/Libraries.js:46
+#: assets/src/admin/pages/Libraries.js:48
 msgid "Quality uses a higher bitrate: roughly 2.5–3× the file size and CDN traffic of Performance. A changed quality only affects new uploads. Existing videos keep their old quality until you re-encode the library with \"Re-encode all qualities\"."
 msgstr "Qualität nutzt eine höhere Bitrate: etwa das 2,5- bis 3-Fache an Dateigröße und CDN-Traffic von Performance. Eine geänderte Qualität gilt nur für neue Uploads. Bestehende Videos behalten ihre alte Qualität, bis du die Bibliothek mit „Alle Qualitäten neu encodieren“ neu encodierst."
 
@@ -2460,7 +2447,7 @@ msgid "The last index build failed: %s Detail pages fall back to one API call pe
 msgstr "Der letzte Aufbau des Index ist fehlgeschlagen: %s Detailseiten fragen dann die API pro unbekanntem Video einzeln ab."
 
 #. translators: %d: number of videos
-#: assets/src/admin/pages/Libraries.js:605
+#: assets/src/admin/pages/Libraries.js:800
 #, js-format
 msgid "The %d video of this library is deleted permanently and disappears from every page that embeds it."
 msgid_plural "All %d videos of this library are deleted permanently and disappear from every page that embeds them."
@@ -2579,3 +2566,56 @@ msgstr "Standbild %d als Poster verwenden (konnte nicht geladen werden)"
 #, js-format
 msgid "Change preview image: %s"
 msgstr "Vorschaubild ändern: %s"
+
+#: assets/src/admin/pages/Libraries.js:188
+msgid "Nothing was saved: a library needs at least one codec and one resolution, and the others were removed in the meantime. Reload the page and choose again."
+msgstr "Nichts wurde gespeichert: Eine Bibliothek braucht mindestens einen Codec und eine Auflösung, und die übrigen wurden inzwischen entfernt. Lade die Seite neu und wähle erneut."
+
+#: assets/src/admin/pages/Libraries.js:232
+msgid "This library no longer exists, so nothing was saved."
+msgstr "Diese Bibliothek gibt es nicht mehr, deshalb wurde nichts gespeichert."
+
+#. translators: %s: error message
+#: assets/src/admin/pages/Libraries.js:244
+#, js-format
+msgid "The library could not be loaded, so nothing was saved: %s"
+msgstr "Die Bibliothek konnte nicht geladen werden, deshalb wurde nichts gespeichert: %s"
+
+#: assets/src/admin/pages/Libraries.js:345
+msgid "Removed codecs and resolutions are deleted from all videos of the library as soon as you save. New ones apply to new uploads; existing videos get them when you re-encode."
+msgstr "Entfernte Codecs und Auflösungen werden beim Speichern aus allen Videos der Bibliothek gelöscht. Neue gelten für neue Uploads; vorhandene Videos bekommen sie, wenn du sie neu encodierst."
+
+#. translators: %d: number of videos
+#: assets/src/admin/pages/Libraries.js:415
+#, js-format
+msgid "Save, delete & re-encode %d video"
+msgid_plural "Save, delete & re-encode %d videos"
+msgstr[0] "Speichern, löschen & %d Video neu encodieren"
+msgstr[1] "Speichern, löschen & %d Videos neu encodieren"
+
+#: assets/src/admin/pages/Libraries.js:451
+msgid "Save and delete"
+msgstr "Speichern und löschen"
+
+#: assets/src/admin/pages/Libraries.js:458
+msgid "Delete renditions?"
+msgstr "Renditions löschen?"
+
+#. translators: %s: codecs and resolutions, e.g. "H.265, 1080p"
+#: assets/src/admin/pages/Libraries.js:467
+#, js-format
+msgid "Saving removes %s. The files of these are deleted from all videos of this library at once, including videos already in use. They only come back when you select them again and re-encode the videos."
+msgstr "Beim Speichern wird Folgendes entfernt: %s. Die zugehörigen Dateien werden sofort aus allen Videos dieser Bibliothek gelöscht, auch aus Videos, die bereits verwendet werden. Sie kommen erst zurück, wenn du die Auswahl wieder aktivierst und die Videos neu encodierst."
+
+#. translators: %d: number of videos
+#: assets/src/admin/pages/Libraries.js:480
+#, js-format
+msgid "Added codecs and resolutions and a changed quality apply to new uploads right away. %d existing video of this library only gets them when it is re-encoded. This runs in the background and can take a while."
+msgid_plural "Added codecs and resolutions and a changed quality apply to new uploads right away. The %d existing videos of this library only get them when they are re-encoded. This runs in the background and can take a while, depending on the number and length of the videos."
+msgstr[0] "Hinzugefügte Codecs und Auflösungen und eine geänderte Qualität gelten sofort für neue Uploads. %d vorhandenes Video dieser Bibliothek bekommt sie erst, wenn es neu encodiert wird. Das läuft im Hintergrund und kann eine Weile dauern."
+msgstr[1] "Hinzugefügte Codecs und Auflösungen und eine geänderte Qualität gelten sofort für neue Uploads. Die %d vorhandenen Videos dieser Bibliothek bekommen sie erst, wenn sie neu encodiert werden. Das läuft im Hintergrund und kann je nach Anzahl und Länge der Videos eine Weile dauern."
+
+#. Description of the plugin
+#: videooptimizer.php
+msgid "Fast, adaptive video that sets no cookies: managed in WordPress, delivered via CDN. Blocks, Elementor, media library and WooCommerce product videos."
+msgstr "Schnelles, adaptives Video ohne Cookies: verwaltet in WordPress, ausgeliefert über ein CDN. Blöcke, Elementor, Mediathek und WooCommerce-Produktvideos."

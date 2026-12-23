@@ -14,17 +14,19 @@ import {
 } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
 import { api, formatBytes } from '../../components/api';
-import { optionState } from '../../components/ladder';
+import {
+	joinKeys,
+	mergeKeys,
+	optionState,
+	sameKeys,
+	storedKeys,
+} from '../../components/ladder';
 import { resetLibraries } from '../../components/VideoBrowser';
 import { useGuardedAction } from '../../components/busy';
 import { ConfirmModal } from '../../components/ui';
 import { useNotify } from '../notices';
 
-const csv = ( value ) =>
-	String( value || '' )
-		.split( ',' )
-		.map( ( s ) => s.trim() )
-		.filter( Boolean );
+const KINDS = { codecs: 'codec', resolutions: 'resolutions' };
 
 /**
  * Encoding quality options (API field `encoding_quality`).
@@ -49,36 +51,38 @@ const QUALITY_HELP = () =>
 	);
 
 function Ladder( { library, encodings, onSaved } ) {
-	const [ codecs, setCodecs ] = useState( csv( library.codec ) );
-	const [ resolutions, setResolutions ] = useState(
-		csv( library.resolutions )
-	);
+	// The library as the form was loaded with: changes are what differs from it.
+	const [ loaded, setLoaded ] = useState( library );
+	// Selected keys per group; null while the user has not touched it.
+	const [ picks, setPicks ] = useState( { codecs: null, resolutions: null } );
 	const [ saving, setSaving ] = useState( false );
-	const storedQuality = library.encoding_quality || 'performance';
+	const storedQuality = loaded.encoding_quality || 'performance';
 	const [ quality, setQuality ] = useState( storedQuality );
-	const [ ladderChanged, setLadderChanged ] = useState( false );
 	const [ forceChecked, setForceChecked ] = useState( false );
 	const [ offerReprocess, setOfferReprocess ] = useState( false );
 	const [ offerForce, setOfferForce ] = useState( false );
-	const [ confirming, setConfirming ] = useState( false );
+	// The save waiting for confirmation.
+	const [ pending, setPending ] = useState( null );
 	const notify = useNotify();
 	const readOnly = library.media_managed === false;
 
-	const toggle = ( list, setList, key, on ) => {
-		setList( on ? [ ...list, key ] : list.filter( ( k ) => k !== key ) );
-		setLadderChanged( true );
-	};
-
-	// Keep the API's order when joining.
-	const ordered = ( keys, options ) =>
-		options
-			.map( ( o ) => o.key )
-			.filter( ( k ) => keys.includes( k ) )
-			.join( ',' );
+	const catalog = ( kind ) => encodings[ kind ].map( ( o ) => o.key );
+	const stored = ( kind ) => storedKeys( loaded, kind, catalog( kind ) );
+	const selected = ( kind ) => picks[ kind ] || stored( kind );
+	const listChanged = ( kind ) =>
+		! sameKeys( selected( kind ), stored( kind ) );
+	const toggle = ( kind, key, on ) =>
+		setPicks( {
+			...picks,
+			[ kind ]: on
+				? [ ...selected( kind ), key ]
+				: selected( kind ).filter( ( k ) => k !== key ),
+		} );
 
 	// A changed quality needs a forced run, otherwise finished renditions are kept as they are.
 	const qualityChanged = quality !== storedQuality;
-	const changed = ladderChanged || qualityChanged;
+	const listsChanged = Object.keys( KINDS ).some( listChanged );
+	const changed = listsChanged || qualityChanged;
 	// Without the catalog nothing can be ordered; never send an empty ladder.
 	const encodingsLoaded =
 		encodings.codecs.length > 0 && encodings.resolutions.length > 0;
@@ -101,89 +105,216 @@ function Ladder( { library, encodings, onSaved } ) {
 			setOfferReprocess( false );
 		} );
 
+	const label = ( kind, key ) => {
+		const option = encodings[ kind ].find( ( o ) => o.key === key );
+		return ( option && option.label ) || key;
+	};
+
 	/**
-	 * Saves the ladder; existing videos only get the new renditions when they are re-encoded.
+	 * Sends a prepared save.
 	 *
+	 * @param {Object}  plan     Payload and library it was built from.
 	 * @param {boolean} reencode Re-encode the existing videos right away.
 	 */
-	const save = ( reencode ) => {
+	const commit = ( plan, reencode ) => {
 		const force = forceChecked;
-		setConfirming( false );
+		setPending( null );
 		setSaving( true );
-		api.updateLibrary( library.id, {
-			...( ladderChanged
-				? {
-						codec: ordered( codecs, encodings.codecs ),
-						resolutions: ordered(
-							resolutions,
-							encodings.resolutions
-						),
-				  }
-				: {} ),
-			...( qualityChanged ? { encoding_quality: quality } : {} ),
-		} )
+		const request = Object.keys( plan.payload ).length
+			? api.updateLibrary( library.id, plan.payload )
+			: Promise.resolve( {} );
+		request
 			.then( ( updated ) => {
-				setLadderChanged( false );
-				onSaved( updated );
+				const next = {
+					...plan.library,
+					...plan.payload,
+					...updated,
+				};
+				setLoaded( next );
+				setPicks( { codecs: null, resolutions: null } );
+				setQuality( next.encoding_quality || 'performance' );
+				onSaved( next );
 				if ( reencode ) {
 					return reprocess( force );
 				}
 				notify( __( 'Encoding settings saved.', 'videooptimizer' ) );
-				setOfferForce( ( prev ) => prev || force );
-				setOfferReprocess( library.video_count > 0 );
+				if ( plan.reencode ) {
+					setOfferForce( ( prev ) => prev || force );
+					setOfferReprocess( next.video_count > 0 );
+				}
 			} )
 			.catch( ( e ) => notify( e.message, 'error' ) )
 			.finally( () => setSaving( false ) );
 	};
 
-	const group = ( kind, list, setList, options ) => (
-		<fieldset className="vo-ladder__group">
-			<legend>
-				{ kind === 'codecs'
-					? __( 'Codecs', 'videooptimizer' )
-					: __( 'Resolutions', 'videooptimizer' ) }
-			</legend>
-			{ options.map( ( option ) => {
-				const on = list.includes( option.key );
-				const state = optionState( option, library, kind );
-				const can = on || state.selectable;
-				return (
-					<div className="vo-ladder__option" key={ option.key }>
-						<CheckboxControl
-							__nextHasNoMarginBottom
-							label={ option.label || option.key }
-							checked={ on }
-							disabled={
-								readOnly || ! can || ( on && list.length === 1 )
-							}
-							onChange={ ( value ) =>
-								toggle( list, setList, option.key, value )
-							}
-						/>
-						{ state.locked ? (
-							<span
-								className="vo-badge vo-badge--none"
-								title={ __(
-									'A paid add-on that your organization has not unlocked yet. Unlock it in VideoOptimizer to use it.',
-									'videooptimizer'
-								) }
-							>
-								{ __(
-									'Add-on not unlocked',
-									'videooptimizer'
-								) }
-							</span>
-						) : null }
-						{ ! state.locked && option.access === 'addon' ? (
-							<span className="vo-badge">
-								{ __( 'Add-on', 'videooptimizer' ) }
-							</span>
-						) : null }
-					</div>
+	/**
+	 * Commits right away, or asks first when files get deleted or videos could be re-encoded.
+	 *
+	 * @param {Object} plan Prepared save.
+	 */
+	const ask = ( plan ) => {
+		if (
+			plan.removed.length ||
+			( plan.reencode && plan.library.video_count > 0 )
+		) {
+			setForceChecked( qualityChanged );
+			setPending( plan );
+			setSaving( false );
+			return;
+		}
+		commit( plan, false );
+	};
+
+	/**
+	 * Applies the changed lists to the library as it is stored now.
+	 *
+	 * @param {Object} fresh Library, just loaded.
+	 */
+	const prepare = ( fresh ) => {
+		const plan = {
+			library: fresh,
+			payload: qualityChanged ? { encoding_quality: quality } : {},
+			removed: [],
+			reencode: qualityChanged,
+		};
+		for ( const [ kind, field ] of Object.entries( KINDS ) ) {
+			if ( ! listChanged( kind ) ) {
+				continue;
+			}
+			const now = storedKeys( fresh, kind, catalog( kind ) );
+			const merged = mergeKeys( stored( kind ), selected( kind ), now );
+			if ( ! merged.length ) {
+				notify(
+					__(
+						'Nothing was saved: a library needs at least one codec and one resolution, and the others were removed in the meantime. Reload the page and choose again.',
+						'videooptimizer'
+					),
+					'error'
 				);
-			} ) }
-		</fieldset>
-	);
+				setSaving( false );
+				return;
+			}
+			if ( ! sameKeys( merged, now ) ) {
+				plan.payload[ field ] = joinKeys( merged, catalog( kind ) );
+			}
+			plan.removed.push(
+				...now
+					.filter( ( key ) => ! merged.includes( key ) )
+					.map( ( key ) => label( kind, key ) )
+			);
+			plan.reencode =
+				plan.reencode ||
+				merged.some( ( key ) => ! now.includes( key ) );
+		}
+		ask( plan );
+	};
+
+	const save = () => {
+		if ( ! listsChanged ) {
+			ask( {
+				library,
+				payload: { encoding_quality: quality },
+				removed: [],
+				reencode: true,
+			} );
+			return;
+		}
+		// Others may have changed the library since the form was loaded.
+		setSaving( true );
+		api.libraries().then(
+			( list ) => {
+				const fresh = list.find( ( l ) => l.id === library.id );
+				if ( fresh ) {
+					prepare( fresh );
+					return;
+				}
+				notify(
+					__(
+						'This library no longer exists, so nothing was saved.',
+						'videooptimizer'
+					),
+					'error'
+				);
+				setSaving( false );
+			},
+			( e ) => {
+				notify(
+					sprintf(
+						/* translators: %s: error message */
+						__(
+							'The library could not be loaded, so nothing was saved: %s',
+							'videooptimizer'
+						),
+						e.message
+					),
+					'error'
+				);
+				setSaving( false );
+			}
+		);
+	};
+
+	const group = ( kind ) => {
+		const list = selected( kind );
+		const known = catalog( kind );
+		// Stored keys the catalog does not list stay as they are.
+		const unknown = known.length
+			? stored( kind )
+					.filter( ( key ) => ! known.includes( key ) )
+					.map( ( key ) => ( { key, unknown: true } ) )
+			: [];
+
+		return (
+			<fieldset className="vo-ladder__group">
+				<legend>
+					{ kind === 'codecs'
+						? __( 'Codecs', 'videooptimizer' )
+						: __( 'Resolutions', 'videooptimizer' ) }
+				</legend>
+				{ [ ...encodings[ kind ], ...unknown ].map( ( option ) => {
+					const on = list.includes( option.key );
+					const state = optionState( option, library, kind );
+					const can = ! option.unknown && ( on || state.selectable );
+					return (
+						<div className="vo-ladder__option" key={ option.key }>
+							<CheckboxControl
+								__nextHasNoMarginBottom
+								label={ option.label || option.key }
+								checked={ on }
+								disabled={
+									readOnly ||
+									! can ||
+									( on && list.length === 1 )
+								}
+								onChange={ ( value ) =>
+									toggle( kind, option.key, value )
+								}
+							/>
+							{ state.locked ? (
+								<span
+									className="vo-badge vo-badge--none"
+									title={ __(
+										'A paid add-on that your organization has not unlocked yet. Unlock it in VideoOptimizer to use it.',
+										'videooptimizer'
+									) }
+								>
+									{ __(
+										'Add-on not unlocked',
+										'videooptimizer'
+									) }
+								</span>
+							) : null }
+							{ ! state.locked && option.access === 'addon' ? (
+								<span className="vo-badge">
+									{ __( 'Add-on', 'videooptimizer' ) }
+								</span>
+							) : null }
+						</div>
+					);
+				} ) }
+			</fieldset>
+		);
+	};
 
 	return (
 		<div className="vo-ladder">
@@ -206,23 +337,21 @@ function Ladder( { library, encodings, onSaved } ) {
 				onChange={ setQuality }
 			/>
 			<div className="vo-ladder__groups">
-				{ group( 'codecs', codecs, setCodecs, encodings.codecs ) }
-				{ group(
-					'resolutions',
-					resolutions,
-					setResolutions,
-					encodings.resolutions
-				) }
+				{ group( 'codecs' ) }
+				{ group( 'resolutions' ) }
 			</div>
+			{ ! readOnly ? (
+				<p className="description">
+					{ __(
+						'Removed codecs and resolutions are deleted from all videos of the library as soon as you save. New ones apply to new uploads; existing videos get them when you re-encode.',
+						'videooptimizer'
+					) }
+				</p>
+			) : null }
 			{ ! readOnly ? (
 				<Button
 					variant="primary"
-					onClick={ () =>
-						library.video_count > 0
-							? ( setForceChecked( qualityChanged ),
-							  setConfirming( true ) )
-							: save( false )
-					}
+					onClick={ save }
 					isBusy={ saving }
 					disabled={ ! changed || saving || ! encodingsLoaded }
 				>
@@ -263,24 +392,98 @@ function Ladder( { library, encodings, onSaved } ) {
 					</Button>
 				</Notice>
 			) : null }
-			{ confirming ? (
-				<Modal
-					title={ __(
-						'Re-encode existing videos?',
-						'videooptimizer'
+			{ pending ? (
+				<SaveModal
+					removed={ pending.removed }
+					videos={
+						pending.reencode ? pending.library.video_count || 0 : 0
+					}
+					force={ forceChecked }
+					onForce={ setForceChecked }
+					onCancel={ () => setPending( null ) }
+					onSave={ ( reencode ) => commit( pending, reencode ) }
+				/>
+			) : null }
+		</div>
+	);
+}
+
+const reencodeLabel = ( videos, deletes ) => {
+	if ( deletes ) {
+		return sprintf(
+			/* translators: %d: number of videos */
+			_n(
+				'Save, delete & re-encode %d video',
+				'Save, delete & re-encode %d videos',
+				videos,
+				'videooptimizer'
+			),
+			videos
+		);
+	}
+	return sprintf(
+		/* translators: %d: number of videos */
+		_n(
+			'Save & re-encode %d video',
+			'Save & re-encode %d videos',
+			videos,
+			'videooptimizer'
+		),
+		videos
+	);
+};
+
+/**
+ * Confirmation before a save that deletes files, or that existing videos need a re-encode for.
+ *
+ * @param {Object}   props
+ * @param {string[]} props.removed  Names of the codecs and resolutions the save removes.
+ * @param {number}   props.videos   Videos that could be re-encoded, 0 when nothing needs it.
+ * @param {boolean}  props.force    Forced re-encode checked.
+ * @param {Function} props.onForce  Toggles the forced re-encode.
+ * @param {Function} props.onCancel Keeps the form.
+ * @param {Function} props.onSave   Saves; true re-encodes too.
+ */
+function SaveModal( { removed, videos, force, onForce, onCancel, onSave } ) {
+	const deletes = removed.length > 0;
+	let plain = __( 'Only save', 'videooptimizer' );
+	if ( deletes ) {
+		plain = __( 'Save and delete', 'videooptimizer' );
+	}
+
+	return (
+		<Modal
+			title={
+				deletes
+					? __( 'Delete renditions?', 'videooptimizer' )
+					: __( 'Re-encode existing videos?', 'videooptimizer' )
+			}
+			onRequestClose={ onCancel }
+		>
+			{ deletes ? (
+				<p>
+					{ sprintf(
+						/* translators: %s: codecs and resolutions, e.g. "H.265, 1080p" */
+						__(
+							'Saving removes %s. The files of these are deleted from all videos of this library at once, including videos already in use. They only come back when you select them again and re-encode the videos.',
+							'videooptimizer'
+						),
+						removed.join( ', ' )
 					) }
-					onRequestClose={ () => setConfirming( false ) }
-				>
+				</p>
+			) : null }
+			{ videos > 0 ? (
+				<>
 					<p>
 						{ sprintf(
 							/* translators: %d: number of videos */
 							_n(
-								'The new settings apply to new uploads right away. %d existing video of this library only gets them when it is re-encoded. This runs in the background and can take a while.',
-								'The new settings apply to new uploads right away. The %d existing videos of this library only get them when they are re-encoded. This runs in the background and can take a while, depending on the number and length of the videos.',
-								library.video_count,
+								'Added codecs and resolutions and a changed quality apply to new uploads right away. %d existing video of this library only gets them when it is re-encoded. This runs in the background and can take a while.',
+								'Added codecs and resolutions and a changed quality apply to new uploads right away. The %d existing videos of this library only get them when they are re-encoded. This runs in the background and can take a while, depending on the number and length of the videos.',
+								videos,
 								'videooptimizer'
 							),
-							library.video_count
+							videos
 						) }
 					</p>
 					<CheckboxControl
@@ -293,41 +496,33 @@ function Ladder( { library, encodings, onSaved } ) {
 							'Needed after changing the encoding quality: without it, already finished renditions are kept.',
 							'videooptimizer'
 						) }
-						checked={ forceChecked }
-						onChange={ setForceChecked }
+						checked={ force }
+						onChange={ onForce }
 					/>
-					<div className="vo-modal-actions">
-						<Button
-							variant="tertiary"
-							onClick={ () => setConfirming( false ) }
-						>
-							{ __( 'Cancel', 'videooptimizer' ) }
-						</Button>
-						<Button
-							variant="secondary"
-							onClick={ () => save( false ) }
-						>
-							{ __( 'Only save', 'videooptimizer' ) }
-						</Button>
-						<Button
-							variant="primary"
-							onClick={ () => save( true ) }
-						>
-							{ sprintf(
-								/* translators: %d: number of videos */
-								_n(
-									'Save & re-encode %d video',
-									'Save & re-encode %d videos',
-									library.video_count,
-									'videooptimizer'
-								),
-								library.video_count
-							) }
-						</Button>
-					</div>
-				</Modal>
+				</>
 			) : null }
-		</div>
+			<div className="vo-modal-actions">
+				<Button variant="tertiary" onClick={ onCancel }>
+					{ __( 'Cancel', 'videooptimizer' ) }
+				</Button>
+				<Button
+					variant={ deletes && ! videos ? 'primary' : 'secondary' }
+					isDestructive={ deletes }
+					onClick={ () => onSave( false ) }
+				>
+					{ plain }
+				</Button>
+				{ videos > 0 ? (
+					<Button
+						variant="primary"
+						isDestructive={ deletes }
+						onClick={ () => onSave( true ) }
+					>
+						{ reencodeLabel( videos, deletes ) }
+					</Button>
+				) : null }
+			</div>
+		</Modal>
 	);
 }
 

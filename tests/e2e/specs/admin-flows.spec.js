@@ -3,7 +3,7 @@
  * and the rejected-token state.
  */
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
-const { UUID, control } = require( '../helpers' );
+const { LIBRARY, UUID, control } = require( '../helpers' );
 
 const ADMIN = '/wp-admin/admin.php?page=videooptimizer';
 
@@ -109,4 +109,36 @@ test( 'a rejected token shows the connection error, not a green badge', async ( 
 	const app = page.locator( '#videooptimizer-admin' );
 	await expect( app ).toContainText( 'Connection failed' );
 	await expect( app ).not.toContainText( 'Connected' );
+} );
+
+test( 'removing a resolution names it and asks before anything is saved', async ( {
+	page,
+	request,
+} ) => {
+	await page.goto( ADMIN + '#/libraries' );
+	const app = page.locator( '#videooptimizer-admin' );
+	await app
+		.getByRole( 'button', { name: 'Encoding settings' } )
+		.first()
+		.click();
+	await app.getByRole( 'checkbox', { name: '720p' } ).uncheck();
+	await app.getByRole( 'button', { name: 'Save encoding settings' } ).click();
+
+	const dialog = page.getByRole( 'dialog' );
+	await expect( dialog ).toContainText( 'Saving removes 720p.' );
+	await dialog.getByRole( 'button', { name: 'Cancel' } ).click();
+	await expect( dialog ).toBeHidden();
+	expect(
+		( await control.log( request ) ).filter( ( e ) => e.method === 'PATCH' )
+	).toEqual( [] );
+
+	await app.getByRole( 'button', { name: 'Save encoding settings' } ).click();
+	await dialog.getByRole( 'button', { name: 'Save and delete' } ).click();
+	await expect
+		.poll( async () => {
+			const state = await control.state( request );
+			return state.libraries.find( ( l ) => l.id === LIBRARY )
+				.resolutions;
+		} )
+		.toBe( '480p' );
 } );

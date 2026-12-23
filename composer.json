@@ -1,6 +1,6 @@
 {
 	"name": "scalecommerce/videooptimizer-wordpress",
-	"description": "VideoOptimizer for WordPress & WooCommerce — adaptive video delivery from the VideoOptimizer CDN.",
+	"description": "Fast, adaptive video that sets no cookies: managed in WordPress, delivered via CDN. Blocks, Elementor, media library and WooCommerce product videos.",
 	"type": "wordpress-plugin",
 	"license": "MIT",
 	"homepage": "https://videooptimizer.eu",

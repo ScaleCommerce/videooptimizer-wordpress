@@ -476,8 +476,10 @@ class AdminController {
 			return new \WP_Error( 'videooptimizer_invalid', __( 'The encoding quality must be "performance" or "quality".', 'videooptimizer' ), array( 'status' => 400 ) );
 		}
 
+		// The API reads an empty value as "default codec" or "all resolutions" and deletes what is missing.
 		foreach ( array( 'codec', 'resolutions' ) as $field ) {
-			if ( isset( $payload[ $field ] ) && '' === trim( (string) $payload[ $field ] ) ) {
+			$value = $payload[ $field ] ?? null;
+			if ( null !== $value && ( ! is_string( $value ) || '' === trim( $value, ", \t\n\r" ) ) ) {
 				return new \WP_Error( 'videooptimizer_invalid', __( 'Please keep at least one codec and one resolution.', 'videooptimizer' ), array( 'status' => 400 ) );
 			}
 		}

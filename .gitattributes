@@ -6,6 +6,7 @@
 # Not part of `git archive` exports.
 /.github export-ignore
 /tests export-ignore
+/docs export-ignore
 /.distignore export-ignore
 /.editorconfig export-ignore
 /.eslintrc.json export-ignore
