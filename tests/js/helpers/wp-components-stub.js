@@ -27,6 +27,7 @@ const field = ( type ) => ( props ) =>
 			type,
 			value: props.value,
 			checked: props.checked,
+			disabled: props.disabled,
 			onChange: ( e ) =>
 				props.onChange(
 					type === 'checkbox' ? e.target.checked : e.target.value
@@ -57,5 +58,11 @@ module.exports = {
 		),
 	FormFileUpload: ( { render } ) => render( { openFileDialog: () => {} } ),
 	DropZone: () => null,
-	Modal: ( { children } ) => h( 'div', null, children ),
+	CheckboxControl: field( 'checkbox' ),
+	TextareaControl: field( 'text' ),
+	Card: ( { children } ) => h( 'div', null, children ),
+	CardHeader: ( { children } ) => h( 'div', null, children ),
+	CardBody: ( { children } ) => h( 'div', null, children ),
+	Modal: ( { title, children } ) =>
+		h( 'div', { role: 'dialog', 'aria-label': title }, children ),
 };

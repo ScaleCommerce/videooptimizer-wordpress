@@ -4,31 +4,41 @@ Tags: video, hls, woocommerce, product video, cdn
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.4.3
+Stable tag: 2.4.4
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
-Fast, adaptive video from a European CDN — Gutenberg blocks, shortcode, Elementor widget, media library integration and WooCommerce product videos.
+Fast, adaptive video that sets no cookies, managed in WordPress and delivered via CDN. Blocks, Elementor, WooCommerce product videos.
 
 == Description ==
 
-VideoOptimizer delivers your videos the way streaming platforms do — adaptive (HLS), from a European CDN, in the right resolution for every device — without YouTube branding, ads or tracking.
+**Videos that start fast, look sharp and set no cookies. Managed where you manage your site.**
 
-This plugin connects WordPress and WooCommerce to your [VideoOptimizer](https://videooptimizer.eu) account.
+Video shows what a photo cannot: how something moves, sounds, fits and works. But an MP4 in the media library is one heavy file for every device, and a YouTube embed brings Google, its logo and other people's videos onto your site.
 
-= Highlights =
+[VideoOptimizer](https://videooptimizer.eu/en/integrations/wordpress) takes your original, encodes it in several qualities and delivers it through a CDN. This plugin brings it into WordPress and WooCommerce: upload a video, place it with a block or choose it for a product, done. [Start a free 30-day trial](https://videooptimizer.eu/en/integrations/wordpress), no credit card.
 
-* **Eight blocks** for the block editor: Video, Video + Text, Background Hero, Spotlight, Video Grid, Video with Chapters, Video List and Video Detail — plus the `[videooptimizer]` shortcode and an **Elementor widget** with the same options.
-* **Content elements**: chapters with scene previews, video lists with detail pages, every format (9:16, 1:1, 21:9 …) from one video, play while scrolling and a floating mini player.
-* **Poster first**: until visitors click play, only a lightweight poster image is loaded (responsive `srcset`). Choose between the themable VideoOptimizer player and a native HTML5 player, playing in place, in a lightbox or directly.
-* **Media library integration**: send existing videos to VideoOptimizer with one click (or in bulk). Video blocks, `[video]` shortcodes and Elementor video widgets are then delivered via VideoOptimizer automatically — no content changes.
-* **WooCommerce**: product and variation videos in the product gallery (works with zoom and the lightbox; the gallery jumps to a variation's video when it is selected), a "Video" product tab and muted hover previews in shop and category grids.
-* **WooCommerce's own gallery videos** (also in the new Product Gallery block) are delivered from VideoOptimizer with adaptive HLS once they have been sent and are ready.
-* **Safe deletion**: when you delete a linked media file, the plugin asks whether to delete the video in VideoOptimizer too — and shows where it is still used.
-* **Manage everything in WP-Admin**: upload (large files straight to storage, no PHP limits), import by URL, choose poster frames or upload custom posters, create libraries and configure the encoding ladder.
-* **SEO**: schema.org `VideoObject` data for rich results.
-* **Privacy & security**: the API token is stored encrypted and never reaches the browser. Webhooks are signed and verified.
-* **Fast**: frontend assets load only on pages with a video; hls.js loads on demand and only in browsers without native HLS.
+= Why not just an MP4 or YouTube? =
+
+* **Fits every device**: adaptive streaming from 360p up to 4K instead of one file for everyone. Encoding and preview images happen automatically.
+* **Not from your web server**: videos come from a CDN.
+* **No cookies, no ads, no suggested videos, no ad network.** With YouTube, playback sends data to Google; visitor consent is usually required.
+* **Hosted in the EU** by ScaleCommerce GmbH, Berlin; GDPR-compliant, data processing agreement available from support.
+
+[Comparison with YouTube](https://videooptimizer.eu/en/compare/youtube-alternative) · [Pricing](https://videooptimizer.eu/en/pricing)
+
+= What you get =
+
+* **WooCommerce**: product and variation videos in the product gallery (works with zoom and the lightbox; the gallery jumps to a variation's video when it is selected), a "Video" product tab and muted hover previews in shop and category grids. WooCommerce's own gallery videos (also in the new Product Gallery block) are delivered from VideoOptimizer once they have been sent and are ready.
+* **Eight blocks**: Video, Video + Text, Background Hero, Spotlight, Video Grid, Video with Chapters, Video List and Video Detail, plus the `[videooptimizer]` shortcode and an **Elementor widget** with the same options.
+* **Your existing videos**: send them from the media library with one click or in bulk. Video blocks, `[video]` shortcodes and Elementor video widgets are then delivered via VideoOptimizer, without content changes.
+* **Manage everything in WP-Admin**: upload (large files straight to storage, no PHP limits), import by URL, choose poster frames or upload custom posters, subtitles, tags, libraries and their encoding settings.
+* **Safe deletion**: when you delete a linked media file, the plugin asks whether to delete the video in VideoOptimizer too and shows where it is still used.
+* **Search engines**: schema.org `VideoObject` data.
+* **Privacy and security**: two players, the hosted VideoOptimizer player (default) or a native HTML5 player that stores nothing in the browser. The API token is stored encrypted and never reaches the browser. [Privacy details](https://github.com/ScaleCommerce/videooptimizer-wordpress/blob/main/docs/privacy.md)
+* **Light on your pages**: player scripts load only on pages with a video; with the default presentation only the preview image is loaded until a visitor presses play. Video with Chapters, Video Detail, Background Hero and replaced media library videos are shown directly and load the player or the video without a click.
+
+[Documentation](https://github.com/ScaleCommerce/videooptimizer-wordpress#documentation)
 
 = Requirements =
 
@@ -57,7 +67,7 @@ Optionally pin the token in `wp-config.php`: `define( 'VIDEOOPTIMIZER_API_TOKEN'
 
 = Which player should I use? =
 
-The **VideoOptimizer player** (iframe) uses the design you configure in your VideoOptimizer account and offers a quality selector. The **native player** is part of your page, styled by the browser, and gives the best one-tap experience on iOS. Both use adaptive HLS.
+The **VideoOptimizer player** (iframe, the default) uses the design you configure in your VideoOptimizer account and offers a quality selector; it keeps a few technical entries in the browser storage, no cookies. The **native player** is part of your page, styled by the browser, stores nothing and gives the best one-tap experience on iOS. Both use adaptive HLS. A video list without a detail page always uses the VideoOptimizer player.
 
 = Does it work on local or password-protected sites? =
 
@@ -84,6 +94,12 @@ Videos embedded with VideoOptimizer blocks are no longer shown; media library vi
 5. Settings.
 
 == Changelog ==
+
+= 2.4.4 =
+* Library encoding settings: removing a codec or resolution asks first, because its files are deleted from all videos of the library at once. Options added elsewhere meanwhile are kept.
+* Library encoding settings: a library that uses all resolutions shows them as selected.
+* A changed quality can be saved when the codec list did not load.
+* New documentation and plugin description.
 
 = 2.4.3 =
 * URL import: a YouTube link gets an explanation instead of a warning – why it cannot be imported and what to do instead.

@@ -15,6 +15,8 @@ const control = {
 	reset: ( request ) => request.post( `${ FAKE }/__reset` ),
 	mode: ( request, data ) => request.post( `${ FAKE }/__mode`, { data } ),
 	log: async ( request ) => ( await request.get( `${ FAKE }/__log` ) ).json(),
+	state: async ( request ) =>
+		( await request.get( `${ FAKE }/__state` ) ).json(),
 	video: async ( request, uuid ) =>
 		(
 			await ( await request.get( `${ FAKE }/__state` ) ).json()
