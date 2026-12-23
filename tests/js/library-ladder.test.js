@@ -334,7 +334,7 @@ describe( 'library encoding settings', () => {
 		}
 	);
 
-	it( 'names locked resolutions of an unrestricted library instead of sending them', async () => {
+	it( 'sends a narrowed unrestricted library with the locked resolution still selected', async () => {
 		api.encodings.mockResolvedValue( {
 			...ENCODINGS,
 			resolutions: [
@@ -350,19 +350,25 @@ describe( 'library encoding settings', () => {
 		await open( { resolutions: null } );
 		await click( box( '360p' ) );
 		await save();
+		await click( button( 'Save and delete' ) );
 
-		expect( api.updateLibrary ).not.toHaveBeenCalled();
-		expect( dialog() ).toBeNull();
-		expect( notify ).toHaveBeenCalledWith(
-			expect.stringContaining( '4K' ),
-			'error'
+		expect( sent() ).toEqual( [ { resolutions: '720p,1080p,2160p' } ] );
+	} );
+
+	it( 'shows the message of a refused save', async () => {
+		await open();
+		await click( box( '720p' ) );
+		api.updateLibrary.mockRejectedValue(
+			new Error( 'Resolution not included in your plan.' )
 		);
-
-		await click( box( '4K' ) );
 		await save();
 		await click( button( 'Save and delete' ) );
 
-		expect( sent() ).toEqual( [ { resolutions: '720p,1080p' } ] );
+		expect( notify ).toHaveBeenCalledWith(
+			'Resolution not included in your plan.',
+			'error'
+		);
+		expect( box( '720p' ).checked ).toBe( false );
 	} );
 
 	it( 'warns that narrowing an unrestricted library deletes every other resolution', async () => {

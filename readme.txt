@@ -4,7 +4,7 @@ Tags: video, hls, woocommerce, product video, cdn
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.4.4
+Stable tag: 2.4.5
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -85,15 +85,10 @@ WordPress deletes only the media file. The plugin then asks whether the optimize
 
 Videos embedded with VideoOptimizer blocks are no longer shown; media library videos fall back to the original files. Deleting the plugin removes its settings and metadata — your videos in VideoOptimizer are never touched.
 
-== Screenshots ==
-
-1. Videos in WP-Admin with upload, search and status.
-2. Video details: poster frames, custom poster and embed codes.
-3. VideoOptimizer blocks in the block editor.
-4. Product video in the WooCommerce gallery.
-5. Settings.
-
 == Changelog ==
+
+= 2.4.5 =
+* Library encoding settings: a library that uses all resolutions can be narrowed while add-on resolutions stay selected.
 
 = 2.4.4 =
 * Library encoding settings: removing a codec or resolution asks first, because its files are deleted from all videos of the library at once. Options added elsewhere meanwhile are kept.

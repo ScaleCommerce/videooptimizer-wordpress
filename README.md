@@ -11,6 +11,8 @@
 
 [**Start your free 30-day trial**](https://videooptimizer.eu/en/integrations/wordpress) (no credit card) · [Pricing](https://videooptimizer.eu/en/pricing) · [Documentation](#documentation) · [Download](https://github.com/ScaleCommerce/videooptimizer-wordpress/releases) · [Report a bug](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues)
 
+![WordPress page with a background video behind the headline and a video next to text](https://raw.githubusercontent.com/ScaleCommerce/videooptimizer-wordpress/main/docs/screenshots/website.jpg)
+
 </div>
 
 Video shows what a photo cannot: how something moves, sounds, fits and works. But an MP4 in the media library is one
@@ -81,6 +83,26 @@ and duration.
 native players for visitors who prefer reduced motion.
 
 German translation included.
+
+<div align="center">
+
+![Video list of the VideoOptimizer screen in WP-Admin](https://raw.githubusercontent.com/ScaleCommerce/videooptimizer-wordpress/main/docs/screenshots/videos.jpg)
+
+<sub>All videos of your libraries, right in WP-Admin.</sub>
+
+![Video screen with player, preview images, tags and embed codes](https://raw.githubusercontent.com/ScaleCommerce/videooptimizer-wordpress/main/docs/screenshots/video-detail.jpg)
+
+<sub>Player, preview image, tags and embed codes of a video.</sub>
+
+![Block editor with VideoOptimizer blocks and their settings](https://raw.githubusercontent.com/ScaleCommerce/videooptimizer-wordpress/main/docs/screenshots/block-editor.jpg)
+
+<sub>The VideoOptimizer blocks in the editor.</sub>
+
+![Product video in the WooCommerce product gallery](https://raw.githubusercontent.com/ScaleCommerce/videooptimizer-wordpress/main/docs/screenshots/product-gallery.jpg)
+
+<sub>A product video in the WooCommerce gallery.</sub>
+
+</div>
 
 ## Quick start
 
