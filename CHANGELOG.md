@@ -4,6 +4,9 @@ All notable changes to this package. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- `UPGRADE.md`: what existing installations have to do, per version ([#49](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/49))
+
 ## [2.4.4] - 2026-12-23
 
 ### Changed
