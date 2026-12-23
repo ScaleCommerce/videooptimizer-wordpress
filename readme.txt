@@ -85,14 +85,6 @@ WordPress deletes only the media file. The plugin then asks whether the optimize
 
 Videos embedded with VideoOptimizer blocks are no longer shown; media library videos fall back to the original files. Deleting the plugin removes its settings and metadata — your videos in VideoOptimizer are never touched.
 
-== Screenshots ==
-
-1. Videos in WP-Admin with upload, search and status.
-2. Video details: poster frames, custom poster and embed codes.
-3. VideoOptimizer blocks in the block editor.
-4. Product video in the WooCommerce gallery.
-5. Settings.
-
 == Changelog ==
 
 = 2.4.4 =
