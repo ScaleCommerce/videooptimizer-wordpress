@@ -205,33 +205,10 @@ function Ladder( { library, encodings, onSaved } ) {
 				return null;
 			}
 			if ( ! sameKeys( merged, now ) ) {
-				// Without stored resolutions the API rejects a list with one the plan does not include.
 				if (
 					kind === 'resolutions' &&
 					! storedKeys( fresh, kind, [] ).length
 				) {
-					const locked = encodings.resolutions.filter(
-						( option ) =>
-							merged.includes( option.key ) &&
-							! optionState( option, fresh, kind ).selectable
-					);
-					if ( locked.length ) {
-						abort(
-							sprintf(
-								/* translators: %s: resolutions, e.g. "1440p, 4K" */
-								__(
-									'Nothing was saved: your plan does not include these resolutions: %s. Untick them and save again.',
-									'videooptimizer'
-								),
-								locked
-									.map( ( option ) =>
-										label( kind, option.key )
-									)
-									.join( ', ' )
-							)
-						);
-						return null;
-					}
 					plan.unlisted = true;
 				}
 				plan.payload[ field ] = joinKeys( merged, catalog( kind ) );

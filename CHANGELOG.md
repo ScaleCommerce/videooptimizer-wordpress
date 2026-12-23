@@ -4,6 +4,9 @@ All notable changes to this package. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Changed
+- Library encoding settings: a library that uses all resolutions can be narrowed with locked add-on resolutions still selected, the API now accepts them ([#50](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/50)).
+
 ### Added
 - `UPGRADE.md`: what existing installations have to do, per version ([#49](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/49))
 

@@ -28,7 +28,7 @@ A library bundles videos with the same encoding settings (**VideoOptimizer → L
 - **Encoding quality** `performance` keeps files small, `quality` uses a higher bitrate at roughly 2.5 to 3 times the file size and CDN traffic. Existing videos follow after "Re-encode all qualities" (forced, 5 per hour).
 - Only what you change is sent. An option somebody else added in the meantime is kept.
 - A library without a stored resolution list uses all resolutions.
-- Add-ons your organization has not unlocked are shown but cannot be selected, unless the library already uses them. A library without a stored resolution list cannot be narrowed while such a resolution stays selected: untick it.
+- Add-ons your organization has not unlocked are shown but cannot be selected, unless the library already uses them.
 - Deleting a library deletes all of its videos.
 
 ## Media library
