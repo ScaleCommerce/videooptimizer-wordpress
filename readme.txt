@@ -4,7 +4,7 @@ Tags: video, hls, woocommerce, product video, cdn
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 2.4.3
+Stable tag: 2.4.4
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -94,6 +94,12 @@ Videos embedded with VideoOptimizer blocks are no longer shown; media library vi
 5. Settings.
 
 == Changelog ==
+
+= 2.4.4 =
+* Library encoding settings: removing a codec or resolution asks first, because its files are deleted from all videos of the library at once. Options added elsewhere meanwhile are kept.
+* Library encoding settings: a library that uses all resolutions shows them as selected.
+* A changed quality can be saved when the codec list did not load.
+* New documentation and plugin description.
 
 = 2.4.3 =
 * URL import: a YouTube link gets an explanation instead of a warning – why it cannot be imported and what to do instead.

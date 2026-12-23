@@ -4,6 +4,8 @@ All notable changes to this package. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+## [2.4.4] - 2026-12-23
+
 ### Changed
 - Library encoding settings: removing a codec or resolution asks first, naming it and saying that its files are deleted from all videos of the library, and asks again if the library changed meanwhile; a re-encode is only offered for added options and a changed quality ([#47](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/47)).
 - README rewritten, reference documentation moved to [docs/](https://github.com/ScaleCommerce/videooptimizer-wordpress/tree/main/docs), new plugin description ([#48](https://github.com/ScaleCommerce/videooptimizer-wordpress/issues/48)).

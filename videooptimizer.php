@@ -3,7 +3,7 @@
  * Plugin Name:       VideoOptimizer
  * Plugin URI:        https://videooptimizer.eu
  * Description:       Fast, adaptive video that sets no cookies: managed in WordPress, delivered via CDN. Blocks, Elementor, media library and WooCommerce product videos.
- * Version:           2.4.3
+ * Version:           2.4.4
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            ScaleCommerce GmbH
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VIDEOOPTIMIZER_VERSION', '2.4.3' );
+define( 'VIDEOOPTIMIZER_VERSION', '2.4.4' );
 define( 'VIDEOOPTIMIZER_FILE', __FILE__ );
 define( 'VIDEOOPTIMIZER_DIR', plugin_dir_path( __FILE__ ) );
 define( 'VIDEOOPTIMIZER_URL', plugin_dir_url( __FILE__ ) );
